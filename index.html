@@ -55,14 +55,6 @@ button{font:inherit;color:inherit}
 .lede em{font-style:italic}
 .side{font-size:clamp(13px,.92vw,15px);line-height:1.45;color:var(--grey);align-self:end}
 .side p{margin:0 0 1.1em}
-/* rug plot: one tick per work */
-.rug{display:block;width:100%;height:84px;overflow:visible;margin-top:2px}
-.rug line.t{stroke:var(--ink);stroke-width:1.2}
-.rug line.t.on{stroke:var(--shu);stroke-width:2}
-.rug .hit{fill:transparent;cursor:pointer}
-.rug text{font-family:var(--serif);font-size:11px;fill:var(--grey);font-style:italic}
-.rug text.back{fill:var(--ink);cursor:pointer;text-decoration:underline}
-.rug line.base{stroke:#bdbdbd;stroke-width:.6}
 
 /* ================= NAV ================= */
 .nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--faint)}
@@ -184,10 +176,6 @@ footer.grid{margin-top:clamp(110px,18vh,220px);padding-bottom:50px}
     </span>
   </h1>
   <p class="lede main">Data visualizations, maps, posters, games, musings, and interviews from <em>Christopher Nelson.</em></p>
-  <div class="side note">
-    <svg class="rug" id="rug" aria-label="Works by date last revised"></svg>
-    <p id="rugcap" style="margin-top:4px"></p>
-  </div>
 </header>
 
 <nav class="nav" aria-label="Sections"><div class="grid"><div class="in" id="nav"></div></div></nav>
@@ -197,6 +185,7 @@ footer.grid{margin-top:clamp(110px,18vh,220px);padding-bottom:50px}
   <div class="colo">The pointing hand is a manicule, the printer's ☞, drawn in the margins of books since the Middle Ages to say: look here.</div>
   <div class="colo-r">
     <span class="made">Made by <a href="https://www.linkedin.com/in/christopher-nelson01/">Christopher Nelson</a></span>
+    <span class="made"><a href="https://www.linkedin.com/in/christopher-nelson01/">LinkedIn</a> &middot; <a href="https://x.com/but_look_closer">@but_look_closer on X</a></span>
     <a class="rss" href="feeds/all.xml" data-name="everything">Follow everything by RSS</a>
     <button class="sound" id="sound" type="button" aria-pressed="true">sound on</button>
   </div>
@@ -234,6 +223,7 @@ const SITE = "https://claude.ai/artifact/W3Nwh8E1ENSZgAL1mQANyJ";   // change to
 const SECTIONS = [
  { id:"data", name:"Data Visualizations", kind:"Data visualization", blurb:"Charts, posters and visual stories built from data.", items:[
   {t:"U.S. Armed Forces vs People's Liberation Army", d:"A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).", u:"files/US-PLA-Comparison.pdf", img:"previews/us-vs-pla-thumb.png"},
+  {t:"What We Name Warships After", d:"Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.", u:"files/What-We-Name-Warships-After.pdf", img:"previews/warships-cover.png"},
  ]},
  { id:"maps", name:"Maps", kind:"Map", blurb:"Places, routes and the lines people drew across them.", items:[
   {t:"Project title", d:"One or two sentences about the project.", u:null},
@@ -241,9 +231,11 @@ const SECTIONS = [
   {t:"Project title", d:"One or two sentences about the project.", u:null},
  ]},
  { id:"games", name:"Games", kind:"Game", blurb:"Things to play.", items:[
-  {t:"Navigator: Military Retirement and Transition Planner", d:"A private, unofficial planner for Sailors who are retiring or separating.", u:"https://navigator-mil.neocities.org/", img:"previews/navigator-cover.png"},
+  {t:"Fling It!", d:"A frisbee game.", u:"games/Fling-It.html", img:"previews/fling-it-splash.png"},
+  {t:"Yard Wars: Leaf Season", d:"One neighborhood. Zero leaves left standing.", u:"games/Yard-Wars.html", img:"previews/yard-wars-splash.png"},
  ]},
  { id:"projects", name:"Projects", kind:"Project", blurb:"Tools, toys and experiments.", items:[
+  {t:"Navigator: Military Retirement and Transition Planner", d:"A private, unofficial planner for Sailors who are retiring or separating.", u:"https://navigator-mil.neocities.org/", img:"previews/navigator-cover.png"},
   {t:"The Loop", d:"LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.", u:"https://christophernelson51-cloud.github.io/the-loop/", img:"previews/loop-thumb.png"},
   {t:"John Boyd Library", d:"An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.", u:"https://boydsbooks.online/", img:"previews/boyd-thumb.png"},
  ]},
@@ -321,6 +313,7 @@ for (const s of SECTIONS){
     <div class="sec-n note sec-head-r"><span>${s.blurb}${live?` <i>${live} ${live===1?"work":"works"}.</i>`:""}</span><a class="rss" href="feeds/${s.id}.xml" data-name="${s.name}">RSS</a></div><ol class="list"></ol>`;
   const list=sec.querySelector(".list");
   s.items.forEach((it,i)=>{
+    if(it.date && new Date(it.date+"T00:00") > new Date(new Date().toDateString())) return;   // scheduled: appears on its date
     it.sec=s; it.num=String(i+1); it.idx=ALL.length; ALL.push(it);
     const li=document.createElement("li");
     const el=document.createElement(it.u?"a":"div");
@@ -350,86 +343,6 @@ document.addEventListener("click",async e=>{
   toast.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>toast.classList.remove("on"),5200);
 });
 
-/* ---------------- rug plot: every work as a tick on the calendar ---------------- */
-function initRug(){
-  /* A draggable strip of time. About four months show at once; drag (or swipe,
-     or scroll sideways) to pull it back through the past. One tick per dated work. */
-  const svg=document.getElementById("rug"), BASE=40, DAY=864e5; let W=300;
-  const dated=ALL.filter(i=>i.date).sort((p,q)=>p.date<q.date?-1:1);
-  const today=new Date(new Date().toDateString()).getTime();
-  const SPAN=122*DAY;
-  const earliest=dated.length? +new Date(dated[0].date+"T00:00") : today;
-  const minEnd=Math.min(earliest-30*DAY, today-730*DAY)+SPAN;   // always at least two years to wander back through
-  const maxEnd=today+6*DAY;
-  let end=maxEnd, vel=0, dragging=false, moved=0, lastX=0, lastT=0, raf=0;
-  svg.style.touchAction="pan-y"; svg.style.cursor="grab"; svg.style.userSelect="none";
-  const clamp=v=>Math.max(minEnd,Math.min(maxEnd,v));
-  function draw(){
-    W=Math.max(120,Math.round(svg.getBoundingClientRect().width)); svg.setAttribute("viewBox",`0 0 ${W} 58`);
-    const start=end-SPAN, x=t=>((t-start)/SPAN)*W;
-    let out=`<rect x="0" y="0" width="${W}" height="58" fill="transparent"/><line class="base" x1="0" x2="${W}" y1="${BASE}" y2="${BASE}"/>`;
-    // weeks as hairline ticks, months labelled, January carries the year
-    for(let d=new Date(new Date(start).toDateString()); +d<end; d.setDate(d.getDate()+1)){
-      const xx=x(+d);
-      if(d.getDate()===1){
-        out+=`<line class="base" x1="${xx}" x2="${xx}" y1="${BASE}" y2="${BASE+5}"/><text x="${xx+3}" y="54">${d.toLocaleDateString("en-US",{month:"short"})}${d.getMonth()===0?" "+d.getFullYear():""}</text>`;
-      } else if(d.getDay()===1){
-        out+=`<line class="base" x1="${xx}" x2="${xx}" y1="${BASE}" y2="${BASE+2}"/>`;
-      }
-    }
-    const seen={};
-    for(const it of dated){
-      const t=+new Date(it.date+"T00:00"); if(t<start-DAY||t>end+DAY) continue;
-      const k=seen[it.date]=(seen[it.date]||0)+1, xx=x(t)+(k-1)*2.2;
-      out+=`<line class="t" data-i="${it.idx}" x1="${xx}" x2="${xx}" y1="${26-(k-1)*4}" y2="${BASE}"/><rect class="hit" data-i="${it.idx}" x="${xx-3}" y="8" width="6" height="34"/>`;
-    }
-    if(today>=start&&today<=end) out+=`<line class="base" x1="${x(today)}" x2="${x(today)}" y1="14" y2="${BASE}" stroke-dasharray="2 2"/><text x="${x(today)-2}" y="10" text-anchor="end">today</text>`;
-    else out+=`<text x="${W}" y="10" text-anchor="end" class="back">today →</text>`;
-    svg.innerHTML=out;
-    if(pvItem) markRug(pvItem);
-  }
-  const perPx=()=>SPAN/svg.getBoundingClientRect().width;
-  function coast(){
-    cancelAnimationFrame(raf);
-    const step=()=>{ vel*=.93; end=clamp(end+vel*16); draw(); if(Math.abs(vel)*16>DAY*.05 && end>minEnd && end<maxEnd) raf=requestAnimationFrame(step); };
-    raf=requestAnimationFrame(step);
-  }
-  svg.addEventListener("pointerdown",e=>{
-    if(e.button!==0) return;
-    dragging=true; moved=0; lastX=e.clientX; lastT=performance.now(); vel=0; cancelAnimationFrame(raf);
-    svg.setPointerCapture(e.pointerId); svg.style.cursor="grabbing";
-  });
-  svg.addEventListener("pointermove",e=>{
-    if(!dragging) return;
-    const dx=e.clientX-lastX, now=performance.now(), dt=Math.max(1,now-lastT);
-    moved+=Math.abs(dx); end=clamp(end-dx*perPx()); vel=(-dx*perPx())/dt; lastX=e.clientX; lastT=now; draw();
-    if(moved>4) hideHover();
-  });
-  const release=e=>{
-    if(!dragging) return; dragging=false; svg.style.cursor="grab";
-    if(moved<5){ const h=document.elementFromPoint(e.clientX,e.clientY); if(h&&h.classList.contains("hit")) pin(ALL[h.dataset.i]); }
-    else if(performance.now()-lastT<80) coast();
-  };
-  svg.addEventListener("pointerup",release); svg.addEventListener("pointercancel",release);
-  // trackpads and sideways wheels
-  svg.addEventListener("wheel",e=>{
-    const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);
-    if(!d) return; e.preventDefault(); cancelAnimationFrame(raf); end=clamp(end+d*perPx()); draw();
-  },{passive:false});
-  // hovering a tick previews that work (delegated, since ticks are redrawn while dragging)
-  if(fine){
-    svg.addEventListener("pointerover",e=>{ const h=e.target.closest(".hit"); if(h&&!dragging) showHover(ALL[h.dataset.i]); });
-    svg.addEventListener("pointerout",e=>{ if(e.target.closest(".hit")) hideHover(); });
-  }
-  // the "today →" label jumps back to the present
-  svg.addEventListener("click",e=>{ if(e.target.classList.contains("back")){ vel=(maxEnd-end)/16/40; coast(); } });
-  addEventListener("resize",draw);
-  draw();
-  document.getElementById("rugcap").innerHTML= dated.length
-    ? `<i>Each tick is one of ${dated.length} works, placed on the day it was posted. Drag to go back in time.</i>`
-    : `<i>Each tick will be one work, placed on the day it was posted. Drag to go back in time.</i>`;
-}
-
 /* ---------------- preview ---------------- */
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const pv=document.getElementById("pv"), scrim=document.getElementById("scrim");
@@ -448,9 +361,8 @@ function fillPreview(it){
   const o=document.getElementById("pvOpen"); if(it.u){ o.href=it.u; o.style.display=""; } else { o.removeAttribute("href"); o.style.display="none"; }
   pv.querySelector(".hintline").textContent=it.u?"Click to open ↗":"Coming soon";
 }
-function showHover(it){ if(pinned) return; fillPreview(it); pv.classList.add("on"); markRug(it); }
-function hideHover(){ if(pinned) return; pv.classList.remove("on"); pvItem=null; markRug(null); }
-function markRug(it){ document.querySelectorAll("#rug line.t").forEach(l=>l.classList.toggle("on", !!it && +l.dataset.i===it.idx)); }
+function showHover(it){ if(pinned) return; fillPreview(it); pv.classList.add("on"); }
+function hideHover(){ if(pinned) return; pv.classList.remove("on"); pvItem=null; }
 function pin(it){ pinned=true; pvItem=null; pv.style.transform=""; pv.classList.add("on","pinned"); scrim.classList.add("on"); fillPreview(it); document.getElementById("pvx").focus({preventScroll:true}); }
 function unpin(){ if(!pinned) return; pinned=false; pv.classList.remove("on","pinned"); scrim.classList.remove("on"); pvItem=null; }
 scrim.addEventListener("click",unpin); document.getElementById("pvx").addEventListener("click",unpin);
@@ -458,7 +370,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape") unpin(); });
 if(fine){
   addEventListener("pointermove",e=>{ mx=e.clientX; my=e.clientY; },{passive:true});
   document.querySelectorAll(".row").forEach(r=>{ r.addEventListener("pointerenter",()=>showHover(ALL[r.dataset.i])); r.addEventListener("pointerleave",hideHover); });
-  addEventListener("scroll",()=>{ const h=document.elementFromPoint(mx,my); if(!h||!h.closest(".row,#rug")) hideHover(); },{passive:true});
+  addEventListener("scroll",()=>{ const h=document.elementFromPoint(mx,my); if(!h||!h.closest(".row")) hideHover(); },{passive:true});
   (function follow(){
     if(!pinned && pv.classList.contains("on")){
       const w=pv.offsetWidth, h=pv.offsetHeight, g=34;
@@ -472,7 +384,6 @@ if(fine){
   document.querySelectorAll(".row").forEach(r=>r.addEventListener("click",e=>{ e.preventDefault(); pin(ALL[r.dataset.i]); }));
 }
 
-initRug();
 
 /* ---------------- sound ---------------- */
 let soundOn=true, ac=null; const sBtn=document.getElementById("sound");
