@@ -342,7 +342,7 @@ for (const s of SECTIONS){
     const li=document.createElement("li");
     const el=document.createElement(it.u?"a":"div");
     el.className="row"+(it.u?"":" soon"); el.dataset.i=it.idx;
-    if(it.u){ el.href=it.u; el.target="_blank"; el.rel="noopener"; }
+    if(it.u){ el.href=it.u; el.target="_blank"; el.rel="noopener"; if(s.id==="data") el.setAttribute("download",""); }
     el.innerHTML=`<span class="t"><span class="m" aria-hidden="true">☞</span><span class="tt"></span></span><span class="d"><span class="dd"></span></span>`;
     el.querySelector(".tt").textContent=it.t; el.querySelector(".dd").textContent=it.d;
     li.style.display="contents"; li.appendChild(el); list.appendChild(li); it.el=el;
