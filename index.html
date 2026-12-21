@@ -132,7 +132,7 @@ footer.grid{margin-top:clamp(110px,18vh,220px);padding-bottom:50px}
 .pv{position:fixed;left:0;top:0;z-index:60;width:min(500px,40vw);background:#fff;border:1px solid var(--ink);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
 .pv.on{opacity:1;visibility:visible;transition:opacity .18s}
 .pv .art{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--ink);background:#fff}
-.pv .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .pv .body{padding:18px 22px 20px}
 .pv .kind{font-family:var(--sc);font-weight:600;letter-spacing:.08em;font-size:13px;color:var(--grey)}
 .pv h3{margin:2px 0 10px;font-weight:600;font-style:normal;font-size:clamp(28px,2.3vw,36px);line-height:1.05;letter-spacing:-.01em}
@@ -232,22 +232,20 @@ const SECTIONS = [
   {t:"U.S. Armed Forces vs People's Liberation Army", d:"A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).", u:"files/US-PLA-Comparison.pdf", img:"previews/us-vs-pla-thumb.png"},
   {t:"What We Name Warships After", d:"Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.", u:"files/What-We-Name-Warships-After.pdf", img:"previews/warships-cover.png"},
  ]},
- { id:"maps", name:"Maps", kind:"Map", blurb:"Places, routes and the lines people drew across them.", items:[
-  {t:"Project title", d:"One or two sentences about the project.", u:null},
-  {t:"Project title", d:"One or two sentences about the project.", u:null},
-  {t:"Project title", d:"One or two sentences about the project.", u:null},
- ]},
  { id:"games", name:"Games", kind:"Game", blurb:"Things to play.", items:[
   {t:"Fling It!", d:"A frisbee game.", u:"games/Fling-It.html", img:"previews/fling-it-splash.png"},
   {t:"Yard Wars: Leaf Season", d:"One neighborhood. Zero leaves left standing.", u:"games/Yard-Wars.html", img:"previews/yard-wars-splash.png"},
   {t:"Porta Potty Panic!", d:"A county-fair site plan that goes horribly, hilariously wrong.", u:"games/Porta-Potty-Panic.html", img:"previews/porta-potty-panic-cover.png"},
   {t:"Duct Tape Man: City Panic", d:"When the world falls apart, he holds it together.", u:"games/Duct-Tape-Man.html", img:"previews/duct-tape-man-cover.png"},
+  {t:"Cross Post", d:"Build a crossword by hand or from a pasted list. Print a stack of copies, or send a friend one small file they can play anywhere.", u:"games/Cross-Post.html", img:"previews/cross-post-cover.png"},
  ]},
  { id:"projects", name:"Projects", kind:"Project", blurb:"Tools, toys and experiments.", items:[
   {t:"Navy Writer", d:"A correspondence tool and landing page.", u:"https://navywriter.org/", img:"previews/navy-writer-cover.png"},
   {t:"Marginalia", d:"An editorial desk for writing book reviews, with margin notes, a word-count target, and ISBN lookup.", u:"tools/Marginalia.html", img:"previews/marginalia-thumb.png"},
+  {t:"Read It Twice", d:"Tap how each line of a Wilfred Owen poem feels, then compare your readings with a sentiment model (VADER). Photo: Allex Langié. Creative Commons CC BY-SA 3.0, via Wikipedia (Wikimedia Commons).", u:"tools/read-it-twice.html", img:"previews/owen-arrouaise.jpg"},
+  {t:"Beyond the Call", d:"The Medal of Honor in 3,555 citations.", u:"projects/Beyond-the-Call-Atlas.html", img:"previews/beyond-the-call-cover.png"},
   {t:"Navigator: Military Retirement and Transition Planner", d:"A private, unofficial planner for Sailors who are retiring or separating.", u:"https://navigator-mil.neocities.org/", img:"previews/navigator-cover.png"},
-  {t:"The Loop", d:"LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.", u:"https://christophernelson51-cloud.github.io/the-loop/", img:"previews/loop-thumb.png"},
+  {t:"The Loop", d:"LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.", u:"https://christophernelson51-cloud.github.io/the-loop/", img:"previews/loop-thumb.png", pos:"50% 0%"},
   {t:"John Boyd Library", d:"An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.", u:"https://boydsbooks.online/", img:"previews/boyd-thumb.png"},
  ]},
  { id:"published", name:"Published", kind:"Essay", blurb:"Essays and reviews.", items:[
@@ -312,6 +310,11 @@ const SECTIONS = [
   {t:"The Naval Historian and His Library: An Interview with John Hattendorf", d:"War on the Rocks · April 21, 2015", u:"https://warontherocks.com/2015/04/the-naval-historian-and-his-library-an-interview-with-john-hattendorf/", date:"2015-04-21"},
   {t:"John Quincy Adams: The Grand Strategist — An Interview with Historian Charles N. Edel", d:"U.S. Naval Institute · April 15, 2015", u:"https://blog.usni.org/posts/2015/04/15/john-quincy-adams-the-grand-strategist-an-interview-with-historian-charles-n-edel", date:"2015-04-15"},
  ]},
+ { id:"maps", name:"Maps", kind:"Map", blurb:"Places, routes and the lines people drew across them.", items:[
+  {t:"Project title", d:"One or two sentences about the project.", u:null},
+  {t:"Project title", d:"One or two sentences about the project.", u:null},
+  {t:"Project title", d:"One or two sentences about the project.", u:null},
+ ]},
 ];
 
 /* ---------------- render ---------------- */
@@ -367,7 +370,7 @@ let pvItem=null, pinned=false, mx=-1, my=-1, px=0, py=0;
 function fillPreview(it){
   if(pvItem===it) return; pvItem=it;
   const art=document.getElementById("pvArt");
-  if(it.img) art.innerHTML=`<img alt="" src="${it.img}">`;
+  if(it.img) art.innerHTML=`<img alt="" src="${it.img}" style="object-position:${it.pos||"50% 20%"}">`;
   else {
     art.innerHTML=`<div class="cover"><div class="ct">${it.sec.name}</div><div class="cn">${it.sec.name}, preview image to come</div></div>`;
     { const cw=(art.getBoundingClientRect().width||480)-44, lw=Math.max(...it.sec.name.split(" ").map(w=>w.length)); art.querySelector(".ct").style.fontSize=Math.min(64,cw/(lw*.82))+"px"; }

@@ -1,0 +1,341 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Read It Twice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a single printed page. White paper, black type, red only for what the reread changes. One face, Baskerville. */
+:root{
+  --paper:#ffffff; --ink:#111111; --soft:#6b6b6b; --hair:#e2e2e2; --red:#b0172b; --gap:rgba(176,23,43,.10); --vader:#8a8a8a;
+  --serif:"Libre Baskerville","Baskerville","Baskerville Old Face","Georgia",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:17px;line-height:1.7;margin:0}
+body.reading{padding-bottom:200px}
+html:has(body.reading){scroll-padding-bottom:210px}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:56px 72px}
+h1{font-weight:400;font-style:italic;font-size:clamp(40px,9vw,58px);line-height:1.1;margin:0;letter-spacing:-.005em}
+h1 .twice{color:var(--red)}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:1.8rem minmax(0,1fr);align-items:baseline;font-size:17px;line-height:1.6}
+.steps li span{font-style:italic;color:var(--red)}
+.picker{margin:44px 0 0;display:grid;gap:18px}
+.group h3{font-weight:400;font-style:italic;font-size:15px;margin:0 0 6px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 20px}
+.chip{font-family:var(--serif);font-size:17px;background:none;color:var(--ink);border:0;padding:2px 0;cursor:pointer;border-bottom:1px solid transparent}
+.chip:hover{border-bottom-color:var(--hair)}
+.chip[aria-current="true"]{border-bottom-color:var(--red);color:var(--red)}
+.chip .tick{color:var(--red);margin-left:5px;font-size:14px}
+button:focus-visible,.row:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.reader{margin-top:48px;border-top:1px solid var(--ink);padding-top:28px}
+h2{font-weight:400;font-size:clamp(30px,6.5vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+.by{font-style:italic;font-size:15px;color:var(--soft);margin:6px 0 0}
+.teaser{font-style:italic;margin:14px 0 0;color:var(--soft)}
+.btn{font-family:var(--serif);font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:9px 18px;border-radius:0;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.link{border:0;padding:6px 0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;background:none;font-style:italic;color:var(--soft)}
+.btn.link:disabled{opacity:.35;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:24px 0 0}
+.poem{margin:22px 0 0;padding:0;list-style:none}
+.stz{height:16px}
+.row{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:1px 0 1px 10px;border-left:2px solid transparent}
+.num{font-size:12px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.ln{font-size:18px;line-height:1.6;min-width:0}
+.row.current{border-left-color:var(--red)}
+.row.current .ln{color:var(--red)}
+.tag{font-style:italic;font-size:13px;color:var(--soft);white-space:nowrap}
+.tag.changed{color:var(--red)}
+.row.clickable{cursor:pointer}
+.row.clickable:hover .ln{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px}
+.row.active{border-left-color:var(--ink)}
+.note{grid-column:2 / 4;font-size:15px;line-height:1.65;margin:6px 0 12px;font-style:italic;color:var(--ink)}
+.noted::after{content:" *";color:var(--red)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--ink);
+  padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:640px;margin:0 auto}
+.bar-q{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.bar-q b{font-weight:400;font-style:italic;font-size:18px;line-height:1.3}
+.bar-q small{font-size:13px;color:var(--soft);white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.choices button{font-family:var(--serif);font-size:14px;line-height:1.2;padding:11px 3px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);border-radius:0;cursor:pointer}
+.choices button:hover{border-color:var(--ink)}
+.choices button:active{background:var(--ink);color:var(--paper)}
+.choices button.was{border-color:var(--ink)}
+.bar-foot{display:flex;justify-content:space-between;margin-top:6px}
+.bar-foot .btn.link{font-size:14px}
+.results h3,.compare h3{font-weight:400;font-style:italic;font-size:26px;margin:34px 0 8px}
+.chartbox{margin:10px 0 6px;overflow-x:auto}
+svg.chart{width:100%;height:auto;display:block;min-width:300px}
+svg.chart text{font-family:var(--serif);font-style:italic;font-size:18px;fill:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:6px 0 0}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:22px;border-top:2px solid}
+.sw.f{border-color:var(--ink)} .sw.s{border-color:var(--red)} .sw.v{border-color:var(--vader);border-top-style:dotted}
+.sw.d{border-top-style:dashed}
+.sw.g{height:10px;border:0;background:var(--gap)}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:22px 0 0}
+.fig b{display:block;font-weight:400;font-size:32px;line-height:1.1}
+.fig small{font-size:13px;font-style:italic;color:var(--soft)}
+.fig.hot b{color:var(--red)}
+.top{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.top li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.reveal{font-size:17px;margin:6px 0 0}
+section.method{margin-top:72px;border-top:1px solid var(--ink);padding-top:28px}
+section.method h3{font-weight:400;font-style:italic;font-size:26px;margin:0 0 14px}
+section.method p{margin:0 0 16px}
+.caveats{display:grid;gap:16px;padding:0;margin:0 0 8px;list-style:none}
+.caveats b{font-weight:400;font-style:italic;display:block;color:var(--red)}
+.src{font-size:13px;color:var(--soft);margin-top:28px;line-height:1.7}
+.src a{color:var(--ink);text-decoration-color:var(--hair)}
+.dchart-h{font-style:italic;font-size:15px;color:var(--soft);margin:22px 0 0}
+.overview{margin-top:64px;border-top:1px solid var(--ink);padding-top:28px}
+.overview h3{font-weight:400;font-style:italic;font-size:26px;margin:0 0 6px}
+.overview p{margin:0 0 18px;color:var(--soft);font-style:italic;font-size:15px}
+.ov{display:grid;gap:2px}
+.ov-row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;padding:6px 0;border:0;background:none;font-family:var(--serif);color:var(--ink);text-align:left;cursor:pointer;width:100%}
+.ov-row:hover .ov-t{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px}
+.ov-t{font-size:15px;line-height:1.3}
+.ov-t small{display:block;font-style:italic;color:var(--soft);font-size:12px}
+.ov-track{position:relative;height:14px;background:linear-gradient(var(--hair),var(--hair)) 0 50%/100% 1px no-repeat}
+.ov-bar{position:absolute;left:0;top:2px;height:10px;background:var(--red)}
+.ov-you{position:absolute;top:-3px;width:2px;height:20px;background:var(--ink)}
+.ov-v{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.ov-head{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.6em;gap:12px;font-size:12px;font-style:italic;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--hair)}
+.ov-head span:last-child{text-align:right}
+@media (max-width:520px){.ov-row,.ov-head{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.8em;gap:8px}}
+@media (max-width:520px){
+  body{font-size:16px}
+  .ln{font-size:17px}
+  .wrap{padding-block:36px 56px}
+  .choices button{font-size:12px;padding:10px 2px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+  <h1>Read it <span class="twice">twice</span></h1>
+  <ol class="steps" aria-label="How it works">
+    <li><span>1</span><div>Read one line at a time. Tap how it feels.</div></li>
+    <li><span>2</span><div>Now read the whole poem again. Tap whether each line feels the same, darker or lighter.</div></li>
+    <li><span>3</span><div>See where your readings changed, then compare with mine.</div></li>
+  </ol>
+
+  <div class="picker" id="picker"></div>
+
+  <div class="reader" id="reader"></div>
+
+  <section class="overview" id="overview"></section>
+
+  <section class="method">
+    <h3>About the readings</h3>
+    <p>Each poem has three readings to compare with yours. VADER is a word-list sentiment model that scores each line on its own. My first reading scores each line knowing only the lines above it. My second reading scores the same line knowing how the poem ends. Where the first and second readings split is where the irony is.</p>
+    <p>The controls behave. “The Soldier” and “Mental Cases” mean what they say, and my two readings of each barely differ: average gaps of 0.07 and 0.11 on my ten-point scale, against 1.9 to 3.4 for the ironic poems. VADER cannot make that distinction. It gives “Richard Cory,” “War Is Kind” and “The Soldier” almost the same score, between +0.976 and +0.992, and only Brooke means it.</p>
+    <ul class="caveats">
+      <li><b>My first reading is a reconstruction</b>I know these poems and much of the criticism on them. I can't read “Richard Cory” for the first time. My first-pass scores model what each line does to a reader who has only the title and the lines above it. They are not a record of a real first reading. Yours is, once.</li>
+      <li><b>One number per line is a simplification</b>In “Apologia” the joy is real; Owen tells you it was never meant for you. A single light-to-dark score flattens that. Read the size and position of the gaps; treat the exact values as judgment calls.</li>
+      <li><b>One scorer</b>These are one reader's whole-number judgments with no second rater. Your own readings are the check. If your biggest changes fall on the same lines as mine, the finding is about the poems.</li>
+      <li><b>Scales</b>You score on five steps, and on the reread you say how far each line moved. My readings and VADER's are drawn on the same five steps when you compare: one of your steps is two and a half points on my ten-point scale.</li>
+    </ul>
+    <p class="src">Texts from Project Gutenberg: Owen, <i>Poems</i>, ed. Sassoon (1920; <a href="https://www.gutenberg.org/ebooks/1034" target="_blank" rel="noopener">#1034</a>); Sassoon, <i>Counter-Attack</i> (1918; <a href="https://www.gutenberg.org/ebooks/8930" target="_blank" rel="noopener">#8930</a>); Hardy, <i>Time's Laughingstocks</i> (1909; <a href="https://www.gutenberg.org/ebooks/2997" target="_blank" rel="noopener">#2997</a>); Crane, <i>War Is Kind</i> (1899; <a href="https://www.gutenberg.org/ebooks/9870" target="_blank" rel="noopener">#9870</a>), with the Gutenberg typo “files” restored to “flies”; Brooke, <i>1914 and Other Poems</i> (1915; <a href="https://www.gutenberg.org/ebooks/33902" target="_blank" rel="noopener">#33902</a>); Robinson, <i>The Children of the Night</i> (1897; <a href="https://www.gutenberg.org/ebooks/313" target="_blank" rel="noopener">#313</a>). All public domain. VADER (Hutto &amp; Gilbert, 2014), default lexicon.</p>
+  </section>
+</div>
+<div class="bar" id="bar" hidden></div>
+
+<script>
+const DATA = [{"id": "richard-cory", "title": "Richard Cory", "author": "Edwin Arlington Robinson", "year": "1897", "group": "start", "teaser": "Sixteen lines about the most admired man in town. Start here.", "reveal": "The last line rewrites the fifteen before it. That is the whole method in one poem: the gap opens on the reread. VADER scores it +0.976, almost the same as Brooke's sincere sonnet.", "m": {"gap": 3.44, "whole": 0.976}, "lines": [{"t": "Whenever Richard Cory went down town,", "f": 1, "s": -1, "v": 0.0, "st": 0, "n": null}, {"t": "We people on the pavement looked at him:", "f": 1, "s": -1, "v": 0.0, "st": 0, "n": null}, {"t": "He was a gentleman from sole to crown,", "f": 3, "s": -1, "v": 0.0, "st": 0, "n": null}, {"t": "Clean favored, and imperially slim.", "f": 3, "s": -1, "v": 3.35, "st": 0, "n": null}, {"t": "And he was always quietly arrayed,", "f": 2, "s": -1, "v": 0.0, "st": 1, "n": null}, {"t": "And he was always human when he talked;", "f": 2, "s": -2, "v": 0.0, "st": 1, "n": null}, {"t": "But still he fluttered pulses when he said,", "f": 3, "s": -1, "v": 0.0, "st": 1, "n": null}, {"t": "“Good-morning,” and he glittered when he walked.", "f": 4, "s": -2, "v": 0.0, "st": 1, "n": "On first reading, “glittered” is pure admiration. On the reread, it is all surface: the town saw the shine and nothing under it. Sassoon's general also says “Good-morning.”"}, {"t": "And he was rich—yes, richer than a king—", "f": 3, "s": -2, "v": 2.63, "st": 2, "n": null}, {"t": "And admirably schooled in every grace:", "f": 3, "s": -1, "v": 3.71, "st": 2, "n": null}, {"t": "In fine, we thought that he was everything", "f": 3, "s": -3, "v": 1.01, "st": 2, "n": "“We thought.” Read forward, it is a summary. Reread, it is a confession: the whole poem is the town's misreading of a man."}, {"t": "To make us wish that we were in his place.", "f": 2, "s": -4, "v": 2.01, "st": 2, "n": null}, {"t": "So on we worked, and waited for the light,", "f": -1, "s": -2, "v": 0.0, "st": 3, "n": null}, {"t": "And went without the meat, and cursed the bread;", "f": -2, "s": -2, "v": 0.0, "st": 3, "n": null}, {"t": "And Richard Cory, one calm summer night,", "f": 1, "s": -3, "v": 1.59, "st": 3, "n": null}, {"t": "Went home and put a bullet through his head.", "f": -5, "s": -5, "v": 0.0, "st": 3, "n": null}]}, {"id": "the-general", "title": "The General", "author": "Siegfried Sassoon", "year": "1918", "group": "war", "teaser": "Seven lines. Two soldiers pass their general on the road to the front.", "reveal": "Harry and Jack's fond grumble becomes their epitaph. Sassoon was Owen's friend and first editor.", "m": {"gap": 2.0, "whole": -0.693}, "lines": [{"t": "“Good-morning; good-morning!” the General said", "f": 2, "s": -3, "v": 0.0, "st": 0, "n": "A cheerful greeting on the first pass. On the reread, it is the last friendly word these men got from the man who planned their deaths."}, {"t": "When we met him last week on our way to the line.", "f": 0, "s": -2, "v": 0.0, "st": 0, "n": null}, {"t": "Now the soldiers he smiled at are most of ’em dead,", "f": -4, "s": -4, "v": -1.32, "st": 0, "n": null}, {"t": "And we’re cursing his staff for incompetent swine.", "f": -3, "s": -3, "v": -2.38, "st": 0, "n": null}, {"t": "“He’s a cheery old card,” grunted Harry to Jack", "f": 2, "s": -3, "v": 2.79, "st": 0, "n": "Read forward, a fond grumble that pulls the poem back up after line 3. Reread, it is the soldiers' last verdict on the man who killed them, and they meant it kindly."}, {"t": "As they slogged up to Arras with rifle and pack.", "f": -1, "s": -3, "v": 0.0, "st": 0, "n": null}, {"t": "But he did for them both by his plan of attack.", "f": -5, "s": -5, "v": -3.16, "st": 1, "n": null}]}, {"id": "man-he-killed", "title": "The Man He Killed", "author": "Thomas Hardy", "year": "1902", "group": "war", "teaser": "A man in a pub explains why he once shot someone.", "reveal": "The irony is in the speaker. He keeps answering a question he cannot answer, and the reread hears every “of course” as a man talking himself into it.", "m": {"gap": 2.1, "whole": -0.969}, "lines": [{"t": "“Had he and I but met", "f": 1, "s": -1, "v": 0.0, "st": 0, "n": null}, {"t": "By some old ancient inn,", "f": 2, "s": -1, "v": 0.0, "st": 0, "n": null}, {"t": "We should have sat us down to wet", "f": 2, "s": -1, "v": 0.0, "st": 0, "n": null}, {"t": "Right many a nipperkin!", "f": 3, "s": -1, "v": 0.0, "st": 0, "n": "A nipperkin is a small measure of drink. First time through, it is pub warmth. Reread, it is a friendship that never got to happen."}, {"t": "“But ranged as infantry,", "f": -1, "s": -2, "v": 0.0, "st": 1, "n": null}, {"t": "And staring face to face,", "f": -2, "s": -2, "v": 0.0, "st": 1, "n": null}, {"t": "I shot at him as he at me,", "f": -3, "s": -3, "v": 0.0, "st": 1, "n": null}, {"t": "And killed him in his place.", "f": -4, "s": -4, "v": -3.35, "st": 1, "n": null}, {"t": "“I shot him dead because—", "f": -3, "s": -4, "v": -3.24, "st": 2, "n": null}, {"t": "Because he was my foe,", "f": -2, "s": -4, "v": -2.2, "st": 2, "n": "The stammer. Read forward, it is an answer. Reread, it is a man reaching for a reason and not finding one."}, {"t": "Just so: my foe of course he was;", "f": -1, "s": -4, "v": -2.2, "st": 2, "n": null}, {"t": "That’s clear enough; although", "f": -1, "s": -3, "v": 1.91, "st": 2, "n": null}, {"t": "“He thought he’d ’list, perhaps,", "f": 0, "s": -2, "v": 0.0, "st": 3, "n": null}, {"t": "Off-hand like—just as I—", "f": 0, "s": -3, "v": 0.0, "st": 3, "n": null}, {"t": "Was out of work—had sold his traps—", "f": -2, "s": -3, "v": 0.0, "st": 3, "n": null}, {"t": "No other reason why.", "f": -2, "s": -4, "v": -1.48, "st": 3, "n": null}, {"t": "“Yes; quaint and curious war is!", "f": 0, "s": -4, "v": -2.19, "st": 4, "n": "A shrug on the first pass. On the reread, the understatement is the horror: “quaint” is the only word he can find for having killed a man like himself."}, {"t": "You shoot a fellow down", "f": -3, "s": -4, "v": -1.7, "st": 4, "n": null}, {"t": "You’d treat if met where any bar is,", "f": 1, "s": -3, "v": 2.01, "st": 4, "n": null}, {"t": "Or help to half-a-crown.”", "f": 1, "s": -3, "v": 2.01, "st": 4, "n": null}]}, {"id": "war-is-kind", "title": "War Is Kind", "author": "Stephen Crane", "year": "1899", "group": "war", "teaser": "A refrain, said to a maiden, a child and a mother.", "reveal": "The gap is widest at the start and closes by the end. The refrain teaches you how to hear it, so the irony happens during the first reading. VADER: +0.992, the most positive score in the set.", "m": {"gap": 1.92, "whole": 0.992}, "lines": [{"t": "Do not weep, maiden, for war is kind.", "f": 1, "s": -4, "v": 1.8, "st": 0, "n": "The only time the refrain can be heard straight. By the end of the stanza it has already started to turn."}, {"t": "Because your lover threw wild hands toward the sky", "f": -3, "s": -4, "v": 2.93, "st": 0, "n": null}, {"t": "And the affrighted steed ran on alone,", "f": -3, "s": -4, "v": -1.25, "st": 0, "n": null}, {"t": "Do not weep.", "f": 0, "s": -3, "v": 2.29, "st": 0, "n": null}, {"t": "War is kind.", "f": -1, "s": -4, "v": -0.64, "st": 0, "n": null}, {"t": "Hoarse, booming drums of the regiment,", "f": 0, "s": -2, "v": 0.0, "st": 1, "n": null}, {"t": "Little souls who thirst for fight,", "f": -1, "s": -2, "v": -1.91, "st": 1, "n": null}, {"t": "These men were born to drill and die.", "f": -3, "s": -4, "v": -3.0, "st": 1, "n": null}, {"t": "The unexplained glory flies above them,", "f": 1, "s": -3, "v": 2.71, "st": 1, "n": null}, {"t": "Great is the battle-god, great, and his kingdom—", "f": 2, "s": -3, "v": 4.24, "st": 1, "n": null}, {"t": "A field where a thousand corpses lie.", "f": -5, "s": -5, "v": 0.0, "st": 1, "n": null}, {"t": "Do not weep, babe, for war is kind.", "f": -2, "s": -4, "v": 1.8, "st": 2, "n": null}, {"t": "Because your father tumbled in the yellow trenches,", "f": -4, "s": -4, "v": 0.0, "st": 2, "n": null}, {"t": "Raged at his breast, gulped and died,", "f": -5, "s": -5, "v": -3.83, "st": 2, "n": null}, {"t": "Do not weep.", "f": -2, "s": -3, "v": 2.29, "st": 2, "n": null}, {"t": "War is kind.", "f": -3, "s": -4, "v": -0.64, "st": 2, "n": null}, {"t": "Swift blazing flag of the regiment,", "f": 1, "s": -2, "v": 1.01, "st": 3, "n": null}, {"t": "Eagle with crest of red and gold,", "f": 2, "s": -2, "v": 0.0, "st": 3, "n": null}, {"t": "These men were born to drill and die.", "f": -3, "s": -4, "v": -3.0, "st": 3, "n": null}, {"t": "Point for them the virtue of the slaughter,", "f": -2, "s": -4, "v": 2.11, "st": 3, "n": null}, {"t": "Make plain to them the excellence of killing", "f": -2, "s": -4, "v": -0.39, "st": 3, "n": null}, {"t": "And a field where a thousand corpses lie.", "f": -5, "s": -5, "v": 0.0, "st": 3, "n": null}, {"t": "Mother whose heart hung humble as a button", "f": -1, "s": -4, "v": 3.18, "st": 4, "n": null}, {"t": "On the bright splendid shroud of your son,", "f": -2, "s": -5, "v": 3.86, "st": 4, "n": "“Bright splendid” is the flag again. Here it is a shroud."}, {"t": "Do not weep.", "f": -3, "s": -4, "v": 2.29, "st": 4, "n": null}, {"t": "War is kind.", "f": -4, "s": -5, "v": -0.64, "st": 4, "n": "By the last refrain the first reading has caught up with the second. The poem teaches you to hear the irony while you are still reading it."}]}, {"id": "dulce", "title": "Dulce et Decorum Est", "author": "Wilfred Owen", "year": "1917–18", "group": "war", "teaser": "A company marching back from the line. The title is Latin.", "reveal": "Nearly every line is dark on both readings. What the ending rereads is the title, which the last line calls a lie.", "m": {"gap": 0.5, "whole": -0.934}, "lines": [{"t": "Bent double, like old beggars under sacks,", "f": -3, "s": -3, "v": 1.81, "st": 0, "n": null}, {"t": "Knock-kneed, coughing like hags, we cursed through sludge,", "f": -4, "s": -4, "v": 1.81, "st": 0, "n": null}, {"t": "Till on the haunting flares we turned our backs,", "f": -3, "s": -3, "v": -1.59, "st": 0, "n": null}, {"t": "And towards our distant rest began to trudge.", "f": -2, "s": -3, "v": 0.0, "st": 0, "n": null}, {"t": "Men marched asleep. Many had lost their boots,", "f": -3, "s": -3, "v": -1.59, "st": 0, "n": null}, {"t": "But limped on, blood-shod. All went lame, all blind;", "f": -4, "s": -4, "v": -4.02, "st": 0, "n": null}, {"t": "Drunk with fatigue; deaf even to the hoots", "f": -3, "s": -3, "v": -2.63, "st": 0, "n": null}, {"t": "Of gas-shells dropping softly behind.", "f": -3, "s": -4, "v": 0.0, "st": 0, "n": null}, {"t": "Gas! GAS! Quick, boys!—An ecstasy of fumbling", "f": -4, "s": -4, "v": 3.49, "st": 1, "n": null}, {"t": "Fitting the clumsy helmets just in time,", "f": -2, "s": -3, "v": 0.0, "st": 1, "n": null}, {"t": "But someone still was yelling out and stumbling", "f": -4, "s": -4, "v": 0.0, "st": 1, "n": null}, {"t": "And flound’ring like a man in fire or lime.—", "f": -5, "s": -5, "v": 0.13, "st": 1, "n": null}, {"t": "Dim through the misty panes and thick green light,", "f": -3, "s": -4, "v": 0.0, "st": 1, "n": null}, {"t": "As under a green sea, I saw him drowning.", "f": -5, "s": -5, "v": 0.0, "st": 1, "n": null}, {"t": "In all my dreams before my helpless sight", "f": -4, "s": -4, "v": -0.39, "st": 2, "n": null}, {"t": "He plunges at me, guttering, choking, drowning.", "f": -5, "s": -5, "v": -2.29, "st": 2, "n": null}, {"t": "If in some smothering dreams, you too could pace", "f": -4, "s": -4, "v": 0.39, "st": 3, "n": null}, {"t": "Behind the wagon that we flung him in,", "f": -4, "s": -4, "v": 0.0, "st": 3, "n": null}, {"t": "And watch the white eyes writhing in his face,", "f": -5, "s": -5, "v": 0.0, "st": 3, "n": null}, {"t": "His hanging face, like a devil’s sick of sin,", "f": -5, "s": -5, "v": -3.3, "st": 3, "n": null}, {"t": "If you could hear, at every jolt, the blood", "f": -5, "s": -5, "v": 0.0, "st": 3, "n": null}, {"t": "Come gargling from the froth-corrupted lungs", "f": -5, "s": -5, "v": 0.0, "st": 3, "n": null}, {"t": "Bitter as the cud", "f": -4, "s": -4, "v": -2.11, "st": 3, "n": null}, {"t": "Of vile, incurable sores on innocent tongues,—", "f": -5, "s": -5, "v": -2.01, "st": 3, "n": null}, {"t": "My friend, you would not tell with such high zest", "f": -2, "s": -4, "v": 2.47, "st": 3, "n": null}, {"t": "To children ardent for some desperate glory,", "f": -2, "s": -4, "v": 3.24, "st": 3, "n": null}, {"t": "The old Lie: Dulce et decorum est", "f": -4, "s": -5, "v": 0.0, "st": 3, "n": null}, {"t": "Pro patria mori.", "f": 0, "s": -5, "v": 0.0, "st": 3, "n": "Without Latin, a solemn phrase. With it: “it is sweet and fitting to die for one's country.” The poem has been dark from line 1, so what the ending rereads is the title. The first words you saw were the lie."}]}, {"id": "anthem", "title": "Anthem for Doomed Youth", "author": "Wilfred Owen", "year": "1917", "group": "war", "teaser": "A sonnet that asks what funeral the war dead will get.", "reveal": "The first eight lines are loud and plainly bitter. The last six go quiet, and their gentleness is what the reread turns over. VADER: −0.462.", "m": {"gap": 1.86, "whole": -0.462}, "lines": [{"t": "What passing-bells for these who die as cattle?", "f": -3, "s": -4, "v": -3.0, "st": 0, "n": null}, {"t": "Only the monstrous anger of the guns.", "f": -4, "s": -4, "v": -2.86, "st": 0, "n": null}, {"t": "Only the stuttering rifles' rapid rattle", "f": -3, "s": -3, "v": -1.59, "st": 0, "n": null}, {"t": "Can patter out their hasty orisons.", "f": -3, "s": -4, "v": 0.0, "st": 0, "n": null}, {"t": "No mockeries for them; no prayers nor bells,", "f": -3, "s": -3, "v": -0.02, "st": 0, "n": null}, {"t": "Nor any voice of mourning save the choirs,—", "f": -1, "s": -4, "v": 0.39, "st": 0, "n": "Read forward, “choirs” promises the one decent rite the poem might grant. The next line takes it back: the choir is shellfire. The gap here is small and fast, a two-line irony, practice for the larger one in the sestet."}, {"t": "The shrill, demented choirs of wailing shells;", "f": -5, "s": -5, "v": 0.0, "st": 0, "n": null}, {"t": "And bugles calling for them from sad shires.", "f": -2, "s": -3, "v": -2.38, "st": 0, "n": null}, {"t": "What candles may be held to speed them all?", "f": -1, "s": -3, "v": 0.0, "st": 1, "n": null}, {"t": "Not in the hands of boys, but in their eyes", "f": -1, "s": -3, "v": 0.0, "st": 1, "n": null}, {"t": "Shall shine the holy glimmers of goodbyes.", "f": 2, "s": -3, "v": 0.0, "st": 1, "n": "On first pass this sounds like comfort, a candle-lit farewell. Knowing the close, the “holy glimmers” are the only funeral light these men will get, shining in eyes that are saying goodbye."}, {"t": "The pallor of girls' brows shall be their pall;", "f": 0, "s": -4, "v": 0.0, "st": 1, "n": null}, {"t": "Their flowers the tenderness of patient minds,", "f": 3, "s": -3, "v": 2.11, "st": 1, "n": "The gentlest line in the poem and the largest reversal. “Patient” reads as serene until the last line shows what the patience is for: waiting, every evening, for someone who will not come back."}, {"t": "And each slow dusk a drawing-down of blinds.", "f": -4, "s": -5, "v": 0.0, "st": 1, "n": "Blinds were drawn in a house of mourning. The last line turns every nightfall into that house, and the reader goes back through the sestet hearing it as a wake rather than a blessing."}]}, {"id": "apologia", "title": "Apologia pro Poemate Meo", "author": "Wilfred Owen", "year": "1917", "group": "war", "teaser": "“A defence of my poem.” A soldier describes what he found at the front.", "reveal": "Seven stanzas of joy, glory and fellowship, then two that turn on the reader. VADER called it cheerful: +0.815.", "m": {"gap": 2.92, "whole": 0.815}, "lines": [{"t": "I, too, saw God through mud—", "f": 2, "s": -1, "v": 1.37, "st": 0, "n": "The Latin title promises a defence of the poem. A first reader takes the opening as a claim to vision. By the end, the vision is real but it is not the reader's to share, and that changes what every claim of joy is doing."}, {"t": "The mud that cracked on cheeks when wretches smiled.", "f": 0, "s": -2, "v": 2.71, "st": 0, "n": null}, {"t": "War brought more glory to their eyes than blood,", "f": 2, "s": -2, "v": -0.14, "st": 0, "n": null}, {"t": "And gave their laughs more glee than shakes a child.", "f": 3, "s": -2, "v": 4.13, "st": 0, "n": null}, {"t": "Merry it was to laugh there—", "f": 3, "s": -3, "v": 3.98, "st": 1, "n": "The line a lexicon loves. Reread, the merriment is the very thing the last line says you are not worth. It is still merriment; it has become evidence against the listener."}, {"t": "Where death becomes absurd and life absurder.", "f": -1, "s": -3, "v": -3.0, "st": 1, "n": null}, {"t": "For power was on us as we slashed bones bare", "f": -1, "s": -4, "v": -1.13, "st": 1, "n": null}, {"t": "Not to feel sickness or remorse of murder.", "f": -1, "s": -4, "v": -3.89, "st": 1, "n": null}, {"t": "I, too, have dropped off fear—", "f": 2, "s": -2, "v": 0.0, "st": 2, "n": null}, {"t": "Behind the barrage, dead as my platoon,", "f": -2, "s": -4, "v": -3.24, "st": 2, "n": null}, {"t": "And sailed my spirit surging, light and clear", "f": 3, "s": -2, "v": 2.55, "st": 2, "n": null}, {"t": "Past the entanglement where hopes lay strewn;", "f": -1, "s": -3, "v": 2.11, "st": 2, "n": null}, {"t": "And witnessed exultation—", "f": 3, "s": -2, "v": 0.0, "st": 3, "n": null}, {"t": "Faces that used to curse me, scowl for scowl,", "f": -1, "s": -2, "v": -2.71, "st": 3, "n": null}, {"t": "Shine and lift up with passion of oblation,", "f": 3, "s": -3, "v": 2.29, "st": 3, "n": "“Oblation” is a sacrificial offering. A first reader hears devotion. The reread hears who is being offered."}, {"t": "Seraphic for an hour; though they were foul.", "f": 2, "s": -3, "v": 0.0, "st": 3, "n": null}, {"t": "I have made fellowships—", "f": 3, "s": -1, "v": 0.0, "st": 4, "n": null}, {"t": "Untold of happy lovers in old song.", "f": 3, "s": -1, "v": 3.98, "st": 4, "n": null}, {"t": "For love is not the binding of fair lips", "f": 1, "s": -1, "v": 3.79, "st": 4, "n": null}, {"t": "With the soft silk of eyes that look and long,", "f": 2, "s": -1, "v": 0.0, "st": 4, "n": null}, {"t": "By Joy, whose ribbon slips,—", "f": 1, "s": -1, "v": 2.93, "st": 5, "n": null}, {"t": "But wound with war's hard wire whose stakes are strong;", "f": 0, "s": -3, "v": 2.96, "st": 5, "n": null}, {"t": "Bound with the bandage of the arm that drips;", "f": -1, "s": -3, "v": 0.0, "st": 5, "n": null}, {"t": "Knit in the welding of the rifle-thong.", "f": 0, "s": -2, "v": 0.0, "st": 5, "n": null}, {"t": "I have perceived much beauty", "f": 3, "s": -2, "v": 2.93, "st": 6, "n": null}, {"t": "In the hoarse oaths that kept our courage straight;", "f": 1, "s": -2, "v": 3.12, "st": 6, "n": null}, {"t": "Heard music in the silentness of duty;", "f": 3, "s": -2, "v": 0.0, "st": 6, "n": null}, {"t": "Found peace where shell-storms spouted reddest spate.", "f": 2, "s": -4, "v": 2.71, "st": 6, "n": null}, {"t": "Nevertheless, except you share", "f": -1, "s": -2, "v": 1.48, "st": 7, "n": null}, {"t": "With them in hell the sorrowful dark of hell,", "f": -4, "s": -4, "v": -4.62, "st": 7, "n": null}, {"t": "Whose world is but the trembling of a flare,", "f": -3, "s": -3, "v": -2.51, "st": 7, "n": null}, {"t": "And heaven but as the highway for a shell,", "f": -3, "s": -4, "v": 1.42, "st": 7, "n": null}, {"t": "You shall not hear their mirth:", "f": -2, "s": -3, "v": -2.22, "st": 8, "n": null}, {"t": "You shall not come to think them well content", "f": -2, "s": -3, "v": 1.37, "st": 8, "n": null}, {"t": "By any jest of mine. These men are worth", "f": -1, "s": -2, "v": 1.13, "st": 8, "n": null}, {"t": "Your tears: You are not worth their merriment.", "f": -4, "s": -5, "v": -3.27, "st": 8, "n": "The turn the whole poem was built to deliver. It does not cancel the joy. It tells you the joy was never addressed to you."}]}, {"id": "spring-offensive", "title": "Spring Offensive", "author": "Wilfred Owen", "year": "1918", "group": "war", "teaser": "Owen's last finished poem. Soldiers rest on a hillside in May.", "reveal": "Four stanzas of grass, buttercups and May breeze before the order comes. VADER's most positive score in the set: +0.977.", "m": {"gap": 2.09, "whole": 0.977}, "lines": [{"t": "Halted against the shade of a last hill,", "f": -1, "s": -3, "v": 0.0, "st": 0, "n": "The title is the first clue a lexicon ignores. A reader who knows the war hears “offensive” as an attack, so even the first pass never fully relaxes. “Last hill” lands harder once you know it was literally last."}, {"t": "They fed, and, lying easy, were at ease", "f": 2, "s": -2, "v": 1.25, "st": 0, "n": null}, {"t": "And, finding comfortable chests and knees", "f": 2, "s": -2, "v": 2.55, "st": 0, "n": null}, {"t": "Carelessly slept. But many there stood still", "f": 0, "s": -2, "v": -0.64, "st": 0, "n": null}, {"t": "To face the stark, blank sky beyond the ridge,", "f": -2, "s": -3, "v": 0.0, "st": 0, "n": null}, {"t": "Knowing their feet had come to the end of the world.", "f": -3, "s": -4, "v": 0.0, "st": 0, "n": null}, {"t": "Marvelling they stood, and watched the long grass swirled", "f": 2, "s": -1, "v": 0.0, "st": 1, "n": null}, {"t": "By the May breeze, murmurous with wasp and midge,", "f": 3, "s": -1, "v": 0.0, "st": 1, "n": "Read forward, this is Keats: a summer afternoon humming with insects. Reread, it is the ground they are about to cross."}, {"t": "For though the summer oozed into their veins", "f": 1, "s": -2, "v": 0.0, "st": 1, "n": null}, {"t": "Like the injected drug for their bones' pains,", "f": -1, "s": -3, "v": -0.39, "st": 1, "n": null}, {"t": "Sharp on their souls hung the imminent line of grass,", "f": -2, "s": -3, "v": 0.0, "st": 1, "n": null}, {"t": "Fearfully flashed the sky's mysterious glass.", "f": -2, "s": -3, "v": -2.47, "st": 1, "n": null}, {"t": "Hour after hour they ponder the warm field—", "f": 1, "s": -2, "v": 1.13, "st": 2, "n": null}, {"t": "And the far valley behind, where the buttercups", "f": 3, "s": -2, "v": 0.0, "st": 2, "n": null}, {"t": "Had blessed with gold their slow boots coming up,", "f": 3, "s": -2, "v": 3.0, "st": 2, "n": "The gold buttercups come back sixteen lines later as “soft sudden cups” that open in the ground for their blood. After that, the first cups cannot be read innocently: the meadow was already shaped like the craters."}, {"t": "Where even the little brambles would not yield,", "f": 0, "s": -3, "v": 0.0, "st": 2, "n": null}, {"t": "But clutched and clung to them like sorrowing hands;", "f": -1, "s": -4, "v": -0.39, "st": 2, "n": "On first pass a pretty personification. On the reread, the land itself is trying to hold the men back."}, {"t": "They breathe like trees unstirred.", "f": 2, "s": -2, "v": 1.81, "st": 2, "n": null}, {"t": "Till like a cold gust thrilled the little word", "f": -2, "s": -3, "v": 3.3, "st": 3, "n": null}, {"t": "At which each body and its soul begird", "f": -1, "s": -3, "v": 0.0, "st": 3, "n": null}, {"t": "And tighten them for battle. No alarms", "f": -2, "s": -3, "v": -0.99, "st": 3, "n": null}, {"t": "Of bugles, no high flags, no clamorous haste—", "f": 0, "s": -2, "v": -2.63, "st": 3, "n": null}, {"t": "Only a lift and flare of eyes that faced", "f": 1, "s": -2, "v": 0.0, "st": 3, "n": null}, {"t": "The sun, like a friend with whom their love is done.", "f": -1, "s": -3, "v": 4.36, "st": 3, "n": null}, {"t": "O larger shone that smile against the sun,—", "f": 2, "s": -3, "v": 1.81, "st": 3, "n": "Read forward, a smile of courage. Reread, it is a farewell to the sun, the warmth and the life of the opening stanzas."}, {"t": "Mightier than his whose bounty these have spurned.", "f": 1, "s": -3, "v": 0.0, "st": 3, "n": null}, {"t": "So, soon they topped the hill, and raced together", "f": 1, "s": -3, "v": 0.0, "st": 4, "n": null}, {"t": "Over an open stretch of herb and heather", "f": 1, "s": -3, "v": 0.0, "st": 4, "n": null}, {"t": "Exposed. And instantly the whole sky burned", "f": -4, "s": -4, "v": -0.39, "st": 4, "n": null}, {"t": "With fury against them; and soft sudden cups", "f": -4, "s": -5, "v": -2.86, "st": 4, "n": null}, {"t": "Opened in thousands for their blood; and the green slopes", "f": -5, "s": -5, "v": 0.0, "st": 4, "n": null}, {"t": "Chasmed and steepened sheer to infinite space.", "f": -4, "s": -5, "v": 0.0, "st": 4, "n": null}, {"t": "Of them who running on that last high place", "f": -3, "s": -3, "v": 0.0, "st": 5, "n": null}, {"t": "Leapt to swift unseen bullets, or went up", "f": -4, "s": -4, "v": 1.01, "st": 5, "n": null}, {"t": "On the hot blast and fury of hell's upsurge,", "f": -5, "s": -5, "v": -2.86, "st": 5, "n": null}, {"t": "Or plunged and fell away past this world's verge,", "f": -4, "s": -5, "v": 0.0, "st": 5, "n": null}, {"t": "Some say God caught them even before they fell.", "f": 1, "s": -2, "v": 1.37, "st": 5, "n": "“Some say.” The poem reports a consolation without endorsing it, and the closing question answers it: the men who came back will not speak of it."}, {"t": "But what say such as from existence' brink", "f": -2, "s": -3, "v": 0.0, "st": 6, "n": null}, {"t": "Ventured but drave too swift to sink.", "f": -2, "s": -3, "v": 1.48, "st": 6, "n": null}, {"t": "The few who rushed in the body to enter hell,", "f": -4, "s": -4, "v": -3.4, "st": 6, "n": null}, {"t": "And there out-fiending all its fiends and flames", "f": -4, "s": -5, "v": 0.0, "st": 6, "n": null}, {"t": "With superhuman inhumanities,", "f": -4, "s": -5, "v": 0.0, "st": 6, "n": null}, {"t": "Long-famous glories, immemorial shames—", "f": -2, "s": -4, "v": 2.38, "st": 6, "n": null}, {"t": "And crawling slowly back, have by degrees", "f": -2, "s": -3, "v": 0.0, "st": 6, "n": null}, {"t": "Regained cool peaceful air in wonder—", "f": 1, "s": -2, "v": 3.35, "st": 6, "n": null}, {"t": "Why speak they not of comrades that went under?", "f": -4, "s": -5, "v": 0.0, "st": 6, "n": null}]}, {"id": "the-soldier", "title": "The Soldier", "author": "Rupert Brooke", "year": "1914", "group": "control", "teaser": "A sonnet on dying abroad, written in the first months of the war.", "reveal": "It means what it says. The two readings barely differ. If it darkened for you, the irony came from you, and that is worth knowing too. VADER: +0.983, correct for once, and indistinguishable from its score for “Richard Cory.”", "m": {"gap": 0.07, "whole": 0.983}, "lines": [{"t": "If I should die, think only this of me:", "f": 0, "s": 1, "v": -3.0, "st": 0, "n": "The one line that moves, and it moves up: knowing the ending, the mention of death reads as gentler. If the whole poem darkened for you, ask whether it was Brooke or the Owen you read before it."}, {"t": "That there’s some corner of a foreign field", "f": 1, "s": 1, "v": 0.0, "st": 0, "n": null}, {"t": "That is for ever England. There shall be", "f": 3, "s": 3, "v": 0.0, "st": 0, "n": null}, {"t": "In that rich earth a richer dust concealed;", "f": 2, "s": 2, "v": 3.95, "st": 0, "n": null}, {"t": "A dust whom England bore, shaped, made aware,", "f": 2, "s": 2, "v": -1.25, "st": 0, "n": null}, {"t": "Gave, once, her flowers to love, her ways to roam,", "f": 3, "s": 3, "v": 3.18, "st": 0, "n": null}, {"t": "A body of England’s, breathing English air,", "f": 3, "s": 3, "v": 0.0, "st": 0, "n": null}, {"t": "Washed by the rivers, blest by suns of home.", "f": 4, "s": 4, "v": 0.0, "st": 0, "n": null}, {"t": "And think, this heart, all evil shed away,", "f": 3, "s": 3, "v": 0.77, "st": 1, "n": null}, {"t": "A pulse in the eternal mind, no less", "f": 3, "s": 3, "v": -1.48, "st": 1, "n": null}, {"t": "Gives somewhere back the thoughts by England given;", "f": 3, "s": 3, "v": 0.0, "st": 1, "n": null}, {"t": "Her sights and sounds; dreams happy as her day;", "f": 4, "s": 4, "v": 3.75, "st": 1, "n": null}, {"t": "And laughter, learnt of friends; and gentleness,", "f": 4, "s": 4, "v": 3.71, "st": 1, "n": null}, {"t": "In hearts at peace, under an English heaven.", "f": 4, "s": 4, "v": 4.51, "st": 1, "n": null}]}, {"id": "mental-cases", "title": "Mental Cases", "author": "Wilfred Owen", "year": "1918", "group": "control", "teaser": "Owen describes shell-shocked men in a hospital ward.", "reveal": "No bait and no consolation to undo. The only shift is a pronoun: by the end, “us” are the people who did this.", "m": {"gap": 0.11, "whole": -0.986}, "lines": [{"t": "Who are these? Why sit they here in twilight?", "f": -1, "s": -2, "v": 0.0, "st": 0, "n": null}, {"t": "Wherefore rock they, purgatorial shadows,", "f": -3, "s": -3, "v": 0.0, "st": 0, "n": null}, {"t": "Drooping tongues from jaws that slob their relish,", "f": -4, "s": -4, "v": 0.0, "st": 0, "n": null}, {"t": "Baring teeth that leer like skulls' tongues wicked?", "f": -4, "s": -4, "v": -1.13, "st": 0, "n": null}, {"t": "Stroke on stroke of pain,—but what slow panic,", "f": -4, "s": -4, "v": -2.55, "st": 0, "n": null}, {"t": "Gouged these chasms round their fretted sockets?", "f": -4, "s": -4, "v": 0.0, "st": 0, "n": null}, {"t": "Ever from their hair and through their hand palms", "f": -3, "s": -3, "v": 2.47, "st": 0, "n": null}, {"t": "Misery swelters. Surely we have perished", "f": -4, "s": -5, "v": -1.01, "st": 0, "n": "The only real shift in the poem is a pronoun. On first reading, “we” is the speaker recoiling, as if he has died and woken among the damned. By the last line, “us” are the ones who did this to them, and this early “we” is pulled into the indictment."}, {"t": "Sleeping, and walk hell; but who these hellish?", "f": -4, "s": -4, "v": -4.31, "st": 0, "n": null}, {"t": "—These are men whose minds the Dead have ravished.", "f": -5, "s": -5, "v": -3.24, "st": 1, "n": null}, {"t": "Memory fingers in their hair of murders,", "f": -4, "s": -4, "v": -3.06, "st": 1, "n": null}, {"t": "Multitudinous murders they once witnessed.", "f": -5, "s": -5, "v": -3.06, "st": 1, "n": null}, {"t": "Wading sloughs of flesh these helpless wander,", "f": -5, "s": -5, "v": -2.29, "st": 1, "n": null}, {"t": "Treading blood from lungs that had loved laughter.", "f": -4, "s": -4, "v": 3.98, "st": 1, "n": null}, {"t": "Always they must see these things and hear them,", "f": -3, "s": -3, "v": 0.0, "st": 1, "n": null}, {"t": "Batter of guns and shatter of flying muscles,", "f": -5, "s": -5, "v": 0.0, "st": 1, "n": null}, {"t": "Carnage incomparable and human squander", "f": -5, "s": -5, "v": 0.0, "st": 1, "n": null}, {"t": "Rucked too thick for these men's extrication.", "f": -4, "s": -4, "v": 0.0, "st": 1, "n": null}, {"t": "Therefore still their eyeballs shrink tormented", "f": -4, "s": -4, "v": 0.0, "st": 2, "n": null}, {"t": "Back into their brains, because on their sense", "f": -3, "s": -3, "v": 0.0, "st": 2, "n": null}, {"t": "Sunlight seems a bloodsmear; night comes blood-black;", "f": -5, "s": -5, "v": 0.0, "st": 2, "n": null}, {"t": "Dawn breaks open like a wound that bleeds afresh", "f": -5, "s": -5, "v": 1.81, "st": 2, "n": null}, {"t": "—Thus their heads wear this hilarious, hideous,", "f": -4, "s": -4, "v": 2.4, "st": 2, "n": "“Hilarious” is the one word here a lexicon will score as happy. A reader never does, on either pass: it sits next to “hideous” and the smile it names belongs to a corpse."}, {"t": "Awful falseness of set-smiling corpses.", "f": -5, "s": -5, "v": -2.29, "st": 2, "n": null}, {"t": "—Thus their hands are plucking at each other;", "f": -3, "s": -3, "v": 0.0, "st": 2, "n": null}, {"t": "Picking at the rope-knouts of their scourging;", "f": -4, "s": -4, "v": 0.0, "st": 2, "n": null}, {"t": "Snatching after us who smote them, brother,", "f": -4, "s": -5, "v": 0.0, "st": 2, "n": null}, {"t": "Pawing us who dealt them war and madness.", "f": -5, "s": -5, "v": -3.89, "st": 2, "n": null}]}];
+const GROUPS = [["start","Start here"],["war","The war poems"],["control","Controls: poems with no turn"]];
+const FIRST = [[-2,"Very dark"],[-1,"Dark"],[0,"Neutral"],[1,"Light"],[2,"Very light"]];
+const SECOND = [[-2,"Much darker"],[-1,"Darker"],[0,"Same"],[1,"Lighter"],[2,"Much lighter"]];
+const nameOf = v=>(FIRST.find(x=>x[0]===v)||[0,"—"])[1].toLowerCase();
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const fresh = ()=>({phase:'intro',idx:0,first:[],delta:[],compare:false});
+const S = {}; DATA.forEach(p=>{S[p.id]=store.get('rit-'+p.id)||fresh();});
+let cur = DATA[0].id, active=-1;
+try{const h=location.hash.slice(1); if(DATA.some(p=>p.id===h)) cur=h;}catch(e){}
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=()=>DATA.find(p=>p.id===cur);
+const save=id=>store.set('rit-'+id,S[id]);
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+
+function picker(){
+  $('#picker').innerHTML = GROUPS.map(([g,label])=>`<div class="group"><h3>${label}</h3><div class="chips">${
+    DATA.filter(p=>p.group===g).map(p=>`<button class="chip" data-id="${p.id}" aria-current="${p.id===cur}">${esc(p.title)}${S[p.id].phase==='done'?'<span class="tick" aria-label="done">✓</span>':''}</button>`).join('')
+  }</div></div>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    cur=b.dataset.id; active=-1; try{history.replaceState(null,'','#'+cur)}catch(e){}
+    render(); $('#reader').scrollIntoView({block:'start'});
+  });
+}
+
+function chart(lines, series, ymax){
+  const W=520,H=280,L=56,R=8,T=16,B=36,n=lines.length;
+  const x=i=>L+(n===1?0:i*(W-L-R)/(n-1)), y=v=>T+(ymax-v)/(2*ymax)*(H-T-B);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line-by-line readings">`;
+  let a=0;
+  for(let i=1;i<=n;i++) if(i===n||lines[i].st!==lines[i-1].st){
+    if(lines[a].st%2===1) s+=`<rect x="${x(a)-4}" y="${T}" width="${x(i-1)-x(a)+8}" height="${H-T-B}" fill="#f6f6f6"/>`;
+    a=i;
+  }
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--hair)" stroke-width="1.5"/>`;
+  s+=`<text x="${L-8}" y="${y(ymax)+14}" text-anchor="end">light</text><text x="${L-8}" y="${y(0)+5}" text-anchor="end">0</text><text x="${L-8}" y="${y(-ymax)}" text-anchor="end">dark</text>`;
+  s+=`<text x="${L}" y="${H-8}">line 1</text><text x="${W-R}" y="${H-8}" text-anchor="end">line ${n}</text>`;
+  series.forEach(q=>{
+    if(q.gap){
+      const pts=q.a.map((v,i)=>`${x(i)},${y(v)}`).concat(q.b.map((v,i)=>[i,v]).reverse().map(([i,v])=>`${x(i)},${y(v)}`));
+      s+=`<polygon points="${pts.join(' ')}" fill="var(--gap)"/>`; return;
+    }
+    s+=`<polyline points="${q.v.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${q.c}" stroke-width="${q.w}" ${q.dash?`stroke-dasharray="${q.dash}"`:''} stroke-linejoin="round" opacity="${q.o||1}"/>`;
+    if(q.dots) q.v.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===active?5:2.6}" fill="${q.c}"/>`;});
+  });
+  if(active>=0) s+=`<line x1="${x(active)}" x2="${x(active)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1"/>`;
+  const w=(W-L-R)/Math.max(n-1,1);
+  for(let i=0;i<n;i++) s+=`<rect data-i="${i}" x="${x(i)-w/2}" y="${T}" width="${w}" height="${H-T-B}" fill="transparent" style="cursor:pointer"><title>Line ${i+1}</title></rect>`;
+  return s+'</svg>';
+}
+
+function render(){
+  picker(); overview();
+  const p=P(), st=S[p.id], L=p.lines, R=$('#reader'), bar=$('#bar');
+  const head=`<h2>${esc(p.title)}</h2><p class="by">${esc(p.author)} · ${esc(p.year)}</p>`;
+  document.body.classList.toggle('reading', st.phase==='first'||st.phase==='second');
+  bar.hidden = !(st.phase==='first'||st.phase==='second');
+
+  if(st.phase==='intro'){
+    R.innerHTML = `${head}<p class="teaser">${esc(p.teaser)}</p>
+      <div class="actions"><button class="btn primary" id="begin">Begin reading</button>
+      <button class="btn link" id="skip">Skip and show my readings</button></div>`;
+    $('#begin').onclick=()=>{st.phase='first';st.idx=0;save(p.id);render();focusCurrent();};
+    $('#skip').onclick=()=>{st.phase='done';st.skipped=true;st.compare=true;save(p.id);render();};
+    return;
+  }
+
+  if(st.phase==='first'||st.phase==='second'){
+    let rows='',s0=0;
+    L.forEach((l,i)=>{
+      if(st.phase==='first'&&i>st.idx) return;
+      if(l.st!==s0){rows+='<li class="stz" aria-hidden="true"></li>';s0=l.st;}
+      const cls = i===st.idx?' current':'';
+      let tag='';
+      if(st.phase==='second'&&i<st.idx){const d=st.delta[i]; tag=`<span class="tag${d?' changed':''}">${d===0?'same':d<0?'darker':'lighter'}</span>`;}
+      rows+=`<li class="row${cls}" id="ln-${i}"><span class="num">${i+1}</span><span class="ln">${esc(l.t)}</span>${tag}</li>`;
+    });
+    const label = st.phase==='first' ? 'First reading' : 'Second reading';
+    R.innerHTML = `${head}<p class="teaser">${label}${st.phase==='second'?': you know the ending now.':': one line at a time.'}</p><ol class="poem">${rows}</ol>`;
+    const opts = st.phase==='first'?FIRST:SECOND;
+    const q = st.phase==='first' ? 'How does this line feel?' : `First time it felt ${nameOf(st.first[st.idx])}. Now?`;
+    bar.innerHTML = `<div class="bar-in"><div class="bar-q"><b>${q}</b><small>line ${st.idx+1} of ${L.length}</small></div>
+      <div class="choices" role="group" aria-label="${q}">${opts.map(([v,t])=>`<button data-v="${v}" ${st.phase==='first'&&st.first[st.idx]===v?'class="was"':''}>${t}</button>`).join('')}</div>
+      <div class="bar-foot"><button class="btn link" id="back" ${st.idx===0&&st.phase==='first'?'disabled':''}>Back one line</button><button class="btn link" id="quit">Start over</button></div></div>`;
+    bar.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{
+      const v=+b.dataset.v;
+      if(st.phase==='first'){st.first[st.idx]=v; st.idx++; if(st.idx>=L.length){st.phase='second';st.idx=0;}}
+      else {st.delta[st.idx]=v; st.idx++; if(st.idx>=L.length){st.phase='done';}}
+      save(p.id); render(); if(st.phase==='done') $('#reader').scrollIntoView({block:'start'}); else focusCurrent();
+    });
+    $('#back',bar).onclick=()=>{ if(st.idx>0) st.idx--; else if(st.phase==='second'){st.phase='first';st.idx=L.length-1;} save(p.id); render(); focusCurrent(); };
+    $('#quit',bar).onclick=()=>{S[p.id]=fresh(); save(p.id); render();};
+    return;
+  }
+
+  // done
+  const scaled = v=>Math.round(v*0.4*100)/100;
+  const has = !st.skipped && st.first.length===L.length;
+  let html = head;
+  if(has){
+    const second = st.first.map((f,i)=>f+st.delta[i]);
+    const ymax = Math.max(2, ...second.map(Math.abs));
+    const gap = st.delta.reduce((a,d)=>a+Math.abs(d),0)/L.length;
+    const order = L.map((_,i)=>i).filter(i=>st.delta[i]!==0).sort((a,b)=>Math.abs(st.delta[b])-Math.abs(st.delta[a])||a-b).slice(0,3);
+    const mine = p.m.gap*0.4;
+    let series=[{gap:true,a:st.first,b:second}];
+    if(st.compare) series.push(
+      {v:L.map(l=>scaled(l.v)),c:'var(--vader)',w:1.4,dash:'2 3'},
+      {v:L.map(l=>scaled(l.f)),c:'var(--ink)',w:1.4,dash:'6 4',o:.7},
+      {v:L.map(l=>scaled(l.s)),c:'var(--red)',w:1.4,dash:'6 4',o:.7});
+    series.push({v:st.first,c:'var(--ink)',w:2.4,dots:true},{v:second,c:'var(--red)',w:2.8,dots:true});
+    html += `<div class="results"><h3>Where your reading changed</h3>
+      <div class="chartbox">${chart(L,series,Math.max(ymax,st.compare?2:0))}</div>
+      <div class="key"><span><i class="sw f"></i>Your first reading</span><span><i class="sw s"></i>Your second reading</span><span><i class="sw g"></i>What the ending changed</span>${st.compare?'<span><i class="sw f d"></i><i class="sw s d"></i>Mine</span><span><i class="sw v"></i>VADER</span>':''}</div>
+      <p class="dchart-h">How far each line moved, in steps${st.compare?' (red: yours; outline: mine)':''}</p>
+      <div class="chartbox">${deltaChart(L,st.delta,st.compare?L.map(l=>Math.round((l.s-l.f)*0.4*10)/10):null)}</div>
+      <div class="figures"><div class="fig hot"><b>${gap.toFixed(2)}</b><small>Your average change, in steps</small></div>
+        <div class="fig"><b>${L.filter((_,i)=>st.delta[i]!==0).length} of ${L.length}</b><small>Lines that changed for you</small></div>
+        ${st.compare?`<div class="fig"><b>${mine.toFixed(2)}</b><small>My average change, in steps</small></div>`:''}</div>
+      ${order.length?`<ol class="top">${order.map(i=>`<li><span class="tag changed">line ${i+1} · ${sgn(st.delta[i])}</span><span class="ln">${esc(L[i].t)}</span></li>`).join('')}</ol>`:'<p class="reveal">Nothing changed for you on the reread.</p>'}
+      </div>`;
+  }
+  if(st.compare){
+    html += `<div class="compare"><h3>${has?'My reading':'My readings'}</h3><p class="reveal">${esc(p.reveal)}</p>`;
+    if(!has){
+      html += `<div class="chartbox">${chart(L,[{gap:true,a:L.map(l=>scaled(l.f)),b:L.map(l=>scaled(l.s))},{v:L.map(l=>scaled(l.v)),c:'var(--vader)',w:1.4,dash:'2 3'},{v:L.map(l=>scaled(l.f)),c:'var(--ink)',w:2.2,dots:true},{v:L.map(l=>scaled(l.s)),c:'var(--red)',w:2.6,dots:true}],2)}</div>
+      <div class="key"><span><i class="sw f"></i>My first reading</span><span><i class="sw s"></i>My second reading</span><span><i class="sw g"></i>What the ending changed</span><span><i class="sw v"></i>VADER</span></div>
+      <p class="dchart-h">How far each line moved on my reread, in steps</p>
+      <div class="chartbox">${deltaChart(L,null,L.map(l=>Math.round((l.s-l.f)*0.4*10)/10))}</div>`;
+    }
+    let rows='',s0=0;
+    L.forEach((l,i)=>{
+      if(l.st!==s0){rows+='<li class="stz" aria-hidden="true"></li>';s0=l.st;}
+      const d=Math.round((l.s-l.f)*0.4*10)/10;
+      rows+=`<li class="row clickable${i===active?' active':''}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><span class="ln${l.n?' noted':''}">${esc(l.t)}</span><span class="tag${d?' changed':''}">${d?sgn(d):''}</span>${l.n&&i===active?`<div class="note">${esc(l.n)}</div>`:''}</li>`;
+    });
+    html += `<p class="teaser">Tap a line marked * for a note on what the reread changes. The number is how far my reading moved, in your steps.</p><ol class="poem">${rows}</ol></div>`;
+  }
+  const nextIdx = DATA.findIndex(q=>q.id===cur)+1;
+  html += `<div class="actions">${!st.compare?'<button class="btn primary" id="cmp">Compare with my reading</button>':''}
+    ${nextIdx<DATA.length?`<button class="btn" id="next">Next poem: ${esc(DATA[nextIdx].title)}</button>`:''}
+    <button class="btn link" id="again">${has?'Read it again from the start':'Read it yourself'}</button></div>`;
+  R.innerHTML = html;
+  const c=$('#cmp',R); if(c) c.onclick=()=>{st.compare=true;save(p.id);render();};
+  const nx=$('#next',R); if(nx) nx.onclick=()=>{cur=DATA[nextIdx].id;active=-1;try{history.replaceState(null,'','#'+cur)}catch(e){};render();$('#reader').scrollIntoView({block:'start'});};
+  $('#again',R).onclick=()=>{S[p.id]=fresh();S[p.id].phase='first';save(p.id);render();focusCurrent();};
+  const pick=i=>{active=active===i?-1:i;render();const r=R.querySelector(`.row[data-i="${i}"]`);if(r)r.scrollIntoView({block:'nearest'});};
+  R.querySelectorAll('rect[data-i]').forEach(r=>r.addEventListener('click',()=>{ if(st.compare) pick(+r.dataset.i); }));
+  R.querySelectorAll('.row.clickable').forEach(r=>{r.onclick=()=>pick(+r.dataset.i); r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+r.dataset.i);}};});
+}
+function deltaChart(lines, yours, mine){
+  const W=520,H=190,L=56,R=8,T=12,B=30,n=lines.length;
+  const all=[...(yours||[]),...(mine||[])].map(Math.abs);
+  const ym=Math.max(2,...all);
+  const bw=(W-L-R)/n, y=v=>T+(ym-v)/(2*ym)*(H-T-B);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="How far each line moved on the reread">`;
+  s+=`<text x="${L-8}" y="${y(ym)+14}" text-anchor="end">lighter</text><text x="${L-8}" y="${y(-ym)}" text-anchor="end">darker</text>`;
+  s+=`<text x="${L}" y="${H-6}">line 1</text><text x="${W-R}" y="${H-6}" text-anchor="end">line ${n}</text>`;
+  for(let i=0;i<n;i++){
+    const x0=L+i*bw;
+    if(yours){const d=yours[i]; if(d) s+=`<rect x="${x0+bw*.15}" y="${Math.min(y(0),y(d))}" width="${bw*.7}" height="${Math.abs(y(d)-y(0))}" fill="var(--red)"/>`;}
+    if(mine){const d=mine[i]; if(d){
+      if(yours) s+=`<rect x="${x0+bw*.15}" y="${Math.min(y(0),y(d))}" width="${bw*.7}" height="${Math.abs(y(d)-y(0))}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+      else s+=`<rect x="${x0+bw*.15}" y="${Math.min(y(0),y(d))}" width="${bw*.7}" height="${Math.abs(y(d)-y(0))}" fill="var(--red)"/>`;}}
+  }
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1"/>`;
+  for(let i=0;i<n;i++) s+=`<rect data-i="${i}" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" style="cursor:pointer"><title>Line ${i+1}</title></rect>`;
+  return s+'</svg>';
+}
+function overview(){
+  const max=Math.max(...DATA.map(p=>p.m.gap*0.4),1.5);
+  const rows=DATA.map(p=>{
+    const st=S[p.id]; const done=!st.skipped&&st.first&&st.first.length===p.lines.length&&st.phase==='done';
+    const yours=done?st.delta.reduce((a,d)=>a+Math.abs(d),0)/p.lines.length:null;
+    const w=p.m.gap*0.4/max*100;
+    return `<button class="ov-row" data-id="${p.id}"><span class="ov-t">${esc(p.title)}<small>${esc(p.author)}</small></span>
+      <span class="ov-track"><span class="ov-bar" style="width:${w}%"></span>${yours!=null?`<span class="ov-you" style="left:calc(${Math.min(yours/max,1)*100}% - 1px)" title="You: ${yours.toFixed(2)}"></span>`:''}</span>
+      <span class="ov-v">${(p.m.whole>0?'+':'−')+Math.abs(p.m.whole).toFixed(2)}</span></button>`;
+  }).join('');
+  $('#overview').innerHTML=`<h3>All ten poems at a glance</h3>
+    <p>Red bars show how much my second reading moved from my first, averaged over each poem's lines. A black tick marks yours, once you have read a poem. The right-hand column is VADER's score for the whole poem, from −1 to +1.</p>
+    <div class="ov-head"><span>Poem</span><span>How much the reread changed</span><span>VADER</span></div>
+    <div class="ov">${rows}</div>`;
+  document.querySelectorAll('.ov-row').forEach(b=>b.onclick=()=>{cur=b.dataset.id;active=-1;try{history.replaceState(null,'','#'+cur)}catch(e){};render();$('#reader').scrollIntoView({block:'start'});});
+}
+function focusCurrent(){const c=document.querySelector('.row.current'); if(c) c.scrollIntoView({block:'center'});}
+render();
+</script>
+
+</body></html>
