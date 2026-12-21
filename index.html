@@ -110,7 +110,7 @@ footer.grid{margin-top:clamp(110px,18vh,220px);padding-bottom:50px}
 .toast code{display:block;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--grey);user-select:all}
 
 .blog-search{width:100%;max-width:28em;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--ink);border-radius:0;background:#fff;margin:0 0 18px;color:var(--ink)}
-.scroll-list{max-height:70vh;overflow-y:auto;padding-right:8px}.scroll-list.more-closed:not(.searching)>li.more-post{display:none!important}.more-btn{display:block;width:100%;text-align:left;font:inherit;font-size:16px;font-style:italic;color:var(--ink);background:none;border:0;border-top:1px solid var(--ink);padding:12px 0 2px;margin-top:10px;cursor:pointer}.more-btn:hover{color:var(--shu)}
+.scroll-list{max-height:70vh;overflow-y:auto;padding-right:8px}.scroll-list.more-closed:not(.searching)>li.more-post{display:none!important}.more-btn{display:block;width:100%;text-align:left;font:inherit;font-size:16px;font-style:italic;color:var(--ink);background:none;border:0;border-top:1px solid var(--ink);padding:12px 0 2px;margin-top:10px;cursor:pointer}.more-btn:hover{color:var(--shu)}.dl-btn{display:inline-block;margin-top:6px;font-style:italic;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}.dl-btn:hover{color:var(--shu)}
 
 /* ================= MOBILE ================= */
 @media (max-width:820px){
@@ -342,9 +342,12 @@ for (const s of SECTIONS){
     const li=document.createElement("li");
     const el=document.createElement(it.u?"a":"div");
     el.className="row"+(it.u?"":" soon"); el.dataset.i=it.idx;
-    if(it.u){ el.href=it.u; el.target="_blank"; el.rel="noopener"; if(s.id==="data") el.setAttribute("download",""); }
+    if(it.u){ el.href=it.u; el.target="_blank"; el.rel="noopener";  }
     el.innerHTML=`<span class="t"><span class="m" aria-hidden="true">☞</span><span class="tt"></span></span><span class="d"><span class="dd"></span></span>`;
     el.querySelector(".tt").textContent=it.t; el.querySelector(".dd").textContent=it.d;
+    if(s.id==="data"&&it.u){ const b=document.createElement("span"); b.className="dl-btn"; b.textContent="Download ↓";
+      b.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); const a=document.createElement("a"); a.href=it.u; a.download=""; document.body.appendChild(a); a.click(); a.remove(); });
+      el.querySelector(".d").appendChild(b); }
     li.style.display="contents"; li.appendChild(el); list.appendChild(li); it.el=el;
   });
   if(s.id==="blog"){
