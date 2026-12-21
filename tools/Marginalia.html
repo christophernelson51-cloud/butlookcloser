@@ -1,0 +1,3992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marginalia — Editorial Book Review Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fcfbf7;
+      --paper-elev: #ffffff;
+      --paper-warm: #f5f3ec;
+      --ink: #1a1917;
+      --ink-muted: #5c5952;
+      --ink-soft: #8e8a80;
+      --rule: #e4e0d5;
+      --rule-strong: #cfc9ba;
+
+      --note-black: #1c1917;
+      --note-black-bg: rgba(28, 25, 23, 0.06);
+      --note-blue: #1d4ed8;
+      --note-blue-bg: rgba(29, 78, 216, 0.09);
+      --note-red: #b91c1c;
+      --note-red-bg: rgba(185, 28, 28, 0.09);
+      --note-green: #15803d;
+      --note-green-bg: rgba(21, 128, 61, 0.09);
+
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --shadow-sm: 0 1px 4px rgba(26, 25, 23, 0.05);
+      --shadow-md: 0 10px 28px rgba(26, 25, 23, 0.11);
+      --shadow-lg: 0 22px 54px rgba(26, 25, 23, 0.18);
+      --editor-size: 1.24rem;
+    }
+
+    body[data-theme="bright"] {
+      --paper: #ffffff;
+      --paper-elev: #ffffff;
+      --paper-warm: #f6f6f4;
+      --ink: #111110;
+      --ink-muted: #52514d;
+      --ink-soft: #85837d;
+      --rule: #e6e5e0;
+      --rule-strong: #cfcdc6;
+    }
+
+    body[data-theme="night"] {
+      --paper: #161513;
+      --paper-elev: #1e1c19;
+      --paper-warm: #25221e;
+      --ink: #edeae2;
+      --ink-muted: #aba69b;
+      --ink-soft: #7b766c;
+      --rule: #2d2a25;
+      --rule-strong: #413d36;
+      --note-black: #d6d2c7;
+      --note-black-bg: rgba(214, 210, 199, 0.12);
+      --note-blue: #60a5fa;
+      --note-blue-bg: rgba(96, 165, 250, 0.14);
+      --note-red: #f87171;
+      --note-red-bg: rgba(248, 113, 113, 0.14);
+      --note-green: #4ade80;
+      --note-green-bg: rgba(74, 222, 128, 0.14);
+    }
+
+    body[data-theme="night"] .topbar,
+    body[data-theme="night"] .stats-footer {
+      background: rgba(22, 21, 19, 0.94);
+    }
+    body[data-theme="night"] .btn-mic {
+      background: rgba(248, 113, 113, 0.1);
+    }
+    body[data-theme="night"] .editor blockquote {
+      color: #cfcabf;
+    }
+    body[data-theme="night"] .repo-input,
+    body[data-theme="night"] .shelf-search {
+      background: #161513;
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 251, 247, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn-flat {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elev);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 6px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .icon-btn-flat:hover { border-color: var(--ink); background: var(--paper-warm); }
+    .icon-btn-flat.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* Word Count Countdown HUD */
+    .word-hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .target-pills {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--paper-elev);
+    }
+    .target-pill {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .target-pill:hover { color: var(--ink); background: rgba(26, 25, 23, 0.04); }
+    .target-pill.active { background: var(--ink); color: var(--paper); }
+
+    .countdown-display {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+    }
+    .countdown-num {
+      font-family: var(--serif);
+      font-size: 2.45rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      transition: color 0.2s ease;
+      min-width: 2.2ch;
+      text-align: right;
+    }
+    .countdown-num.hit { color: var(--note-green); }
+    .countdown-num.over { color: var(--note-red); }
+
+    .countdown-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .countdown-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .countdown-sub {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elev);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--paper-warm); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: #312f2a; border-color: #312f2a; }
+
+    .btn-mic {
+      border-color: var(--note-red);
+      color: var(--note-red);
+      background: #fff9f9;
+      font-weight: 600;
+    }
+    .btn-mic:hover { background: #fef2f2; }
+    .btn-mic.recording {
+      background: var(--note-red);
+      color: #ffffff;
+      border-color: var(--note-red);
+      animation: pulse-ring 1.5s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.44); }
+      70% { box-shadow: 0 0 0 8px rgba(185, 28, 28, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+    }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--rule);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 0.25s ease, background-color 0.2s ease;
+    }
+    .progress-fill.hit { background: var(--note-green); }
+    .progress-fill.over { background: var(--note-red); }
+
+    /* Audio Studio Bar */
+    .audio-bar {
+      display: none;
+      border-bottom: 1px solid #fecaca;
+      background: #fff5f5;
+    }
+    .audio-bar.open { display: block; }
+    .audio-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .audio-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--note-red);
+      flex-shrink: 0;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    #waveformCanvas {
+      width: 96px;
+      height: 26px;
+      border-radius: 4px;
+      background: rgba(185, 28, 28, 0.08);
+      flex-shrink: 0;
+    }
+    .audio-preview {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: #7f1d1d;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 460px;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .audio-mode-toggle {
+      display: inline-flex;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .audio-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #7f1d1d;
+      cursor: pointer;
+    }
+    .audio-mode-btn.active { background: #991b1b; color: #ffffff; }
+
+    /* Metadata Strip */
+    .meta-strip {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 22px 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px double var(--rule-strong);
+    }
+    .star-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 0;
+    }
+    .star-btn {
+      border: none;
+      background: transparent;
+      padding: 0 1px;
+      font-size: 1.08rem;
+      line-height: 1;
+      color: var(--rule-strong);
+      cursor: pointer;
+      transition: transform 0.1s ease, color 0.12s ease;
+    }
+    .star-btn:hover { transform: scale(1.16); }
+    .star-btn.filled { color: var(--ink); }
+    .theme-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+    }
+    .theme-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rule-strong);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--ink); }
+    .shelf-search-wrap {
+      padding: 10px 12px 4px;
+    }
+    .shelf-search {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 6px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    .shelf-search:focus { border-color: var(--ink); }
+    .cover-thumb {
+      width: 38px;
+      height: 54px;
+      border-radius: 3px;
+      border: 1px solid var(--rule-strong);
+      object-fit: cover;
+      background: var(--paper-warm);
+      flex-shrink: 0;
+      display: none;
+    }
+    .cover-thumb.loaded { display: block; }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 140px;
+    }
+    .meta-field.narrow { flex: 0 0 88px; min-width: 78px; }
+    .meta-field.rating-field { flex: 0 0 112px; min-width: 100px; }
+    .meta-field.isbn-field { flex: 0 0 210px; min-width: 185px; }
+
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .meta-input {
+      border: none;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+      padding: 2px 0;
+      outline: none;
+      transition: border-color 0.15s ease;
+      width: 100%;
+    }
+    .meta-input:focus { border-bottom-color: var(--ink); }
+    .meta-input::placeholder { color: #b5b0a4; font-style: italic; }
+    .meta-input.title-input { font-size: 1.14rem; font-weight: 600; }
+
+    .isbn-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .isbn-btn {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elev);
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .isbn-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* Secondary Formatting & Marginalia Toolbar */
+    .toolbar-strip {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 7px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.76rem;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 4px 7px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-family: var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s ease;
+    }
+    .tool-btn:hover { background: rgba(26, 25, 23, 0.06); color: var(--ink); }
+    .tool-btn.active { background: rgba(26, 25, 23, 0.11); color: var(--ink); font-weight: 600; }
+    .tool-sep { width: 1px; height: 15px; background: var(--rule-strong); margin: 0 4px; }
+    .tool-label {
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      margin-right: 2px;
+    }
+    .color-filter-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Focus Mode */
+    body.focus-mode .meta-strip,
+    body.focus-mode .toolbar-strip,
+    body.focus-mode .review-header-hint,
+    body.focus-mode .note-controls,
+    body.focus-mode .stats-footer {
+      display: none !important;
+    }
+    body.focus-mode .workspace {
+      padding-top: 48px;
+    }
+
+    /* Main Workspace Canvas */
+    .workspace {
+      position: relative;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 32px 22px 110px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) 76px minmax(270px, 0.92fr);
+      align-items: start;
+    }
+
+    #connectorLayer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+    .connector-path {
+      fill: none;
+      stroke-width: 1.45;
+      opacity: 0.72;
+      transition: stroke-width 0.15s ease, opacity 0.15s ease;
+    }
+    .connector-path.active { stroke-width: 2.6; opacity: 1; }
+    .connector-dot { opacity: 0.85; transition: opacity 0.15s ease; }
+    .connector-dot.active { opacity: 1; }
+
+    .editor-column {
+      position: relative;
+      z-index: 10;
+      padding-right: 12px;
+    }
+
+    .review-header-hint {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kbd {
+      border: 1px solid var(--rule-strong);
+      border-bottom-width: 2px;
+      border-radius: 3px;
+      padding: 0 4px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      background: var(--paper-elev);
+      color: var(--ink-muted);
+    }
+
+    .editor {
+      font-family: var(--serif);
+      font-size: var(--editor-size);
+      line-height: 1.74;
+      color: var(--ink);
+      min-height: 480px;
+      outline: none;
+      caret-color: var(--note-red);
+      word-wrap: break-word;
+    }
+    .editor:empty::before {
+      content: attr(data-placeholder);
+      color: #b5b0a4;
+      font-style: italic;
+      pointer-events: none;
+    }
+    .editor p { margin: 0 0 1.08em 0; }
+    .editor h2 {
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-weight: 600;
+      margin: 1.2em 0 0.45em;
+    }
+    .editor blockquote {
+      margin: 1.15em 0;
+      padding: 4px 0 4px 18px;
+      border-left: 2.5px solid var(--note-green);
+      color: #36332e;
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.62;
+    }
+
+    /* Anchor Highlights & Numbers */
+    .anchor-mark {
+      border-radius: 2px;
+      padding: 1px 0;
+      cursor: pointer;
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .anchor-mark[data-color="black"] { background: var(--note-black-bg); border-bottom: 1.8px solid var(--note-black); }
+    .anchor-mark[data-color="blue"]  { background: var(--note-blue-bg);  border-bottom: 1.8px solid var(--note-blue); }
+    .anchor-mark[data-color="red"]   { background: var(--note-red-bg);   border-bottom: 1.8px solid var(--note-red); }
+    .anchor-mark[data-color="green"] { background: var(--note-green-bg); border-bottom: 1.8px solid var(--note-green); }
+
+    body.show-numbers .anchor-mark::after {
+      content: attr(data-num);
+      font-family: var(--mono);
+      font-size: 0.62em;
+      font-weight: 600;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 2px;
+      opacity: 0.82;
+    }
+    body.show-numbers .anchor-mark[data-color="black"]::after { color: var(--note-black); }
+    body.show-numbers .anchor-mark[data-color="blue"]::after  { color: var(--note-blue); }
+    body.show-numbers .anchor-mark[data-color="red"]::after   { color: var(--note-red); }
+    body.show-numbers .anchor-mark[data-color="green"]::after { color: var(--note-green); }
+
+    .anchor-mark.active {
+      box-shadow: 0 0 0 2px rgba(26, 25, 23, 0.18);
+      filter: brightness(0.93);
+    }
+
+    .gutter { position: relative; z-index: 1; min-height: 100px; }
+
+    /* Margin Notes Lane */
+    .margin-column {
+      position: relative;
+      z-index: 10;
+      min-height: 480px;
+    }
+    .margin-heading {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .notes-stage {
+      position: relative;
+      min-height: 440px;
+    }
+    .empty-margin {
+      border: 1px dashed var(--rule-strong);
+      border-radius: 8px;
+      padding: 20px 18px;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .note-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: var(--paper-elev);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--note-black);
+      border-radius: 6px;
+      padding: 9px 12px 8px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .note-card[data-color="black"] { border-left-color: var(--note-black); }
+    .note-card[data-color="blue"]  { border-left-color: var(--note-blue); }
+    .note-card[data-color="red"]   { border-left-color: var(--note-red); }
+    .note-card[data-color="green"] { border-left-color: var(--note-green); }
+
+    .note-card.active {
+      box-shadow: var(--shadow-md);
+      border-color: var(--rule-strong);
+      z-index: 20;
+    }
+    .note-card.filtered-out { opacity: 0.18; }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .note-num-badge {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .note-anchor-pill {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 155px;
+      cursor: pointer;
+    }
+    .note-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .swatch-dot:hover { transform: scale(1.2); }
+    .swatch-dot.selected {
+      box-shadow: 0 0 0 1.5px var(--paper-elev), 0 0 0 3px var(--ink-soft);
+    }
+    .swatch-black { background: var(--note-black); }
+    .swatch-blue  { background: var(--note-blue); }
+    .swatch-red   { background: var(--note-red); }
+    .swatch-green { background: var(--note-green); }
+
+    .note-icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 2px 3px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .note-icon-btn:hover { background: rgba(26, 25, 23, 0.06); color: var(--ink); }
+    .note-icon-btn.recording { color: var(--note-red); animation: blink 1s infinite; }
+
+    .note-textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-family: var(--serif);
+      font-size: 0.94rem;
+      line-height: 1.48;
+      color: var(--ink);
+      outline: none;
+      min-height: 44px;
+      overflow: hidden;
+    }
+    .note-textarea::placeholder { color: #b5b0a4; font-style: italic; }
+
+    .note-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      border-top: 1px solid var(--rule);
+      padding-top: 4px;
+    }
+    .note-type-tag {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .note-page-input {
+      border: none;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+      text-align: right;
+      width: 68px;
+      outline: none;
+    }
+    .note-page-input::placeholder { color: #b5b0a4; }
+
+    /* Bottom Status Footer */
+    .stats-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(252, 251, 247, 0.95);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid var(--rule);
+      padding: 6px 22px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stats-toggle {
+      border: none;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Shelf Drawer (Multi-Review Library) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 25, 23, 0.34);
+      z-index: 70;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(340px, 90vw);
+      background: var(--paper-elev);
+      border-right: 1px solid var(--rule-strong);
+      box-shadow: var(--shadow-lg);
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shelf-item {
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      padding: 11px 12px;
+      background: var(--paper);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .shelf-item:hover { border-color: var(--rule-strong); background: #ffffff; }
+    .shelf-item.active { border-color: var(--ink); background: #ffffff; box-shadow: var(--shadow-sm); }
+    .shelf-item-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .shelf-item-meta {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .shelf-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .shelf-mini-btn {
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.66rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .shelf-mini-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .shelf-mini-btn.danger:hover { color: var(--note-red); border-color: var(--note-red); }
+    .drawer-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Floating Selection Popover */
+    .selection-popover {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      transform: translate(-50%, -100%);
+    }
+    .selection-popover.open { display: flex; }
+    .popover-label {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #d6d3cb;
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .popover-color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .popover-color-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .popover-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 25, 23, 0.44);
+      backdrop-filter: blur(2px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--paper-elev);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: 22px 24px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+    }
+    .modal-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; margin: 0; }
+
+    .tab-row {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .export-card {
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--paper);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .export-card:hover { border-color: var(--ink); background: #ffffff; }
+    .export-card-title { font-weight: 600; font-size: 0.84rem; color: var(--ink); margin-bottom: 2px; }
+    .export-card-desc { font-size: 0.72rem; color: var(--ink-muted); line-height: 1.35; }
+
+    .repo-box {
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .repo-input {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 6px 9px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .export-preview {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      line-height: 1.5;
+      background: #1c1917;
+      color: #f4f2ec;
+      padding: 14px;
+      border-radius: 7px;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+    .memo-textarea {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    /* Prose Lens Popover */
+    .lens-popover {
+      position: fixed;
+      bottom: 40px;
+      left: 22px;
+      width: min(360px, calc(100vw - 32px));
+      background: var(--paper-elev);
+      border: 1px solid var(--rule-strong);
+      border-radius: 9px;
+      box-shadow: var(--shadow-lg);
+      padding: 14px 16px;
+      z-index: 65;
+      display: none;
+    }
+    .lens-popover.open { display: block; }
+    .lens-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .lens-title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lens-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lens-metric {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+    .lens-metric-val {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .lens-metric-lbl {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .lens-echoes {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .echo-chip {
+      display: inline-block;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.66rem;
+      color: var(--ink);
+    }
+    .quote-card-canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--rule-strong);
+      box-shadow: var(--shadow-sm);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.8rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 110;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive Layout */
+    @media (max-width: 920px) {
+      .topbar-inner { padding: 10px 14px; }
+      .countdown-num { font-size: 1.95rem; }
+      .meta-strip, .toolbar-strip { padding-left: 14px; padding-right: 14px; }
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px 14px 100px;
+      }
+      .gutter, #connectorLayer { display: none; }
+      .editor-column { padding-right: 0; }
+      .notes-stage {
+        position: static;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .note-card { position: static !important; transform: none !important; }
+    }
+
+    /* Crisp Print / PDF Stylesheet */
+#proof{display:none}
+@page{margin:16mm 15mm}
+@media print{
+ html,body{display:block!important;height:auto!important;overflow:visible!important;background:white!important;color:#222!important;padding:0!important;margin:0!important}
+ body>*:not(#proof){display:none!important}
+ #proof{display:block;font:12pt/1.43 Georgia,serif;overflow-wrap:anywhere;print-color-adjust:exact}
+ #proof header{border-bottom:1.5pt solid;padding-bottom:10pt;margin-bottom:15pt;break-after:avoid;font:10pt Arial,sans-serif}
+ #proof h1{font:italic 26pt Georgia,serif;margin:0 0 5pt}
+ #proof table{width:100%;table-layout:fixed;border-collapse:collapse}
+ #proof td{vertical-align:top;padding:0 0 10pt}
+ #proof td+td{width:36%;padding-left:15pt}
+ #proof tr{break-inside:avoid}
+ #proof p,#proof div{margin:0}
+ #proof blockquote{margin:0 12pt;font-style:italic}
+ #proof h2{font: bold 15pt Georgia;margin:0}
+ #proof mark{background:none;color:inherit;border-bottom:1pt solid var(--tone)}
+ #proof sup{color:var(--tone);font:bold 8pt Arial;vertical-align:super}
+ #proof aside{border:0.6pt solid #ccc;border-left:2pt solid var(--tone);padding:7pt;font:9.5pt/1.35 Georgia,serif;white-space:pre-wrap;break-inside:avoid;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ #proof strong.caption{display:block;font:bold 8pt/1.3 Arial,sans-serif;color:var(--tone);margin-bottom:4pt}
+}
+  @media screen {
+.brand-title{font-style:italic;letter-spacing:-.04em;font-size:1.85rem}
+.brand-sub,.tool-label{display:none}
+.meta-field.rating-field{flex-basis:180px!important}
+.meta-strip{background:var(--paper-warm)}
+.toolbar-strip{padding-block:10px}
+[data-line-style].active,.filters .active{background:var(--ink);color:var(--paper)}
+.tool-btn{min-height:31px}
+.tool-btn:disabled{opacity:.45;cursor:default}
+.margin-heading,.review-header-hint{font:italic 20px/1.3 var(--serif);text-transform:none;letter-spacing:0;color:var(--ink-muted);padding-bottom:10px;border-bottom:1px solid var(--rule);margin:0 0 10px}
+.filters{margin-bottom:18px;gap:1px}
+.filters button{padding-inline:5px}
+#notesCount{font:14px var(--mono)}
+.empty-margin{border:0;text-align:left;padding:12px 0}
+body.compact .meta-strip,body.focus-mode .filters{display:none}
+.note-card{box-shadow:none;border-radius:4px}
+.editor{overflow-wrap:anywhere}
+@media(max-width:920px){
+[data-line-style],.tool-sep{display:none}
+.topbar{position:static}
+.topbar-inner,.meta-strip{gap:9px}
+.topbar-actions,.word-hud{flex-wrap:wrap;max-width:100%}
+.tool-btn{min-height:36px}
+.workspace{grid-template-columns:minmax(0,1fr)}
+.editor{min-height:42vh}
+}}
+@media print{.filters{display:none}}
+</style>
+</head>
+<body class="show-numbers">
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button type="button" id="shelfToggleBtn" class="icon-btn-flat" title="Open your review shelf">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Shelf</span>
+          <span id="shelfCountBadge" style="font-family:var(--mono);font-size:0.68rem;opacity:0.7;">1</span>
+        </button>
+        <div class="brand">
+          <h1 class="brand-title">Marginalia</h1>
+          <span class="brand-sub">Review Desk</span>
+        </div>
+      </div>
+
+      <div class="word-hud">
+        <div class="target-pills" role="group" aria-label="Word count target">
+          <button type="button" class="target-pill active" data-target="500">500</button>
+          <button type="button" class="target-pill" data-target="750">750</button>
+          <button type="button" class="target-pill" data-target="1000">1000</button>
+        </div>
+
+        <div class="countdown-display" title="Words remaining to hit target">
+          <span id="countdownNum" class="countdown-num">500</span>
+          <div class="countdown-meta">
+            <span id="countdownLabel" class="countdown-label">Words Left</span>
+            <span id="writtenCount" class="countdown-sub">0 / 500 written</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="mainMicBtn" class="btn btn-mic" title="Voice dictation or read a passage from the book">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <span id="mainMicLabel">Audio</span>
+        </button>
+
+        <button type="button" id="ttsBtn" class="btn" title="Listen to your draft read aloud">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="ttsLabel">Listen</span>
+        </button>
+
+        <button type="button" id="focusBtn" class="btn" title="Toggle distraction-free reading preview">Focus</button>
+        <button type="button" id="exportModalBtn" class="btn btn-primary" title="Export or push to GitHub (Ctrl+Shift+E)">Export</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Live Audio Studio Bar -->
+  <div id="audioBar" class="audio-bar">
+    <div class="audio-bar-inner">
+      <div class="audio-left">
+        <span class="rec-dot"></span>
+        <canvas id="waveformCanvas" width="96" height="26"></canvas>
+        <div style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+          <span id="audioStatusText" style="font-size:0.74rem;font-weight:600;color:#991b1b;">Listening…</span>
+          <span id="audioPreview" class="audio-preview">Speak clearly to transcribe…</span>
+        </div>
+      </div>
+
+      <div class="audio-controls">
+        <div class="audio-mode-toggle" role="group" aria-label="Dictation insertion mode">
+          <button type="button" class="audio-mode-btn active" data-audio-mode="prose">Prose</button>
+          <button type="button" class="audio-mode-btn" data-audio-mode="quote">Book Quote</button>
+          <button type="button" class="audio-mode-btn" data-audio-mode="margin">Margin Note</button>
+        </div>
+        <input id="audioPageInput" type="text" placeholder="p. #" title="Optional page number for dictated quote/note" style="width:58px;border:1px solid #fca5a5;border-radius:5px;padding:4px 6px;font-family:var(--mono);font-size:0.72rem;background:#fff;color:#7f1d1d;" />
+        <button type="button" id="pasteTranscriptBtn" class="btn" style="padding:4px 9px;font-size:0.74rem;">Paste Memo</button>
+        <button type="button" id="stopAudioBtn" class="btn" style="padding:4px 10px;font-size:0.74rem;border-color:#fca5a5;color:#991b1b;">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Metadata Strip -->
+  <section class="meta-strip" aria-label="Book metadata">
+    <img id="coverThumb" class="cover-thumb" alt="Book cover" />
+    <div class="meta-field">
+      <label class="meta-label" for="bookTitle">Book Title</label>
+      <input id="bookTitle" class="meta-input title-input" type="text" placeholder="Enter book title…" />
+    </div>
+    <div class="meta-field">
+      <label class="meta-label" for="bookAuthor">Author</label>
+      <input id="bookAuthor" class="meta-input" type="text" placeholder="Author name…" />
+    </div>
+    <div class="meta-field narrow">
+      <label class="meta-label" for="bookYear">Year</label>
+      <input id="bookYear" class="meta-input" type="text" placeholder="2026" />
+    </div>
+    <div class="meta-field rating-field" style="flex:0 0 132px;">
+      <label class="meta-label" for="bookRating">Rating</label>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div id="starRating" class="star-rating" role="group" aria-label="Star rating">
+          <button type="button" class="star-btn" data-star="1" title="1 / 5">★</button>
+          <button type="button" class="star-btn" data-star="2" title="2 / 5">★</button>
+          <button type="button" class="star-btn" data-star="3" title="3 / 5">★</button>
+          <button type="button" class="star-btn" data-star="4" title="4 / 5">★</button>
+          <button type="button" class="star-btn" data-star="5" title="5 / 5">★</button>
+        </div>
+        <select id="bookRating" class="meta-input" aria-label="Exact rating" style="font-family:var(--mono);font-size:0.74rem;width:54px;">
+          <option value="5/5">5/5</option>
+          <option value="4.5/5">4.5/5</option>
+          <option value="4/5" selected>4/5</option>
+          <option value="3.5/5">3.5/5</option>
+          <option value="3/5">3/5</option>
+          <option value="2/5">2/5</option>
+          <option value="1/5">1/5</option>
+          <option value="Unrated">—</option>
+        </select>
+      </div>
+    </div>
+    <div class="meta-field">
+      <label class="meta-label" for="bookTags">Tags / Shelf</label>
+      <input id="bookTags" class="meta-input" type="text" placeholder="history, naval, fiction…" />
+    </div>
+    <div class="meta-field isbn-field">
+      <label class="meta-label" for="bookIsbn">ISBN Lookup (Open Library)</label>
+      <div class="isbn-row">
+        <input id="bookIsbn" class="meta-input" type="text" placeholder="9780691018546" style="font-family:var(--mono);font-size:0.82rem;" />
+        <button type="button" id="isbnLookupBtn" class="isbn-btn">Fetch</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secondary Formatting & Line Style Strip -->
+  <div class="toolbar-strip">
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn" data-cmd="bold" title="Bold (Ctrl/Cmd+B)"><strong>B</strong></button>
+      <button type="button" class="tool-btn" data-cmd="italic" title="Italic (Ctrl/Cmd+I)"><em>I</em></button>
+      <button type="button" class="tool-btn" data-cmd="blockquote" title="Book quote">❝ Quote</button>
+      <button type="button" class="tool-btn" data-cmd="h2" title="Subheading">Heading</button>
+      <span class="tool-sep"></span>
+      <span class="tool-label">LINE:</span>
+      <button type="button" class="tool-btn active" data-line-style="curve"><svg aria-hidden="true" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3C14 3 8 13 21 13"/></svg>Curved line</button>
+      <button type="button" class="tool-btn" data-line-style="elbow"><svg aria-hidden="true" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3H11V13H21"/></svg>Elbow</button>
+      <button type="button" class="tool-btn" data-line-style="none"><svg aria-hidden="true" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 14L17 2"/></svg>No line</button>
+      <span class="tool-sep"></span>
+      <button type="button" id="toggleNumbersBtn" class="tool-btn active" title="Show numbered superscripts">Note numbers</button>
+      <span class="tool-sep"></span>
+      <button type="button" id="fontSmallerBtn" class="tool-btn" title="Decrease text size" style="font-family:var(--serif);">A−</button>
+      <button type="button" id="fontLargerBtn" class="tool-btn" title="Increase text size" style="font-family:var(--serif);">A+</button>
+      <span class="tool-sep"></span>
+      <div class="theme-pills" role="group" aria-label="Paper tone">
+        <button type="button" class="theme-dot active" data-theme-set="paper" title="Archival Cream Paper" style="background:#f6f3e8;"></button>
+        <button type="button" class="theme-dot" data-theme-set="bright" title="Gallery White Paper" style="background:#ffffff;"></button>
+        <button type="button" class="theme-dot" data-theme-set="night" title="Evening Ink Dark Mode" style="background:#1c1b18;"></button>
+      </div>
+    </div>
+
+    <div class="toolbar-group"><button class="tool-btn" id="detailsToggle" aria-expanded="true">Hide book details</button><button class="tool-btn" id="prevNote">↑ Previous note</button><button class="tool-btn" id="nextNote">Next note ↓</button></div>
+  </div>
+
+  <!-- Main Open-Paper Workspace -->
+  <main id="workspace" class="workspace">
+    <svg id="connectorLayer" aria-hidden="true"></svg>
+
+    <section class="editor-column">
+      <div class="review-header-hint">
+        <span>Select text to add a margin note.</span></div>
+      <div
+        id="reviewEditor"
+        class="editor"
+        contenteditable="true"
+        spellcheck="true"
+        data-placeholder="Begin your review, paste a passage, or press Audio above to dictate…"
+      ></div>
+    </section>
+
+    <div class="gutter" aria-hidden="true"></div>
+
+    <aside class="margin-column" aria-label="Margin notes">
+      <div class="margin-heading">
+        <span>Margin Notes</span>
+        <span id="notesCount">0</span>
+      </div>
+      <div class="toolbar-group filters">
+      
+      <button type="button" class="tool-btn active" data-filter="all">All</button>
+      <button type="button" class="tool-btn" data-filter="black"><span class="color-filter-dot" style="background:var(--note-black);"></span> <span data-color-label="black">Meta</span></button>
+      <button type="button" class="tool-btn" data-filter="blue"><span class="color-filter-dot" style="background:var(--note-blue);"></span> <span data-color-label="blue">Source</span></button>
+      <button type="button" class="tool-btn" data-filter="red"><span class="color-filter-dot" style="background:var(--note-red);"></span> <span data-color-label="red">Critique</span></button>
+      <button type="button" class="tool-btn" data-filter="green"><span class="color-filter-dot" style="background:var(--note-green);"></span> <span data-color-label="green">Passage</span></button>
+      <button type="button" id="editLegendBtn" class="tool-btn" title="Rename the 4 margin color categories" style="font-family:var(--mono);font-size:0.66rem;opacity:0.78;">✎ Key</button>
+    </div><div id="notesStage" class="notes-stage"></div>
+    </aside>
+  </main>
+
+  <!-- Fixed Bottom Stats Footer -->
+  <footer class="stats-footer">
+    <div class="stats-group">
+      <span id="statProse">Prose: 0 words</span>
+      <span id="statQuotes">Quotes: 0 words</span>
+      <span id="statNotes">Margins: 0 words</span>
+      <span id="statReadTime">~1 min read</span>
+      <button type="button" id="proseLensBtn" class="stats-toggle" title="Open prose diagnostics (sentence pacing, repeated words, quote ratio)">Prose Lens</button>
+    </div>
+    <div class="stats-group">
+      <button type="button" id="toggleIncludeQuotesBtn" class="stats-toggle" title="Toggle whether quoted passages count toward your 500/750/1000 target">Counting: Prose + Quotes</button>
+      <span id="saveStatus">Saved locally</span>
+    </div>
+  </footer>
+
+  <!-- Multi-Review Shelf Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="shelfDrawer" class="drawer" aria-label="Saved reviews shelf">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Review Shelf</h2>
+      <button type="button" id="closeShelfBtn" class="btn" style="padding:4px 9px;">Close</button>
+    </div>
+    <div class="shelf-search-wrap">
+      <input id="shelfSearchInput" class="shelf-search" type="search" placeholder="Search shelf by title, author, tag…" />
+    </div>
+    <div id="shelfList" class="drawer-list"></div>
+    <div class="drawer-footer" style="flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:8px;width:100%;">
+        <button type="button" id="newShelfReviewBtn" class="btn btn-primary" style="flex:1;justify-content:center;">+ New Review</button>
+        <button type="button" id="shelfImportBtn" class="btn" title="Import a single review or full shelf backup .json">Restore / Import</button>
+      </div>
+      <button type="button" id="backupShelfBtn" class="btn" style="width:100%;justify-content:center;" title="Download every review, margin note, and color key in one portable .json backup">Backup Entire Shelf (.json)</button>
+    </div>
+  </aside>
+
+  <!-- Floating Selection Popover -->
+  <div id="selectionPopover" class="selection-popover" role="toolbar" aria-label="Add margin note">
+    <span class="popover-label">Margin</span>
+    <button type="button" class="popover-color-btn" data-add-color="black">
+      <span class="popover-dot" style="background:#1c1917;"></span> <span data-color-label="black">Meta</span>
+    </button>
+    <button type="button" class="popover-color-btn" data-add-color="blue">
+      <span class="popover-dot" style="background:#3b82f6;"></span> <span data-color-label="blue">Source</span>
+    </button>
+    <button type="button" class="popover-color-btn" data-add-color="red">
+      <span class="popover-dot" style="background:#ef4444;"></span> <span data-color-label="red">Critique</span>
+    </button>
+    <button type="button" class="popover-color-btn" data-add-color="green">
+      <span class="popover-dot" style="background:#22c55e;"></span> <span data-color-label="green">Passage</span>
+    </button>
+  </div>
+
+  <!-- Export & GitHub Publishing Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="exportModalTitle" class="modal-title">Export &amp; Publish</h2>
+        <button type="button" id="closeExportBtn" class="btn" style="padding:4px 10px;">Close</button>
+      </div>
+
+      <div class="tab-row">
+        <button type="button" class="tab-btn active" data-export-tab="files">Export Files</button>
+        <button type="button" class="tab-btn" data-export-tab="github">GitHub Repo Push</button>
+      </div>
+
+      <!-- Tab 1: Multi-Format Export -->
+      <div id="tabFiles">
+        <div class="export-grid">
+          <button type="button" class="export-card" data-export="md">
+            <div class="export-card-title">Markdown (.md)</div>
+            <div class="export-card-desc">Frontmatter + numbered footnotes for Jekyll, Hugo, or Astro.</div>
+          </button>
+          <button type="button" class="export-card" data-export="html">
+            <div class="export-card-title">Review with margin notes (.html)</div>
+            <div class="export-card-desc">Standalone editorial page with real responsive sidenotes.</div>
+          </button>
+          <button type="button" class="export-card" data-export="json">
+            <div class="export-card-title">Archive JSON (.json)</div>
+            <div class="export-card-desc">Lossless backup (text, notes, page refs, colors) to re-import anytime.</div>
+          </button>
+          <button type="button" class="export-card" data-export="txt">
+            <div class="export-card-title">Plain Text (.txt)</div>
+            <div class="export-card-desc">Clean prose + numbered notes for email or newsletters.</div>
+          </button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="copyRichBtn" class="btn btn-primary" title="Copy formatted HTML for Substack, Ghost, or WordPress">Copy Rich (Substack)</button>
+            <button type="button" id="openQuoteCardBtn" class="btn" title="Generate a 1200×675 editorial PNG quote card for Substack or X/Bluesky">Quote Card (.png)</button>
+            <button type="button" id="copyMdBtn" class="btn">Copy Markdown</button>
+            <button type="button" id="copyTxtBtn" class="btn">Copy Plain Text</button>
+            <button type="button" id="printBtn" class="btn">Print / PDF</button>
+            <button type="button" id="importJsonBtn" class="btn">Import .json</button>
+            <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none;" />
+          </div>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <select id="frontmatterPreset" class="repo-input" style="width:auto;padding:4px 8px;font-size:0.72rem;">
+              <option value="jekyll">Jekyll Frontmatter</option>
+              <option value="hugo">Hugo / Astro</option>
+            </select>
+            <select id="previewFormatSelect" class="repo-input" style="width:auto;padding:4px 8px;font-size:0.72rem;">
+              <option value="md">Preview: .md</option>
+              <option value="html">Preview: .html</option>
+              <option value="txt">Preview: .txt</option>
+              <option value="json">Preview: .json</option>
+            </select>
+          </div>
+        </div>
+
+        <pre id="exportPreview" class="export-preview"></pre>
+      </div>
+
+      <!-- Tab 2: Direct GitHub Repo Push -->
+      <div id="tabGithub" style="display:none;">
+        <div class="repo-box">
+          <div style="font-size:0.82rem;color:var(--ink-muted);line-height:1.45;margin-bottom:8px;">
+            Push this review directly as a Markdown commit via the GitHub Contents API (best when you host this HTML file on your own GitHub Pages domain). Your token stays strictly inside your browser.
+          </div>
+          <div class="repo-grid">
+            <div>
+              <label class="field-label" for="ghOwner">GitHub Owner / User</label>
+              <input id="ghOwner" class="repo-input" type="text" placeholder="christophernelson51-cloud" />
+            </div>
+            <div>
+              <label class="field-label" for="ghRepo">Repository Name</label>
+              <input id="ghRepo" class="repo-input" type="text" placeholder="my-website" />
+            </div>
+            <div>
+              <label class="field-label" for="ghBranch">Branch</label>
+              <input id="ghBranch" class="repo-input" type="text" value="main" />
+            </div>
+            <div>
+              <label class="field-label" for="ghFolder">Reviews Folder</label>
+              <input id="ghFolder" class="repo-input" type="text" value="reviews" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="field-label" for="ghFilename">Target File Path</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="ghFilename" class="repo-input" type="text" />
+              <button type="button" id="copySlugBtn" class="btn">Copy Path</button>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="field-label" for="ghToken">Fine-Grained Personal Access Token (contents: read/write)</label>
+            <input id="ghToken" class="repo-input" type="password" placeholder="github_pat_…" autocomplete="off" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <label style="font-size:0.74rem;color:var(--ink-muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input id="ghRemember" type="checkbox" /> Save repo settings &amp; token in this browser
+            </label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="ghForgetBtn" class="btn" style="font-size:0.74rem;">Forget Token</button>
+              <button type="button" id="ghSiteKitBtn" class="btn" title="Download shelf index.json for your website">Download index.json</button>
+              <button type="button" id="ghReviewsPageBtn" class="btn" title="Download a ready-to-host Book Reviews shelf webpage (reviews.html)">Download reviews.html</button>
+              <button type="button" id="ghPushBtn" class="btn btn-primary">Commit &amp; Push .md</button>
+            </div>
+          </div>
+          <div id="ghResultMsg" style="margin-top:10px;font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste Voice Memo Modal -->
+  <div id="memoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memoModalTitle">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <h2 id="memoModalTitle" class="modal-title">Paste Voice Memo / Transcript</h2>
+        <button type="button" id="closeMemoBtn" class="btn" style="padding:4px 10px;">Close</button>
+      </div>
+      <textarea id="memoTextarea" class="memo-textarea" placeholder="Paste a transcript from iPhone Voice Memos, Otter, or Whisper…"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="insertMemoQuoteBtn" class="btn">Insert as Book Quote</button>
+        <button type="button" id="insertMemoProseBtn" class="btn btn-primary">Insert as Prose</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="deleteConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Delete this review?</h2>
+        <button type="button" id="cancelDelReviewBtn" class="btn" style="padding:4px 10px;">Cancel</button>
+      </div>
+      <p id="delReviewText" style="font-family:var(--serif);font-size:1rem;color:var(--ink-muted);margin:0 0 18px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="confirmDelReviewBtn" class="btn btn-primary" style="background:var(--note-red);border-color:var(--note-red);">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prose Lens Diagnostics Popover -->
+  <div id="proseLensPopover" class="lens-popover" role="region" aria-label="Prose diagnostics">
+    <div class="lens-header">
+      <span class="lens-title">Prose Lens · Craft Check</span>
+      <button type="button" id="closeLensBtn" class="note-icon-btn" style="font-size:1rem;">×</button>
+    </div>
+    <div class="lens-grid">
+      <div class="lens-metric">
+        <div id="lensAvgSent" class="lens-metric-val">0</div>
+        <div class="lens-metric-lbl">Avg Words / Sent</div>
+      </div>
+      <div class="lens-metric">
+        <div id="lensQuoteRatio" class="lens-metric-val">0%</div>
+        <div class="lens-metric-lbl">Quote Ratio</div>
+      </div>
+      <div class="lens-metric">
+        <div id="lensLongSent" class="lens-metric-val">0</div>
+        <div class="lens-metric-lbl">Sentences &gt; 35w</div>
+      </div>
+      <div class="lens-metric">
+        <div id="lensNoteDensity" class="lens-metric-val">0</div>
+        <div class="lens-metric-lbl">Margin Notes</div>
+      </div>
+    </div>
+    <div class="lens-echoes">
+      <div style="font-size:0.62rem;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;">Word Echoes (3+ uses)</div>
+      <div id="lensEchoList">None yet — clean variety.</div>
+    </div>
+  </div>
+
+  <!-- Custom Color Key / Legend Modal -->
+  <div id="legendModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legendModalTitle">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 id="legendModalTitle" class="modal-title">Customize Margin Color Key</h2>
+        <button type="button" id="closeLegendBtn" class="btn" style="padding:4px 10px;">Close</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="swatch-dot swatch-black" style="width:14px;height:14px;cursor:default;"></span>
+          <input id="legendBlack" class="repo-input" type="text" placeholder="Meta" />
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="swatch-dot swatch-blue" style="width:14px;height:14px;cursor:default;"></span>
+          <input id="legendBlue" class="repo-input" type="text" placeholder="Source" />
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="swatch-dot swatch-red" style="width:14px;height:14px;cursor:default;"></span>
+          <input id="legendRed" class="repo-input" type="text" placeholder="Critique" />
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="swatch-dot swatch-green" style="width:14px;height:14px;cursor:default;"></span>
+          <input id="legendGreen" class="repo-input" type="text" placeholder="Passage" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <button type="button" id="resetLegendBtn" class="btn">Reset Defaults</button>
+        <button type="button" id="saveLegendBtn" class="btn btn-primary">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Quote Card Generator Modal -->
+  <div id="quoteCardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quoteCardTitle">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-header">
+        <h2 id="quoteCardTitle" class="modal-title">Editorial Quote Card (.png)</h2>
+        <button type="button" id="closeQuoteCardBtn" class="btn" style="padding:4px 10px;">Close</button>
+      </div>
+      <canvas id="quoteCardCanvas" class="quote-card-canvas" width="1200" height="675"></canvas>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px;align-items:end;">
+        <div>
+          <label class="field-label" for="quoteCardText">Pull Quote / Excerpt</label>
+          <textarea id="quoteCardText" class="memo-textarea" style="min-height:74px;margin-bottom:0;font-size:0.94rem;"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label class="field-label" for="quoteCardAccent">Accent Ink</label>
+          <select id="quoteCardAccent" class="repo-input">
+            <option value="#b91c1c">Critique Red</option>
+            <option value="#1d4ed8">Source Blue</option>
+            <option value="#15803d">Passage Green</option>
+            <option value="#1c1917">Editorial Black</option>
+          </select>
+          <button type="button" id="downloadQuoteCardBtn" class="btn btn-primary">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORE_KEY = 'marginalia_desk_v2';
+      const GH_STORE_KEY = 'marginalia_gh_cfg_v2';
+
+      const COLOR_META = {
+        black: { hex: '#1c1917', label: 'Meta' },
+        blue:  { hex: '#1d4ed8', label: 'Source' },
+        red:   { hex: '#b91c1c', label: 'Critique' },
+        green: { hex: '#15803d', label: 'Passage' }
+      };
+
+      function getColorLabel(key) {
+        const rev = typeof getCurrentReview === 'function' ? getCurrentReview() : null;
+        if (rev && rev.colorLabels && rev.colorLabels[key]) return rev.colorLabels[key];
+        return (COLOR_META[key] && COLOR_META[key].label) || 'Note';
+      }
+
+      function syncColorLabelsUI() {
+        ['black', 'blue', 'red', 'green'].forEach((k) => {
+          const lbl = getColorLabel(k);
+          document.querySelectorAll(`[data-color-label="${k}"]`).forEach((el) => {
+            el.textContent = lbl;
+          });
+        });
+      }
+
+      function makeSampleReview() {
+        return {
+          id: 'rev_sample_clausewitz',
+          updatedAt: new Date().toISOString(),
+          target: 500,
+          lineStyle: 'curve',
+          showNumbers: true,
+          includeQuotesInCount: true,
+          meta: {
+            title: 'On War (Sample Review)',
+            author: 'Carl von Clausewitz',
+            year: '1832',
+            rating: '5/5',
+            tags: 'strategy, history, sample',
+            isbn: '9780691018546',
+            coverUrl: ''
+          },
+          html: [
+            '<p>I used to read the famous line about friction as a warning to write simpler orders. On a second reading, I think I mistook <span class="anchor-mark" data-note-id="n1" data-color="red">clarity for simplicity</span>. You can give an order in six words and spend the rest of the morning trying to carry it out.</p>',
+            '<blockquote>“Everything in war is very simple, but the simplest thing is difficult.”</blockquote>',
+            '<p>There is a peculiar pleasure in watching Clausewitz take apart a proposition he has just persuaded you to accept. At times it feels like listening to <span class="anchor-mark" data-note-id="n2" data-color="black">someone thinking out loud in the margins</span> of his own book. I found myself going back to the opening chapter to see where he had changed my mind.</p>',
+            '<p>Consider a convoy commander ordered to “bring every ship into port together.” One freighter loses speed. A fog bank closes in. The order is still perfectly clear. What the commander needs to know now is <span class="anchor-mark" data-note-id="n3" data-color="blue">why the ships must arrive together</span>. I put the book down wondering how often I had left that part out.</p>'
+          ].join(''),
+          notes: [
+            {
+              id: 'n1',
+              color: 'red',
+              anchorText: 'clarity for simplicity',
+              body: 'Try the six words “Have the squadron ready by dawn.” Every captain understands the deadline. One counts a ship ready when she can sail, another when she can fight. Better wording can settle that difference. It cannot make a late fuel lighter arrive any sooner. Where does ambiguity end and friction begin?',
+              page: 'Book I, ch. 7'
+            },
+            {
+              id: 'n2',
+              color: 'black',
+              anchorText: 'someone thinking out loud in the margins',
+              body: 'The turn comes when Clausewitz gives time back to the adversaries. In the abstract duel, each side has reason to go further because the other might. Once action can pause, each can wait for better information or a better moment. On rereading, I noticed how much of the opening argument depends on the clock.',
+              page: 'Book I, ch. 1'
+            },
+            {
+              id: 'n3',
+              color: 'blue',
+              anchorText: 'why the ships must arrive together',
+              body: 'Suppose the ships carry sections of one floating dock. An early arrival buys little if the missing section holds up assembly. Now suppose the fastest ship carries medicine urgently needed ashore. The cost of waiting changes. This is my convoy example, but the question comes from Clausewitz. What is the effort meant to secure?',
+              page: 'Book I, ch. 1'
+            }
+          ]
+        };
+      }
+
+      let db = {
+        activeId: 'rev_sample_clausewitz',
+        reviews: [makeSampleReview()]
+      };
+
+      let activeFilter = 'all';
+      let activeNoteId = null;
+      let pendingDeleteReviewId = null;
+      let savedRange = null;
+      let lastCaretRange = null;
+      let orphanBuffer = new Map(); // Allows Ctrl+Z to seamlessly recover deleted margin notes
+
+      // Audio / TTS state
+      let recognition = null;
+      let isRecording = false;
+      let audioMode = 'prose';
+      let activeMicNoteId = null;
+      let audioCtx = null;
+      let mediaStream = null;
+      let waveRaf = null;
+      let isSpeaking = false;
+
+      let saveTimer = null;
+      let rafDrawId = null;
+
+      // DOM Helpers
+      const $ = (id) => document.getElementById(id);
+      const editor = $('reviewEditor');
+      const notesStage = $('notesStage');
+      const notesCountEl = $('notesCount');
+      const workspace = $('workspace');
+      const connectorLayer = $('connectorLayer');
+      const countdownNum = $('countdownNum');
+      const countdownLabel = $('countdownLabel');
+      const writtenCount = $('writtenCount');
+      const progressFill = $('progressFill');
+      const selectionPopover = $('selectionPopover');
+      const toastEl = $('toast');
+      const saveStatus = $('saveStatus');
+
+      const bookTitleInput = $('bookTitle');
+      const bookAuthorInput = $('bookAuthor');
+      const bookYearInput = $('bookYear');
+      const bookRatingInput = $('bookRating');
+      const bookTagsInput = $('bookTags');
+      const bookIsbnInput = $('bookIsbn');
+      const coverThumb = $('coverThumb');
+
+      const mainMicBtn = $('mainMicBtn');
+      const mainMicLabel = $('mainMicLabel');
+      const audioBar = $('audioBar');
+      const audioStatusText = $('audioStatusText');
+      const audioPreview = $('audioPreview');
+      const waveformCanvas = $('waveformCanvas');
+      const ttsBtn = $('ttsBtn');
+      const ttsLabel = $('ttsLabel');
+
+      const shelfDrawer = $('shelfDrawer');
+      const drawerBackdrop = $('drawerBackdrop');
+      const shelfList = $('shelfList');
+      const shelfCountBadge = $('shelfCountBadge');
+
+      const exportModal = $('exportModal');
+      const exportPreview = $('exportPreview');
+      const frontmatterPreset = $('frontmatterPreset');
+      const previewFormatSelect = $('previewFormatSelect');
+
+      function getCurrentReview() {
+        let r = db.reviews.find((x) => x.id === db.activeId);
+        if (!r && db.reviews.length > 0) {
+          r = db.reviews[0];
+          db.activeId = r.id;
+        }
+        if (!r) {
+          r = makeSampleReview();
+          db.reviews.push(r);
+          db.activeId = r.id;
+        }
+        return r;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.reviews) && parsed.reviews.length > 0) {
+              db = parsed;
+              const sample=db.reviews.find(r=>r.id==='rev_sample_clausewitz');
+              if(sample && sample.html===[            '<p>Most modern histories of strategy mistake <span class="anchor-mark" data-note-id="n1" data-color="red">clarity for simplicity</span>. A great strategist rarely hands you a checklist; instead, they train your eye to notice the friction that turns a tidy plan into something brittle the moment it hits reality.</p>',
+            '<blockquote>“Everything in war is very simple, but the simplest thing is difficult.”</blockquote>',
+            '<p>What struck me on a second reading is how often the argument doubles back on itself—less like a lecture and more like <span class="anchor-mark" data-note-id="n2" data-color="black">someone thinking out loud in the margins</span> of their own earlier draft. That hesitation is actually the book’s greatest strength.</p>',
+            '<p>For readers coming from naval history, Chapter 4 quietly bridges <span class="anchor-mark" data-note-id="n3" data-color="blue">the 19th-century logistics revolution</span> with modern command theory, making it worth keeping on the desk rather than shelving once finished.</p>'
+].join('') && JSON.stringify(sample.notes.map(n=>n.body))===["Push back slightly on this phrasing when revising \u2014 add a concrete chapter example so it doesn\u2019t read like a maxim.", "Meta-note: this is the exact texture I want the review itself to carry. Keep the closing sentence loose and conversational.", "Cross-check exact citation in the Howard & Paret translation before pushing to GitHub."] && sample.notes.map(n=>n.page).join('|')==='p. 119||p. 341' && sample.notes.map(n=>n.color).join('|')==='red|black|blue'){
+                const fresh=makeSampleReview();
+                sample.html=fresh.html; sample.notes=fresh.notes;
+              }
+            }
+          }
+        } catch (err) {}
+        // Migrate v1 single draft if present and v2 empty
+        try {
+          const v1 = localStorage.getItem('marginalia_book_review_v1');
+          if (v1 && !localStorage.getItem(STORE_KEY)) {
+            const old = JSON.parse(v1);
+            if (old && old.html) {
+              db.reviews[0] = {
+                ...db.reviews[0],
+                target: old.target || 500,
+                lineStyle: old.lineStyle || 'curve',
+                meta: { ...db.reviews[0].meta, ...(old.meta || {}) },
+                html: old.html,
+                notes: Array.isArray(old.notes) ? old.notes : []
+              };
+            }
+          }
+        } catch (err) {}
+      }
+
+      function scheduleSave() {
+        const rev = getCurrentReview();
+        rev.html = editor.innerHTML;
+        rev.updatedAt = new Date().toISOString();
+        saveStatus.textContent = 'Saving…';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORE_KEY, JSON.stringify(db));
+            saveStatus.textContent = 'Saved locally';
+          } catch (err) {
+            saveStatus.textContent = 'In-memory only';
+          }
+          renderShelfCount();
+        }, 250);
+      }
+
+      function countWordsStr(text) {
+        if (!text) return 0;
+        const m = text.match(/\S+/g);
+        return m ? m.length : 0;
+      }
+
+      function computeWordBreakdown() {
+        const clone = editor.cloneNode(true);
+        let quoteWords = 0;
+        clone.querySelectorAll('blockquote').forEach((bq) => {
+          quoteWords += countWordsStr((bq.innerText || bq.textContent || '').trim());
+          bq.remove();
+        });
+        const proseWords = countWordsStr((clone.innerText || clone.textContent || '').replace(/\u00a0/g, ' ').trim());
+        const rev = getCurrentReview();
+        const noteWords = rev.notes.reduce((sum, n) => sum + countWordsStr(n.body || ''), 0);
+        return { proseWords, quoteWords, totalWords: proseWords + quoteWords, noteWords };
+      }
+
+      function updateWordCount() {
+        const rev = getCurrentReview();
+        const { proseWords, quoteWords, totalWords, noteWords } = computeWordBreakdown();
+        const counted = rev.includeQuotesInCount !== false ? totalWords : proseWords;
+        const remaining = rev.target - counted;
+
+        writtenCount.textContent = `${counted} / ${rev.target} written`;
+        const pct = Math.min(100, (counted / Math.max(1, rev.target)) * 100);
+        progressFill.style.width = `${pct}%`;
+
+        countdownNum.classList.remove('hit', 'over');
+        progressFill.classList.remove('hit', 'over');
+
+        if (remaining > 0) {
+          countdownNum.textContent = String(remaining);
+          countdownLabel.textContent = 'Words Left';
+        } else if (remaining === 0) {
+          countdownNum.textContent = '0';
+          countdownLabel.textContent = 'Target Hit';
+          countdownNum.classList.add('hit');
+          progressFill.classList.add('hit');
+        } else {
+          countdownNum.textContent = `+${Math.abs(remaining)}`;
+          countdownLabel.textContent = 'Over Target';
+          countdownNum.classList.add('over');
+          progressFill.classList.add('over');
+        }
+
+        $('statProse').textContent = `Prose: ${proseWords} words`;
+        $('statQuotes').textContent = `Quotes: ${quoteWords} words`;
+        $('statNotes').textContent = `Margins: ${noteWords} words`;
+        const mins = Math.max(1, Math.round((totalWords + noteWords) / 230));
+        $('statReadTime').textContent = `~${mins} min read`;
+        $('toggleIncludeQuotesBtn').textContent = rev.includeQuotesInCount !== false
+          ? 'Counting: Prose + Quotes'
+          : 'Counting: Prose Only';
+      }
+
+      function syncMetaInputs() {
+        const m = getCurrentReview().meta || {};
+        bookTitleInput.value = m.title || '';
+        bookAuthorInput.value = m.author || '';
+        bookYearInput.value = m.year || '';
+        bookRatingInput.value = m.rating || '4/5';
+        bookTagsInput.value = m.tags || '';
+        bookIsbnInput.value = m.isbn || '';
+        syncStarsUI(m.rating || '4/5');
+        if (m.coverUrl) {
+          coverThumb.src = m.coverUrl;
+          coverThumb.classList.add('loaded');
+        } else {
+          coverThumb.removeAttribute('src');
+          coverThumb.classList.remove('loaded');
+        }
+      }
+
+      function syncToolbarPills() {
+        const rev = getCurrentReview();
+        document.querySelectorAll('.target-pill').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.target) === Number(rev.target));
+        });
+        document.querySelectorAll('[data-line-style]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lineStyle === (rev.lineStyle || 'curve'));
+        });
+        document.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === activeFilter);
+        });
+        const showNums = rev.showNumbers !== false;
+        document.body.classList.toggle('show-numbers', showNums);
+        $('toggleNumbersBtn').classList.toggle('active', showNums);
+      }
+
+      function syncOrphanBuffer() {
+        const rev = getCurrentReview();
+        const presentIds = new Set();
+        editor.querySelectorAll('.anchor-mark').forEach((el) => {
+          if (el.dataset.noteId) presentIds.add(el.dataset.noteId);
+        });
+
+        // Recover any notes restored by Ctrl+Z
+        presentIds.forEach((id) => {
+          if (!rev.notes.some((n) => n.id === id) && orphanBuffer.has(id)) {
+            rev.notes.push(orphanBuffer.get(id));
+            orphanBuffer.delete(id);
+          }
+        });
+
+        // Soft-remove orphans into buffer so Undo can restore them
+        const kept = [];
+        rev.notes.forEach((n) => {
+          if (presentIds.has(n.id)) kept.push(n);
+          else orphanBuffer.set(n.id, n);
+        });
+
+        if (kept.length !== rev.notes.length) {
+          rev.notes = kept;
+          renderNotes();
+        }
+      }
+
+      function getOrderedNotes() {
+        const rev = getCurrentReview();
+        return [...rev.notes].sort((a, b) => {
+          const ea = editor.querySelector(`.anchor-mark[data-note-id="${a.id}"]`);
+          const eb = editor.querySelector(`.anchor-mark[data-note-id="${b.id}"]`);
+          if (!ea && !eb) return 0;
+          if (!ea) return 1;
+          if (!eb) return -1;
+          const pos = ea.compareDocumentPosition(eb);
+          return pos & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+        });
+      }
+
+      function renderNotes() {
+        const ordered = getOrderedNotes();
+        notesCountEl.textContent = String(ordered.length);
+        notesStage.innerHTML = '';
+
+        // Assign sequential numbers to anchor spans
+        ordered.forEach((note, idx) => {
+          const num = idx + 1;
+          const anchor = editor.querySelector(`.anchor-mark[data-note-id="${note.id}"]`);
+          if (anchor) anchor.dataset.num = String(num);
+        });
+
+        if (ordered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-margin';
+          empty.textContent = 'Select any word or sentence in your review to pull a color-coded margin line out here.';
+          notesStage.appendChild(empty);
+          drawConnectors();
+          return;
+        }
+
+        ordered.forEach((note, idx) => {
+          const num = idx + 1;
+          const card = document.createElement('div');
+          card.className = 'note-card';
+          card.dataset.noteId = note.id;
+          card.dataset.color = note.color || 'black';
+          if (activeNoteId === note.id) card.classList.add('active');
+          if (activeFilter !== 'all' && activeFilter !== note.color) card.classList.add('filtered-out');
+
+          const top = document.createElement('div');
+          top.className = 'note-top';
+
+          const leftWrap = document.createElement('div');
+          leftWrap.style.cssText = 'display:flex;align-items:center;min-width:0;overflow:hidden;';
+          const numBadge = document.createElement('span');
+          numBadge.className = 'note-num-badge';
+          numBadge.textContent = `${num}.`;
+          const anchorPill = document.createElement('span');
+          anchorPill.className = 'note-anchor-pill';
+          anchorPill.textContent = `“${(note.anchorText || 'selection').slice(0, 34)}”`;
+          anchorPill.title = 'Jump to text in review';
+          anchorPill.addEventListener('click', () => focusNote(note.id, true));
+          leftWrap.appendChild(numBadge);
+          leftWrap.appendChild(anchorPill);
+
+          const controls = document.createElement('div');
+          controls.className = 'note-controls';
+
+          ['black', 'blue', 'red', 'green'].forEach((c) => {
+            const sw = document.createElement('button');
+            sw.type = 'button';
+            sw.className = `swatch-dot swatch-${c}` + (note.color === c ? ' selected' : '');
+            sw.title = `Set color: ${getColorLabel(c)}`;
+            sw.addEventListener('click', (e) => {
+              e.stopPropagation();
+              changeNoteColor(note.id, c);
+            });
+            controls.appendChild(sw);
+          });
+
+          const micBtn = document.createElement('button');
+          micBtn.type = 'button';
+          micBtn.className = 'note-icon-btn' + (activeMicNoteId === note.id && isRecording ? ' recording' : '');
+          micBtn.title = 'Dictate into this margin note';
+          micBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>';
+          micBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDictationForNote(note.id);
+          });
+          controls.appendChild(micBtn);
+
+          const foldBtn = document.createElement('button');
+          foldBtn.type = 'button';
+          foldBtn.className = 'note-icon-btn';
+          foldBtn.title = 'Fold this margin note into the main prose';
+          foldBtn.textContent = '↵';
+          foldBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            foldNoteIntoProse(note.id);
+          });
+          controls.appendChild(foldBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'note-icon-btn';
+          delBtn.title = 'Remove margin note';
+          delBtn.textContent = '×';
+          delBtn.style.fontSize = '1rem';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteNote(note.id);
+          });
+          controls.appendChild(delBtn);
+
+          top.appendChild(leftWrap);
+          top.appendChild(controls);
+
+          const textarea = document.createElement('textarea');
+          textarea.className = 'note-textarea';
+          textarea.rows = 2;
+          textarea.placeholder = 'Write your margin commentary…';
+          textarea.value = note.body || '';
+          textarea.addEventListener('focus', () => {
+            activeNoteId = note.id;
+            updateActiveHighlights();
+          });
+          textarea.addEventListener('input', () => {
+            note.body = textarea.value;
+            autoResizeTextarea(textarea);
+            layoutNotesAndLines();
+            updateWordCount();
+            scheduleSave();
+          });
+
+          const bottom = document.createElement('div');
+          bottom.className = 'note-bottom';
+          const tag = document.createElement('span');
+          tag.className = 'note-type-tag';
+          tag.textContent = getColorLabel(note.color);
+
+          const pageInput = document.createElement('input');
+          pageInput.type = 'text';
+          pageInput.className = 'note-page-input';
+          pageInput.placeholder = 'p. #';
+          pageInput.value = note.page || '';
+          pageInput.title = 'Optional book page reference';
+          pageInput.addEventListener('input', () => {
+            note.page = pageInput.value;
+            scheduleSave();
+          });
+
+          bottom.appendChild(tag);
+          bottom.appendChild(pageInput);
+
+          card.appendChild(top);
+          card.appendChild(textarea);
+          card.appendChild(bottom);
+
+          card.addEventListener('mouseenter', () => {
+            if (activeNoteId !== note.id) {
+              const a = editor.querySelector(`.anchor-mark[data-note-id="${note.id}"]`);
+              if (a) a.classList.add('active');
+            }
+          });
+          card.addEventListener('mouseleave', () => {
+            if (activeNoteId !== note.id) {
+              const a = editor.querySelector(`.anchor-mark[data-note-id="${note.id}"]`);
+              if (a) a.classList.remove('active');
+            }
+          });
+          card.addEventListener('click', () => {
+            activeNoteId = note.id;
+            updateActiveHighlights();
+          });
+
+          notesStage.appendChild(card);
+          autoResizeTextarea(textarea);
+        });
+
+        layoutNotesAndLines();
+      }
+
+      function autoResizeTextarea(el) {
+        el.style.height = 'auto';
+        el.style.height = Math.max(44, el.scrollHeight) + 'px';
+      }
+
+      function layoutNotesAndLines() {
+        if (rafDrawId) cancelAnimationFrame(rafDrawId);
+        rafDrawId = requestAnimationFrame(() => {
+          if (window.innerWidth <= 920) {
+            connectorLayer.innerHTML = '';
+            return;
+          }
+          const stageRect = notesStage.getBoundingClientRect();
+          const cards = Array.from(notesStage.querySelectorAll('.note-card'));
+          const gap = 14;
+          let bottomCursor = 0;
+
+          cards.forEach((card) => {
+            const id = card.dataset.noteId;
+            const anchor = editor.querySelector(`.anchor-mark[data-note-id="${id}"]`);
+            let desiredTop = bottomCursor;
+            if (anchor) {
+              const aRect = anchor.getBoundingClientRect();
+              desiredTop = Math.max(0, aRect.top - stageRect.top - 10);
+            }
+            const placedTop = Math.max(desiredTop, bottomCursor);
+            card.style.top = `${placedTop}px`;
+            bottomCursor = placedTop + card.offsetHeight + gap;
+          });
+
+          notesStage.style.minHeight = `${Math.max(440, bottomCursor + 20)}px`;
+          drawConnectors();
+        });
+      }
+
+      function drawConnectors() {
+        connectorLayer.innerHTML = '';
+        const rev = getCurrentReview();
+        if (window.innerWidth <= 920 || rev.lineStyle === 'none') return;
+
+        const wsRect = workspace.getBoundingClientRect();
+        connectorLayer.setAttribute('width', String(wsRect.width));
+        connectorLayer.setAttribute('height', String(workspace.scrollHeight));
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const edRight = editor.getBoundingClientRect().right - wsRect.left;
+        const cards = Array.from(notesStage.querySelectorAll('.note-card'));
+
+        cards.forEach((card) => {
+          const id = card.dataset.noteId;
+          const colorKey = card.dataset.color || 'black';
+          if (activeFilter !== 'all' && activeFilter !== colorKey) return;
+
+          const anchor = editor.querySelector(`.anchor-mark[data-note-id="${id}"]`);
+          if (!anchor) return;
+
+          const rects = anchor.getClientRects();
+          const aRect = rects.length > 0 ? rects[rects.length - 1] : anchor.getBoundingClientRect();
+          const cRect = card.getBoundingClientRect();
+
+          // Anchor beneath the text underline so lines never strike through words
+          const x1 = aRect.right - wsRect.left;
+          const y1 = aRect.bottom - wsRect.top - 1;
+          const laneY = y1 + 4;
+          const gutterX = edRight + 10;
+          const x2 = cRect.left - wsRect.left;
+          const y2 = cRect.top + 22 - wsRect.top;
+
+          const strokeHex = COLOR_META[colorKey]?.hex || '#1c1917';
+          const isActive = activeNoteId === id;
+
+          const path = document.createElementNS(svgNS, 'path');
+          let d;
+          if (rev.lineStyle === 'elbow') {
+            const midX = edRight + 30;
+            d = `M ${x1} ${y1} L ${x1} ${laneY} L ${midX} ${laneY} L ${midX} ${y2} L ${x2} ${y2}`;
+          } else {
+            const cx1 = gutterX + Math.max(22, (x2 - gutterX) * 0.48);
+            const cx2 = x2 - Math.max(22, (x2 - gutterX) * 0.38);
+            d = `M ${x1} ${y1} Q ${x1 + 3} ${laneY}, ${Math.min(gutterX, x1 + 12)} ${laneY} L ${gutterX} ${laneY} C ${cx1} ${laneY}, ${cx2} ${y2}, ${x2} ${y2}`;
+          }
+
+          path.setAttribute('d', d);
+          path.setAttribute('stroke', strokeHex);
+          path.setAttribute('class', 'connector-path' + (isActive ? ' active' : ''));
+          connectorLayer.appendChild(path);
+
+          const startDot = document.createElementNS(svgNS, 'circle');
+          startDot.setAttribute('cx', String(x1));
+          startDot.setAttribute('cy', String(y1));
+          startDot.setAttribute('r', isActive ? '3.6' : '2.7');
+          startDot.setAttribute('fill', strokeHex);
+          startDot.setAttribute('class', 'connector-dot' + (isActive ? ' active' : ''));
+          connectorLayer.appendChild(startDot);
+
+          const endDot = document.createElementNS(svgNS, 'circle');
+          endDot.setAttribute('cx', String(x2));
+          endDot.setAttribute('cy', String(y2));
+          endDot.setAttribute('r', '2.4');
+          endDot.setAttribute('fill', strokeHex);
+          connectorLayer.appendChild(endDot);
+        });
+      }
+
+      function updateActiveHighlights() {
+        editor.querySelectorAll('.anchor-mark').forEach((el) => {
+          el.classList.toggle('active', el.dataset.noteId === activeNoteId);
+        });
+        notesStage.querySelectorAll('.note-card').forEach((el) => {
+          el.classList.toggle('active', el.dataset.noteId === activeNoteId);
+        });
+        drawConnectors();
+      }
+
+      function focusNote(id, scrollToAnchor) {
+        activeNoteId = id;
+        updateActiveHighlights();
+        if (scrollToAnchor) {
+          const anchor = editor.querySelector(`.anchor-mark[data-note-id="${id}"]`);
+          if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          const ta = notesStage.querySelector(`.note-card[data-note-id="${id}"] textarea`);
+          if (ta) ta.focus();
+        }
+      }
+
+      function changeNoteColor(id, color) {
+        const rev = getCurrentReview();
+        const note = rev.notes.find((n) => n.id === id);
+        if (!note) return;
+        note.color = color;
+        const anchor = editor.querySelector(`.anchor-mark[data-note-id="${id}"]`);
+        if (anchor) anchor.dataset.color = color;
+        renderNotes();
+        scheduleSave();
+      }
+
+      function deleteNote(id) {
+        const rev = getCurrentReview();
+        const anchor = editor.querySelector(`.anchor-mark[data-note-id="${id}"]`);
+        if (anchor) {
+          const parent = anchor.parentNode;
+          while (anchor.firstChild) parent.insertBefore(anchor.firstChild, anchor);
+          parent.removeChild(anchor);
+          parent.normalize();
+        }
+        rev.notes = rev.notes.filter((n) => n.id !== id);
+        orphanBuffer.delete(id);
+        if (activeNoteId === id) activeNoteId = null;
+        renderNotes();
+        updateWordCount();
+        scheduleSave();
+        showToast('Margin note removed');
+      }
+
+      // Selection Popover & Safe Wrapping
+      function hideSelectionPopover() { selectionPopover.classList.remove('open'); }
+
+      function checkEditorSelection() {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0) {
+          hideSelectionPopover();
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        if (editor.contains(range.commonAncestorContainer)) {
+          lastCaretRange = range.cloneRange();
+        }
+        if (sel.isCollapsed || !editor.contains(range.commonAncestorContainer)) {
+          hideSelectionPopover();
+          return;
+        }
+        const text = sel.toString().trim();
+        if (!text) {
+          hideSelectionPopover();
+          return;
+        }
+        savedRange = range.cloneRange();
+        const rect = range.getBoundingClientRect();
+        const left = Math.min(window.innerWidth - 175, Math.max(175, rect.left + rect.width / 2));
+        const top = Math.max(60, rect.top - 10);
+        selectionPopover.style.left = `${left}px`;
+        selectionPopover.style.top = `${top}px`;
+        selectionPopover.classList.add('open');
+      }
+
+      function createMarginNoteFromSelection(color, prefilledBody, prefilledPage) {
+        const rangeToUse = savedRange || (lastCaretRange && !lastCaretRange.collapsed ? lastCaretRange : null);
+        if (!rangeToUse) {
+          showToast('Highlight a word or sentence first');
+          return;
+        }
+        const text = rangeToUse.toString().trim();
+        if (!text) return;
+
+        // Prevent cross-paragraph HTML corruption by clamping to a single block when needed
+        const startBlock = rangeToUse.startContainer.nodeType === 1
+          ? rangeToUse.startContainer.closest('p, blockquote, h2')
+          : rangeToUse.startContainer.parentElement.closest('p, blockquote, h2');
+        const endBlock = rangeToUse.endContainer.nodeType === 1
+          ? rangeToUse.endContainer.closest('p, blockquote, h2')
+          : rangeToUse.endContainer.parentElement.closest('p, blockquote, h2');
+
+        let safeRange = rangeToUse.cloneRange();
+        if (startBlock && endBlock && startBlock !== endBlock) {
+          safeRange.setEndAfter(startBlock.lastChild || startBlock);
+        }
+
+        const id = 'n' + Date.now() + Math.floor(Math.random() * 999);
+        const span = document.createElement('span');
+        span.className = 'anchor-mark';
+        span.dataset.noteId = id;
+        span.dataset.color = color;
+
+        try {
+          safeRange.surroundContents(span);
+        } catch (err) {
+          const frag = safeRange.extractContents();
+          span.appendChild(frag);
+          safeRange.insertNode(span);
+        }
+
+        const newNote = {
+          id,
+          color,
+          anchorText: span.textContent.trim().slice(0, 120),
+          body: prefilledBody || '',
+          page: prefilledPage || ''
+        };
+
+        getCurrentReview().notes.push(newNote);
+        activeNoteId = id;
+        window.getSelection().removeAllRanges();
+        savedRange = null;
+        hideSelectionPopover();
+
+        renderNotes();
+        updateWordCount();
+        scheduleSave();
+
+        if (!prefilledBody) {
+          const ta = notesStage.querySelector(`.note-card[data-note-id="${id}"] textarea`);
+          if (ta) ta.focus();
+        }
+      }
+
+      // Live Audio Waveform (Web Audio API)
+      async function startWaveform() {
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioCtx();
+          const source = audioCtx.createMediaStreamSource(mediaStream);
+          const analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          source.connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          const ctx = waveformCanvas.getContext('2d');
+
+          function drawWave() {
+            if (!isRecording) return;
+            waveRaf = requestAnimationFrame(drawWave);
+            analyser.getByteFrequencyData(data);
+            ctx.clearRect(0, 0, waveformCanvas.width, waveformCanvas.height);
+            ctx.fillStyle = '#b91c1c';
+            const barCount = 16;
+            const gap = 2;
+            const barW = (waveformCanvas.width - gap * (barCount - 1)) / barCount;
+            for (let i = 0; i < barCount; i++) {
+              const v = data[i % data.length] / 255;
+              const h = Math.max(3, v * waveformCanvas.height);
+              ctx.fillRect(i * (barW + gap), (waveformCanvas.height - h) / 2, barW, h);
+            }
+          }
+          drawWave();
+        } catch (err) {
+          // Waveform optional if blocked
+        }
+      }
+
+      function stopWaveform() {
+        if (waveRaf) cancelAnimationFrame(waveRaf);
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        if (audioCtx) {
+          try { audioCtx.close(); } catch (err) {}
+          audioCtx = null;
+        }
+        const ctx = waveformCanvas.getContext('2d');
+        ctx.clearRect(0, 0, waveformCanvas.width, waveformCanvas.height);
+      }
+
+      // Speech Recognition
+      function startRecognition(targetNoteId) {
+        const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+        audioBar.classList.add('open');
+        if (!Ctor) {
+          audioStatusText.textContent = 'Voice API unavailable here';
+          audioPreview.textContent = 'Use "Paste Memo" to drop a transcript, or open in Chrome/Safari for live dictation.';
+          showToast('Live mic unavailable — use Paste Memo');
+          return;
+        }
+
+        stopRecognition();
+        activeMicNoteId = targetNoteId || null;
+        recognition = new Ctor();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = () => {
+          isRecording = true;
+          mainMicBtn.classList.add('recording');
+          mainMicLabel.textContent = 'Stop';
+          audioBar.classList.add('open');
+          audioStatusText.textContent = activeMicNoteId
+            ? 'Dictating into margin note…'
+            : (audioMode === 'quote' ? 'Reading book quote…' : audioMode === 'margin' ? 'Dictating new margin note…' : 'Listening (at caret)…');
+          audioPreview.textContent = 'Speak clearly to transcribe…';
+          startWaveform();
+          renderNotes();
+        };
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          let finalChunk = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const tr = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalChunk += tr;
+            else interim += tr;
+          }
+          if (interim) audioPreview.textContent = interim;
+          if (finalChunk.trim()) {
+            insertSpokenText(finalChunk.trim());
+            audioPreview.textContent = 'Added: ' + finalChunk.trim();
+          }
+        };
+
+        recognition.onerror = (event) => {
+          audioStatusText.textContent = event.error === 'not-allowed' ? 'Mic permission blocked' : 'Audio stopped';
+          audioPreview.textContent = event.error === 'not-allowed'
+            ? 'Allow microphone access or click Paste Memo.'
+            : (event.error || 'Could not transcribe.');
+          stopRecognition(true);
+        };
+
+        recognition.onend = () => {
+          if (isRecording) {
+            isRecording = false;
+            activeMicNoteId = null;
+            mainMicBtn.classList.remove('recording');
+            mainMicLabel.textContent = 'Audio';
+            stopWaveform();
+            renderNotes();
+          }
+        };
+
+        try { recognition.start(); } catch (err) { showToast('Could not start microphone'); }
+      }
+
+      function stopRecognition(keepBar) {
+        isRecording = false;
+        activeMicNoteId = null;
+        if (recognition) {
+          try { recognition.stop(); } catch (err) {}
+          recognition = null;
+        }
+        stopWaveform();
+        mainMicBtn.classList.remove('recording');
+        mainMicLabel.textContent = 'Audio';
+        if (!keepBar) audioBar.classList.remove('open');
+        renderNotes();
+      }
+
+      function insertTextAtCaretOrEnd(text, asQuote) {
+        if (asQuote) {
+          const bq = document.createElement('blockquote');
+          bq.textContent = `“${text}”`;
+          editor.appendChild(bq);
+          const p = document.createElement('p');
+          p.innerHTML = '<br>';
+          editor.appendChild(p);
+        } else if (lastCaretRange && editor.contains(lastCaretRange.commonAncestorContainer)) {
+          try {
+            const node = document.createTextNode(' ' + text);
+            lastCaretRange.collapse(false);
+            lastCaretRange.insertNode(node);
+            lastCaretRange.setStartAfter(node);
+            lastCaretRange.collapse(true);
+          } catch (err) {
+            appendProseParagraph(text);
+          }
+        } else {
+          appendProseParagraph(text);
+        }
+        updateWordCount();
+        layoutNotesAndLines();
+        scheduleSave();
+      }
+
+      function appendProseParagraph(text) {
+        let lastP = editor.lastElementChild;
+        if (!lastP || lastP.tagName !== 'P') {
+          lastP = document.createElement('p');
+          editor.appendChild(lastP);
+        }
+        const sep = lastP.textContent.trim().length > 0 ? ' ' : '';
+        lastP.appendChild(document.createTextNode(sep + text));
+      }
+
+      function insertSpokenText(text) {
+        if (activeMicNoteId) {
+          const note = getCurrentReview().notes.find((n) => n.id === activeMicNoteId);
+          if (note) {
+            note.body = (note.body ? note.body.trim() + ' ' : '') + text;
+            renderNotes();
+            updateWordCount();
+            scheduleSave();
+            return;
+          }
+        }
+        const audioPg = ($('audioPageInput').value || '').trim();
+        const pgSuffix = audioPg ? ` (${audioPg})` : '';
+        if (audioMode === 'margin') {
+          if (savedRange || (lastCaretRange && !lastCaretRange.collapsed)) {
+            createMarginNoteFromSelection('green', text, audioPg);
+          } else {
+            insertTextAtCaretOrEnd(text + pgSuffix, true);
+            showToast('Inserted as quote (select text first to anchor a margin note)');
+          }
+          return;
+        }
+        insertTextAtCaretOrEnd(audioMode === 'quote' ? text + pgSuffix : text, audioMode === 'quote');
+      }
+
+      function toggleDictationForNote(noteId) {
+        if (isRecording && activeMicNoteId === noteId) stopRecognition();
+        else startRecognition(noteId);
+      }
+
+      // Text-to-Speech Read Aloud
+      function toggleReadAloud() {
+        if (!('speechSynthesis' in window)) {
+          showToast('Read-aloud not supported in this browser');
+          return;
+        }
+        if (isSpeaking) {
+          window.speechSynthesis.cancel();
+          isSpeaking = false;
+          ttsLabel.textContent = 'Listen';
+          return;
+        }
+        const selText = window.getSelection() ? window.getSelection().toString().trim() : '';
+        const text = selText || (editor.innerText || '').trim();
+        if (!text) {
+          showToast('Nothing to read yet');
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.98;
+        u.onend = () => { isSpeaking = false; ttsLabel.textContent = 'Listen'; };
+        u.onerror = () => { isSpeaking = false; ttsLabel.textContent = 'Listen'; };
+        isSpeaking = true;
+        ttsLabel.textContent = 'Stop';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      }
+
+      // Open Library ISBN Auto-Lookup (public CORS API)
+      async function fetchIsbnMetadata() {
+        const rawIsbn = bookIsbnInput.value.replace(/[^0-9Xx]/g, '');
+        if (!rawIsbn) {
+          showToast('Enter a 10- or 13-digit ISBN');
+          return;
+        }
+        const btn = $('isbnLookupBtn');
+        btn.textContent = '…';
+        try {
+          const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${encodeURIComponent(rawIsbn)}&format=json&jscmd=data`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const entry = data[`ISBN:${rawIsbn}`];
+          if (!entry) {
+            showToast('ISBN not found on Open Library');
+            btn.textContent = 'Fetch';
+            return;
+          }
+          const rev = getCurrentReview();
+          if (entry.title) rev.meta.title = entry.title;
+          if (entry.authors && entry.authors.length > 0) rev.meta.author = entry.authors.map((a) => a.name).join(', ');
+          if (entry.publish_date) {
+            const ym = String(entry.publish_date).match(/\d{4}/);
+            if (ym) rev.meta.year = ym[0];
+          }
+          if (entry.cover && (entry.cover.medium || entry.cover.small)) {
+            rev.meta.coverUrl = entry.cover.medium || entry.cover.small;
+          }
+          rev.meta.isbn = rawIsbn;
+          syncMetaInputs();
+          scheduleSave();
+          showToast(`Loaded: ${entry.title}`);
+        } catch (err) {
+          showToast('Could not reach Open Library');
+        } finally {
+          btn.textContent = 'Fetch';
+        }
+      }
+
+      // Multi-Review Shelf Management
+      function renderShelfCount() {
+        shelfCountBadge.textContent = String(db.reviews.length);
+      }
+
+      function renderShelf() {
+        renderShelfCount();
+        shelfList.innerHTML = '';
+        const q = (($('shelfSearchInput') && $('shelfSearchInput').value) || '').trim().toLowerCase();
+        const sorted = [...db.reviews]
+          .filter((r) => !q || `${r.meta?.title || ''} ${r.meta?.author || ''} ${r.meta?.tags || ''}`.toLowerCase().includes(q))
+          .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+        sorted.forEach((rev) => {
+          const item = document.createElement('div');
+          item.className = 'shelf-item' + (rev.id === db.activeId ? ' active' : '');
+          const tmp = document.createElement('div');
+          tmp.innerHTML = rev.html || '';
+          const wc = countWordsStr((tmp.innerText || tmp.textContent || '').trim());
+
+          const title = document.createElement('div');
+          title.className = 'shelf-item-title';
+          title.textContent = rev.meta?.title || 'Untitled Review';
+
+          const meta = document.createElement('div');
+          meta.className = 'shelf-item-meta';
+          meta.innerHTML = `<span>${escapeHtml(rev.meta?.author || 'Unknown')} · ${escapeHtml(rev.meta?.rating || '')}</span><span>${wc}/${rev.target || 500}w</span>`;
+
+          const actions = document.createElement('div');
+          actions.className = 'shelf-item-actions';
+
+          const dupBtn = document.createElement('button');
+          dupBtn.type = 'button';
+          dupBtn.className = 'shelf-mini-btn';
+          dupBtn.textContent = 'Duplicate';
+          dupBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const copy = JSON.parse(JSON.stringify(rev));
+            copy.id = 'rev_' + Date.now();
+            copy.meta.title = (copy.meta.title || 'Untitled') + ' (Copy)';
+            copy.updatedAt = new Date().toISOString();
+            db.reviews.push(copy);
+            db.activeId = copy.id;
+            loadActiveReview();
+            renderShelf();
+            scheduleSave();
+            showToast('Review duplicated');
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'shelf-mini-btn danger';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (db.reviews.length <= 1) {
+              showToast('Keep at least one review on the shelf');
+              return;
+            }
+            pendingDeleteReviewId = rev.id;
+            $('delReviewText').textContent = `Delete “${rev.meta?.title || 'Untitled Review'}” from your shelf? Export a JSON copy first if you want a backup.`;
+            $('deleteConfirmModal').classList.add('open');
+          });
+
+          actions.appendChild(dupBtn);
+          actions.appendChild(delBtn);
+          item.appendChild(title);
+          item.appendChild(meta);
+          item.appendChild(actions);
+
+          item.addEventListener('click', () => {
+            getCurrentReview().html = editor.innerHTML;
+            db.activeId = rev.id;
+            loadActiveReview();
+            closeShelf();
+            scheduleSave();
+          });
+
+          shelfList.appendChild(item);
+        });
+      }
+
+      function openShelf() {
+        renderShelf();
+        shelfDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      }
+      function closeShelf() {
+        shelfDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }
+
+      function createNewBlankReview() {
+        getCurrentReview().html = editor.innerHTML;
+        const fresh = {
+          id: 'rev_' + Date.now(),
+          updatedAt: new Date().toISOString(),
+          target: getCurrentReview().target || 500,
+          lineStyle: getCurrentReview().lineStyle || 'curve',
+          showNumbers: true,
+          includeQuotesInCount: true,
+          meta: { title: '', author: '', year: String(new Date().getFullYear()), rating: '4/5', tags: '', isbn: '', coverUrl: '' },
+          html: '<p><br></p>',
+          notes: []
+        };
+        db.reviews.push(fresh);
+        db.activeId = fresh.id;
+        orphanBuffer.clear();
+        loadActiveReview();
+        closeShelf();
+        scheduleSave();
+        editor.focus();
+        showToast('New blank review created');
+      }
+
+      function loadActiveReview() {
+        const rev = getCurrentReview();
+        activeNoteId = null;
+        orphanBuffer.clear();
+        editor.innerHTML = rev.html || '<p><br></p>';
+        syncMetaInputs();
+        syncToolbarPills();
+        syncColorLabelsUI();
+        updateWordCount();
+        renderNotes();
+        renderShelfCount();
+      }
+
+      // Export Builders
+      function slugify(str) {
+        return (str || 'untitled-review').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'untitled-review';
+      }
+      function todayISO() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function buildMarkdown(preset) {
+        const rev = getCurrentReview();
+        const date = todayISO();
+        const tagsArr = (rev.meta.tags || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const { totalWords } = computeWordBreakdown();
+        const ordered = getOrderedNotes();
+        const numMap = new Map(ordered.map((n, i) => [n.id, i + 1]));
+
+        function serializeInlineMd(node) {
+          if (node.nodeType === 3) return node.textContent;
+          if (node.nodeType !== 1) return '';
+          const tag = node.tagName;
+          if (tag === 'BR') return '\n';
+          const inner = Array.from(node.childNodes).map(serializeInlineMd).join('');
+          if (node.classList && node.classList.contains('anchor-mark')) {
+            const n = numMap.get(node.dataset.noteId);
+            return n ? `${inner}[^${n}]` : inner;
+          }
+          if (tag === 'STRONG' || tag === 'B') return inner.trim() ? `**${inner}**` : inner;
+          if (tag === 'EM' || tag === 'I') return inner.trim() ? `*${inner}*` : inner;
+          return inner;
+        }
+
+        const blocks = [];
+        editor.childNodes.forEach((node) => {
+          if (node.nodeType === 3) {
+            const t = node.textContent.trim();
+            if (t) blocks.push(t);
+          } else if (node.nodeType === 1) {
+            const t = serializeInlineMd(node).replace(/\n+/g, '\n').trim();
+            if (!t) return;
+            if (node.tagName === 'BLOCKQUOTE') blocks.push(t.split('\n').map((l) => `> ${l}`).join('\n'));
+            else if (node.tagName === 'H2') blocks.push(`## ${t}`);
+            else blocks.push(t);
+          }
+        });
+
+        const fmLines = preset === 'hugo'
+          ? [
+              '---',
+              `title: "${(rev.meta.title || 'Untitled Book Review').replace(/"/g, '\\"')}"`,
+              `date: ${date}`,
+              `draft: false`,
+              `params:`,
+              `  book_author: "${(rev.meta.author || '').replace(/"/g, '\\"')}"`,
+              `  year: "${rev.meta.year || ''}"`,
+              `  rating: "${rev.meta.rating || ''}"`,
+              `  isbn: "${rev.meta.isbn || ''}"`,
+              `  word_count: ${totalWords}`,
+              `tags: [${tagsArr.map((t) => `"${t}"`).join(', ')}]`,
+              '---',
+              ''
+            ]
+          : [
+              '---',
+              `layout: review`,
+              `title: "${(rev.meta.title || 'Untitled Book Review').replace(/"/g, '\\"')}"`,
+              `author: "${(rev.meta.author || '').replace(/"/g, '\\"')}"`,
+              `book_year: "${rev.meta.year || ''}"`,
+              `rating: "${rev.meta.rating || ''}"`,
+              `isbn: "${rev.meta.isbn || ''}"`,
+              `date: ${date}`,
+              `word_count: ${totalWords}`,
+              `tags: [${tagsArr.map((t) => `"${t}"`).join(', ')}]`,
+              '---',
+              ''
+            ];
+
+        const notesMd = ordered.length
+          ? '\n\n' + ordered.map((n, i) => {
+              const lbl = getColorLabel(n.color);
+              const pg = n.page ? `, ${n.page}` : '';
+              return `[^${i + 1}]: **[${lbl}${pg}]** ${n.body || ''}`;
+            }).join('\n')
+          : '';
+
+        return fmLines.join('\n') + blocks.join('\n\n') + notesMd + '\n';
+      }
+
+      function buildPlainText() {
+        const rev = getCurrentReview();
+        const ordered = getOrderedNotes();
+        const header = `${rev.meta.title || 'Untitled Book Review'} — ${rev.meta.author || ''} (${rev.meta.year || ''}) | Rating: ${rev.meta.rating || ''}`;
+        let out = `${header}\n${'='.repeat(Math.min(64, header.length))}\n\n${(editor.innerText || '').trim()}`;
+        if (ordered.length) {
+          out += '\n\nMARGIN NOTES\n' + ordered.map((n, i) => {
+            const lbl = getColorLabel(n.color);
+            const pg = n.page ? `, ${n.page}` : '';
+            return `[${i + 1}] (${lbl}${pg} — "${n.anchorText}"): ${n.body || ''}`;
+          }).join('\n');
+        }
+        return out + '\n';
+      }
+
+      function buildStandaloneHTML() {
+        const rev = getCurrentReview();
+        const ordered = getOrderedNotes();
+        const map = Object.fromEntries(ordered.map((n, i) => [n.id, { ...n, num: i + 1 }]));
+        const clone = editor.cloneNode(true);
+        clone.querySelectorAll('.anchor-mark').forEach((el) => {
+          const n = map[el.dataset.noteId];
+          if (!n) return;
+          const wrap = document.createElement('span');
+          wrap.className = `tm-anchor tm-${n.color || 'black'}`;
+          wrap.innerHTML = `${escapeHtml(el.textContent)}<sup>${n.num}</sup>`;
+          const side = document.createElement('span');
+          side.className = `tm-sidenote tm-note-${n.color || 'black'}`;
+          const pg = n.page ? ` · ${escapeHtml(n.page)}` : '';
+          side.innerHTML = `<strong>${n.num}. ${getColorLabel(n.color)}${pg}</strong><br>${escapeHtml(n.body || '')}`;
+          el.replaceWith(wrap, side);
+        });
+        const title = rev.meta.title || 'Book Review';
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${escapeHtml(title)}</title>
+<style>
+  body { background:#fcfbf7; color:#1a1917; font-family:Georgia,serif; max-width:1080px; margin:48px auto; padding:0 24px; line-height:1.72; font-size:19px; }
+  h1 { margin:0 0 6px; font-size:2.2rem; }
+  .meta { font-family:ui-monospace,monospace; font-size:0.78rem; color:#66635c; margin-bottom:28px; border-bottom:1px solid #e4e0d5; padding-bottom:12px; }
+  article { max-width:62%; position:relative; }
+  blockquote { border-left:2.5px solid #15803d; padding-left:16px; margin:1.2em 0; font-style:italic; color:#36332e; }
+  .tm-anchor { border-bottom:1.6px solid #1c1917; }
+  .tm-blue { border-color:#1d4ed8; } .tm-red { border-color:#b91c1c; } .tm-green { border-color:#15803d; }
+  .tm-sidenote { float:right; clear:right; margin-right:-56%; width:48%; font-size:0.84rem; line-height:1.45; padding:4px 0 4px 10px; border-left:2px solid #1c1917; color:#3f3c37; margin-bottom:14px; }
+  .tm-note-blue { border-left-color:#1d4ed8; } .tm-note-red { border-left-color:#b91c1c; } .tm-note-green { border-left-color:#15803d; }
+  @media(max-width:860px){ article{max-width:100%;} .tm-sidenote{float:none;display:block;width:auto;margin:8px 0 14px 12px;} }
+</style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <div class="meta">${escapeHtml(rev.meta.author || '')} · ${escapeHtml(rev.meta.year || '')} · Rating: ${escapeHtml(rev.meta.rating || '')} · ${todayISO()}</div>
+  <article>${clone.innerHTML}</article>
+</body></html>`;
+      }
+
+      function buildRichHtmlSnippet() {
+        const rev = getCurrentReview();
+        const ordered = getOrderedNotes();
+        const numMap = new Map(ordered.map((n, i) => [n.id, i + 1]));
+        const clone = editor.cloneNode(true);
+        clone.querySelectorAll('.anchor-mark').forEach((el) => {
+          const n = numMap.get(el.dataset.noteId);
+          el.replaceWith(document.createTextNode(n ? `${el.textContent} [${n}]` : el.textContent));
+        });
+        const notesHtml = ordered.length
+          ? `<hr><p><strong>Margin Notes</strong></p><ol>${ordered.map((n) => `<li><em>${getColorLabel(n.color)}${n.page ? ', ' + escapeHtml(n.page) : ''}</em>: ${escapeHtml(n.body || '')}</li>`).join('')}</ol>`
+          : '';
+        return `<h2>${escapeHtml(rev.meta.title || 'Book Review')}</h2><p><em>${escapeHtml(rev.meta.author || '')} (${escapeHtml(rev.meta.year || '')}) — ${escapeHtml(rev.meta.rating || '')}</em></p>${clone.innerHTML}${notesHtml}`;
+      }
+
+      function refreshExportPreview() {
+        const fmt = previewFormatSelect.value;
+        const preset = frontmatterPreset.value;
+        if (fmt === 'md') exportPreview.textContent = buildMarkdown(preset);
+        else if (fmt === 'html') exportPreview.textContent = buildStandaloneHTML();
+        else if (fmt === 'txt') exportPreview.textContent = buildPlainText();
+        else exportPreview.textContent = JSON.stringify(getCurrentReview(), null, 2);
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`${label} copied`)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(`${label} copied`); } catch (err) { showToast('Copy failed'); }
+        ta.remove();
+      }
+
+      function copyRichForSubstack() {
+        const html = buildRichHtmlSnippet();
+        const plain = buildPlainText();
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          const item = new ClipboardItem({
+            'text/html': new Blob([html], { type: 'text/html' }),
+            'text/plain': new Blob([plain], { type: 'text/plain' })
+          });
+          navigator.clipboard.write([item])
+            .then(() => showToast('Rich formatted review copied'))
+            .catch(() => copyText(plain, 'Plain text'));
+        } else {
+          copyText(plain, 'Plain text');
+        }
+      }
+
+      // GitHub Repo Push Helper
+      function loadGhConfig() {
+        try {
+          const cfg = JSON.parse(localStorage.getItem(GH_STORE_KEY) || '{}');
+          if (cfg.owner) $('ghOwner').value = cfg.owner;
+          if (cfg.repo) $('ghRepo').value = cfg.repo;
+          if (cfg.branch) $('ghBranch').value = cfg.branch;
+          if (cfg.folder) $('ghFolder').value = cfg.folder;
+          if (cfg.token) { $('ghToken').value = cfg.token; $('ghRemember').checked = true; }
+        } catch (err) {}
+      }
+
+      async function pushToGithub() {
+        const owner = $('ghOwner').value.trim();
+        const repo = $('ghRepo').value.trim();
+        const branch = $('ghBranch').value.trim() || 'main';
+        const path = $('ghFilename').value.trim();
+        const token = $('ghToken').value.trim();
+        const msgEl = $('ghResultMsg');
+
+        if (!owner || !repo || !path || !token) {
+          msgEl.textContent = 'Fill in owner, repo, file path, and token first.';
+          return;
+        }
+        if ($('ghRemember').checked) {
+          try {
+            localStorage.setItem(GH_STORE_KEY, JSON.stringify({
+              owner, repo, branch, folder: $('ghFolder').value.trim(), token
+            }));
+          } catch (err) {}
+        }
+
+        msgEl.textContent = 'Committing to GitHub…';
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+        const md = buildMarkdown(frontmatterPreset.value);
+        const bytes = new TextEncoder().encode(md);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        const contentB64 = btoa(bin);
+
+        try {
+          let sha = undefined;
+          const check = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+          });
+          if (check.ok) {
+            const existing = await check.json();
+            sha = existing.sha;
+          }
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: `Add book review: ${getCurrentReview().meta.title || 'Untitled'}`,
+              content: contentB64,
+              branch,
+              ...(sha ? { sha } : {})
+            })
+          });
+          if (!putRes.ok) {
+            const errBody = await putRes.text();
+            throw new Error(`HTTP ${putRes.status}: ${errBody.slice(0, 120)}`);
+          }
+          const out = await putRes.json();
+          msgEl.textContent = `Committed! ${out.content?.html_url || path}`;
+          showToast('Pushed to GitHub!');
+        } catch (err) {
+          msgEl.textContent = `Push failed (${err.message}). If blocked inside this preview, host this HTML file directly on your GitHub Pages site.`;
+        }
+      }
+
+      // Wire Event Listeners
+      document.querySelectorAll('.target-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          getCurrentReview().target = Number(btn.dataset.target);
+          syncToolbarPills();
+          updateWordCount();
+          scheduleSave();
+        });
+      });
+
+      document.querySelectorAll('[data-line-style]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          getCurrentReview().lineStyle = btn.dataset.lineStyle;
+          syncToolbarPills();
+          drawConnectors();
+          scheduleSave();
+        });
+      });
+
+      $('toggleNumbersBtn').addEventListener('click', () => {
+        const rev = getCurrentReview();
+        rev.showNumbers = rev.showNumbers === false;
+        syncToolbarPills();
+        scheduleSave();
+      });
+
+      $('toggleIncludeQuotesBtn').addEventListener('click', () => {
+        const rev = getCurrentReview();
+        rev.includeQuotesInCount = rev.includeQuotesInCount === false;
+        updateWordCount();
+        scheduleSave();
+      });
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          syncToolbarPills();
+          renderNotes();
+        });
+      });
+
+      document.querySelectorAll('[data-cmd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cmd = btn.dataset.cmd;
+          editor.focus();
+          if (cmd === 'blockquote') document.execCommand('formatBlock', false, 'blockquote');
+          else if (cmd === 'h2') document.execCommand('formatBlock', false, 'h2');
+          else document.execCommand(cmd, false, null);
+          scheduleSave();
+        });
+      });
+
+      [
+        [bookTitleInput, 'title'],
+        [bookAuthorInput, 'author'],
+        [bookYearInput, 'year'],
+        [bookRatingInput, 'rating'],
+        [bookTagsInput, 'tags'],
+        [bookIsbnInput, 'isbn']
+      ].forEach(([el, key]) => {
+        el.addEventListener('input', () => {
+          getCurrentReview().meta[key] = el.value;
+          scheduleSave();
+        });
+      });
+
+      $('isbnLookupBtn').addEventListener('click', fetchIsbnMetadata);
+      bookIsbnInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); fetchIsbnMetadata(); }
+      });
+
+      // Clean Paste Sanitizer (strips Kindle/web inline styles)
+      editor.addEventListener('paste', (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+        if (!text) return;
+        e.preventDefault();
+        document.execCommand('insertText', false, text);
+      });
+
+      editor.addEventListener('input', () => {
+        syncOrphanBuffer();
+        updateWordCount();
+        layoutNotesAndLines();
+        scheduleSave();
+      });
+
+      editor.addEventListener('mouseup', () => setTimeout(checkEditorSelection, 20));
+      editor.addEventListener('keyup', (e) => {
+        if (e.shiftKey) setTimeout(checkEditorSelection, 20);
+      });
+      editor.addEventListener('click', (e) => {
+        const mark = e.target.closest('.anchor-mark');
+        if (mark && mark.dataset.noteId) focusNote(mark.dataset.noteId, false);
+      });
+
+      document.addEventListener('mousedown', (e) => {
+        if (!selectionPopover.contains(e.target) && !editor.contains(e.target)) hideSelectionPopover();
+      });
+
+      document.querySelectorAll('[data-add-color]').forEach((btn) => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          createMarginNoteFromSelection(btn.dataset.addColor);
+        });
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          const map = { '1': 'black', '2': 'blue', '3': 'red', '4': 'green' };
+          createMarginNoteFromSelection(map[e.key]);
+        } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          openExportModal();
+        } else if (e.key === 'Escape') {
+          hideSelectionPopover();
+          exportModal.classList.remove('open');
+          $('memoModal').classList.remove('open');
+          $('deleteConfirmModal').classList.remove('open');
+          closeShelf();
+        }
+      });
+
+      // Focus & Audio Controls
+      $('focusBtn').addEventListener('click', () => {
+        const on = document.body.classList.toggle('focus-mode');
+        $('focusBtn').classList.toggle('active', on);
+        layoutNotesAndLines();
+      });
+
+      mainMicBtn.addEventListener('click', () => {
+        if (isRecording) stopRecognition();
+        else startRecognition(null);
+      });
+      $('stopAudioBtn').addEventListener('click', () => stopRecognition(false));
+
+      document.querySelectorAll('[data-audio-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audioMode = btn.dataset.audioMode;
+          document.querySelectorAll('[data-audio-mode]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.audioMode === audioMode);
+          });
+        });
+      });
+
+      ttsBtn.addEventListener('click', toggleReadAloud);
+
+      $('pasteTranscriptBtn').addEventListener('click', () => {
+        $('memoTextarea').value = '';
+        $('memoModal').classList.add('open');
+        $('memoTextarea').focus();
+      });
+      $('closeMemoBtn').addEventListener('click', () => $('memoModal').classList.remove('open'));
+      $('insertMemoProseBtn').addEventListener('click', () => {
+        const txt = $('memoTextarea').value.trim();
+        if (txt) insertTextAtCaretOrEnd(txt, false);
+        $('memoModal').classList.remove('open');
+      });
+      $('insertMemoQuoteBtn').addEventListener('click', () => {
+        const txt = $('memoTextarea').value.trim();
+        if (txt) insertTextAtCaretOrEnd(txt, true);
+        $('memoModal').classList.remove('open');
+      });
+
+      // Shelf Drawer Events
+      $('shelfToggleBtn').addEventListener('click', openShelf);
+      $('closeShelfBtn').addEventListener('click', closeShelf);
+      drawerBackdrop.addEventListener('click', closeShelf);
+      $('newShelfReviewBtn').addEventListener('click', createNewBlankReview);
+      $('shelfImportBtn').addEventListener('click', () => $('importJsonInput').click());
+
+      $('cancelDelReviewBtn').addEventListener('click', () => $('deleteConfirmModal').classList.remove('open'));
+      $('confirmDelReviewBtn').addEventListener('click', () => {
+        if (pendingDeleteReviewId && db.reviews.length > 1) {
+          db.reviews = db.reviews.filter((r) => r.id !== pendingDeleteReviewId);
+          if (db.activeId === pendingDeleteReviewId) db.activeId = db.reviews[0].id;
+          pendingDeleteReviewId = null;
+          loadActiveReview();
+          renderShelf();
+          scheduleSave();
+          showToast('Review deleted');
+        }
+        $('deleteConfirmModal').classList.remove('open');
+      });
+
+      // Export Modal Events
+      function openExportModal() {
+        const slug = `${todayISO()}-${slugify(getCurrentReview().meta.title)}`;
+        const folder = ($('ghFolder').value.trim() || 'reviews').replace(/^\/+|\/+$/g, '');
+        $('ghFilename').value = `${folder}/${slug}.md`;
+        refreshExportPreview();
+        exportModal.classList.add('open');
+      }
+
+      $('exportModalBtn').addEventListener('click', openExportModal);
+      $('closeExportBtn').addEventListener('click', () => exportModal.classList.remove('open'));
+      exportModal.addEventListener('click', (e) => {
+        if (e.target === exportModal) exportModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('[data-export-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.exportTab;
+          document.querySelectorAll('[data-export-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+          $('tabFiles').style.display = t === 'files' ? 'block' : 'none';
+          $('tabGithub').style.display = t === 'github' ? 'block' : 'none';
+        });
+      });
+
+      frontmatterPreset.addEventListener('change', refreshExportPreview);
+      previewFormatSelect.addEventListener('change', refreshExportPreview);
+      $('copySlugBtn').addEventListener('click', () => copyText($('ghFilename').value, 'File path'));
+      $('copyMdBtn').addEventListener('click', () => copyText(buildMarkdown(frontmatterPreset.value), 'Markdown'));
+      $('copyTxtBtn').addEventListener('click', () => copyText(buildPlainText(), 'Plain text'));
+      $('copyRichBtn').addEventListener('click', copyRichForSubstack);
+      function buildProof(){
+        document.getElementById('proof')?.remove();
+        function add(parent,tag,value){
+          const el=document.createElement(tag);
+          if(value!=null)el.textContent=value;
+          parent.append(el);return el;
+        }
+        const root=add(document.body,'article');root.id='proof';
+        const head=add(root,'header');
+        add(head,'h1',$('bookTitle').value||'Untitled review');
+        add(head,'div',[$('bookAuthor').value,$('bookYear').value,$('bookRating').value].filter(Boolean).join('  ·  '));
+        const table=add(root,'table'),notes=getOrderedNotes(),seen=new Set();
+        function row(){
+          const tr=table.insertRow();const main=tr.insertCell();
+          return [main,notes.length?tr.insertCell():null];
+        }
+        function tone(el,n){el.style.setProperty('--tone',COLOR_META[n.color]?.hex||'#222')}
+        function printNote(n,cell){
+          let rest=n.body||'',part=0;
+          do{
+            if(part++)cell=row()[1];
+            const box=add(cell,'aside');tone(box,n);
+            add(box,'strong',[notes.indexOf(n)+1,getColorLabel(n.color),n.page,part>1?'continued':''].filter(Boolean).join(' · ')).className='caption';
+            let chunk=rest.slice(0,560).split(/(?<=\n)/).slice(0,12).join('');
+            if(chunk.length<rest.length && chunk.lastIndexOf(' ')>400)chunk=chunk.slice(0,chunk.lastIndexOf(' ')+1);
+            box.append(chunk);rest=rest.slice(chunk.length);
+          }while(rest);
+        }
+        const copy=editor.cloneNode(true);
+        let group;
+        for(const node of [...copy.childNodes]){
+          if(node.nodeType===1 && node.matches('p,div,h1,h2,h3,blockquote,ul,ol,pre'))group=node;
+          else{
+            if(!group || !group.hasAttribute('data-inline-group')){
+              group=document.createElement('p');group.setAttribute('data-inline-group','');node.before(group);
+            }
+            group.append(node);
+          }
+        }
+        for(const block of [...copy.children]){
+          const [main,side]=row();main.append(block);
+          let used=false;
+          for(const el of [block,...block.querySelectorAll('*')]){
+            const n=el.matches('.anchor-mark')&&notes.find(x=>x.id===el.dataset.noteId);
+            for(const attr of ['style','class','id','contenteditable'])el.removeAttribute(attr);
+            if(!n)continue;
+            const mark=document.createElement('mark');tone(mark,n);
+            el.replaceWith(mark);mark.append(...el.childNodes);add(mark,'sup',notes.indexOf(n)+1);
+            if(!seen.has(n)){printNote(n,used?row()[1]:side);seen.add(n);used=true}
+          }
+        }
+        for(const n of notes)if(!seen.has(n)){
+          const [main,side]=row();add(main,'em',n.anchorText||'Unlinked note');printNote(n,side);
+        }
+      }
+      window.addEventListener('beforeprint',buildProof);
+      window.addEventListener('afterprint',()=>document.getElementById('proof')?.remove());
+      $('printBtn').addEventListener('click', () => { exportModal.classList.remove('open'); window.print(); });
+      $('ghPushBtn').addEventListener('click', pushToGithub);
+      $('ghForgetBtn').addEventListener('click', () => {
+        $('ghToken').value = '';
+        $('ghRemember').checked = false;
+        try { localStorage.removeItem(GH_STORE_KEY); } catch (err) {}
+        showToast('Saved GitHub settings cleared');
+      });
+      $('ghSiteKitBtn').addEventListener('click', () => {
+        const items = db.reviews.map((r) => ({
+          title: r.meta?.title || 'Untitled Review',
+          author: r.meta?.author || '',
+          year: r.meta?.year || '',
+          rating: r.meta?.rating || '',
+          tags: (r.meta?.tags || '').split(',').map((t) => t.trim()).filter(Boolean),
+          coverUrl: r.meta?.coverUrl || '',
+          date: (r.updatedAt || todayISO()).slice(0, 10),
+          slug: `${(r.updatedAt || todayISO()).slice(0, 10)}-${slugify(r.meta?.title)}.html`
+        }));
+        downloadFile('index.json', JSON.stringify(items, null, 2), 'application/json;charset=utf-8');
+        showToast('Downloaded shelf index.json');
+      });
+
+      document.querySelectorAll('[data-export]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const fmt = card.dataset.export;
+          const base = `${todayISO()}-${slugify(getCurrentReview().meta.title)}`;
+          if (fmt === 'md') downloadFile(`${base}.md`, buildMarkdown(frontmatterPreset.value), 'text/markdown;charset=utf-8');
+          else if (fmt === 'html') downloadFile(`${base}.html`, buildStandaloneHTML(), 'text/html;charset=utf-8');
+          else if (fmt === 'json') downloadFile(`${base}.json`, JSON.stringify(getCurrentReview(), null, 2), 'application/json;charset=utf-8');
+          else if (fmt === 'txt') downloadFile(`${base}.txt`, buildPlainText(), 'text/plain;charset=utf-8');
+          showToast(`Downloaded .${fmt}`);
+        });
+      });
+
+      $('importJsonBtn').addEventListener('click', () => $('importJsonInput').click());
+      $('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (parsed && Array.isArray(parsed.reviews) && parsed.reviews.length > 0) {
+              // Full Shelf Backup Restore (merges by ID, updating existing or adding new)
+              let added = 0;
+              parsed.reviews.forEach((r) => {
+                if (!r || typeof r !== 'object') return;
+                const clean = {
+                  id: r.id || ('rev_' + Date.now() + '_' + Math.floor(Math.random() * 999)),
+                  updatedAt: r.updatedAt || new Date().toISOString(),
+                  target: r.target || 500,
+                  lineStyle: r.lineStyle || 'curve',
+                  showNumbers: r.showNumbers !== false,
+                  includeQuotesInCount: r.includeQuotesInCount !== false,
+                  colorLabels: r.colorLabels || undefined,
+                  meta: { title: '', author: '', year: '', rating: '4/5', tags: '', isbn: '', coverUrl: '', ...(r.meta || {}) },
+                  html: r.html || '<p><br></p>',
+                  notes: Array.isArray(r.notes) ? r.notes : []
+                };
+                const existingIdx = db.reviews.findIndex((x) => x.id === clean.id);
+                if (existingIdx >= 0) db.reviews[existingIdx] = clean;
+                else db.reviews.push(clean);
+                added++;
+              });
+              if (parsed.activeId && db.reviews.some((x) => x.id === parsed.activeId)) {
+                db.activeId = parsed.activeId;
+              }
+              loadActiveReview();
+              renderShelf();
+              exportModal.classList.remove('open');
+              scheduleSave();
+              showToast(`Restored ${added} review${added === 1 ? '' : 's'} from backup`);
+            } else {
+              const imported = {
+                id: 'rev_' + Date.now(),
+                updatedAt: new Date().toISOString(),
+                target: parsed.target || 500,
+                lineStyle: parsed.lineStyle || 'curve',
+                showNumbers: parsed.showNumbers !== false,
+                includeQuotesInCount: parsed.includeQuotesInCount !== false,
+                colorLabels: parsed.colorLabels || undefined,
+                meta: { title: '', author: '', year: '', rating: '4/5', tags: '', isbn: '', coverUrl: '', ...(parsed.meta || {}) },
+                html: parsed.html || '<p><br></p>',
+                notes: Array.isArray(parsed.notes) ? parsed.notes : []
+              };
+              db.reviews.push(imported);
+              db.activeId = imported.id;
+              loadActiveReview();
+              exportModal.classList.remove('open');
+              closeShelf();
+              scheduleSave();
+              showToast('Imported onto shelf');
+            }
+          } catch (err) {
+            showToast('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        $('importJsonInput').value = '';
+      });
+
+      // Resize & Scroll Sync
+      $('detailsToggle').onclick=e=>{
+ const hidden=document.body.classList.toggle('compact');
+ e.currentTarget.textContent=hidden?'Show book details':'Hide book details';
+ e.currentTarget.setAttribute('aria-expanded',String(!hidden));
+ layoutNotesAndLines();
+};
+function visibleCards(){return [...notesStage.querySelectorAll('.note-card')].filter(c=>c.getClientRects().length && (activeFilter==='all'||c.dataset.color===activeFilter))}
+for(const [key,step] of [['prevNote',-1],['nextNote',1]]){
+ $(key).onclick=()=>{
+ const list=visibleCards(),n=list.length;
+ if(!n)return;
+ const i=list.findIndex(c=>c.dataset.noteId===activeNoteId);
+ const card=list[i<0?(step>0?0:n-1):(i+step+n)%n];
+ focusNote(card.dataset.noteId,false);
+ card.scrollIntoView({block:'center'});
+ };
+}
+function updateNav(){ $('prevNote').disabled=$('nextNote').disabled=!visibleCards().length; }
+new MutationObserver(updateNav).observe(notesStage,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+updateNav();
+document.fonts.ready.then(layoutNotesAndLines);
+window.addEventListener('resize', layoutNotesAndLines);
+      window.addEventListener('scroll', drawConnectors, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(layoutNotesAndLines).observe(editor);
+
+      function foldNoteIntoProse(id) {
+        const rev = getCurrentReview();
+        const note = rev.notes.find((n) => n.id === id);
+        if (!note || !(note.body || '').trim()) {
+          showToast('Write something in the margin note first');
+          return;
+        }
+        const anchor = editor.querySelector(`.anchor-mark[data-note-id="${id}"]`);
+        const insertStr = ` — ${note.body.trim()} — `;
+        if (anchor && anchor.parentNode) {
+          const textNode = document.createTextNode(insertStr);
+          anchor.parentNode.insertBefore(textNode, anchor.nextSibling);
+          deleteNote(id);
+          showToast('Margin note folded into prose');
+        } else {
+          appendProseParagraph(note.body.trim());
+          deleteNote(id);
+          showToast('Margin note appended to prose');
+        }
+      }
+
+      // Prose Lens Diagnostics
+      const STOPWORDS = new Set([
+        'the','and','that','this','with','from','have','been','were','they','their','what','when','where','which',
+        'while','about','into','than','then','them','there','these','those','would','could','should','very','more',
+        'most','some','such','only','also','just','like','even','much','many','over','your','will','does','did',
+        'not','but','for','are','was','his','her','its','our','out','all','one','two','can','has','had','you','who'
+      ]);
+
+      function updateProseLens() {
+        const pop = $('proseLensPopover');
+        if (!pop.classList.contains('open')) return;
+        const { proseWords, quoteWords, totalWords } = computeWordBreakdown();
+        const raw = (editor.innerText || '').trim();
+        const sentences = raw ? raw.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean) : [];
+        const sentLens = sentences.map((st) => countWordsStr(st));
+        const avgSent = sentLens.length ? Math.round(sentLens.reduce((a, b) => a + b, 0) / sentLens.length) : 0;
+        const longCount = sentLens.filter((n) => n > 35).length;
+        const qRatio = totalWords ? Math.round((quoteWords / totalWords) * 100) : 0;
+
+        $('lensAvgSent').textContent = String(avgSent);
+        $('lensQuoteRatio').textContent = `${qRatio}%`;
+        $('lensLongSent').textContent = String(longCount);
+        $('lensNoteDensity').textContent = String(getCurrentReview().notes.length);
+
+        const freq = {};
+        const words = raw.toLowerCase().match(/[a-z]{4,}/g) || [];
+        words.forEach((w) => {
+          if (!STOPWORDS.has(w)) freq[w] = (freq[w] || 0) + 1;
+        });
+        const echoes = Object.entries(freq)
+          .filter(([, c]) => c >= 3)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8);
+
+        const listEl = $('lensEchoList');
+        if (echoes.length === 0) {
+          listEl.textContent = 'No strong echoes (3+ uses) — clean vocabulary variety.';
+        } else {
+          listEl.innerHTML = echoes.map(([w, c]) => `<span class="echo-chip">${escapeHtml(w)} ×${c}</span>`).join('');
+        }
+      }
+
+      $('proseLensBtn').addEventListener('click', () => {
+        $('proseLensPopover').classList.toggle('open');
+        updateProseLens();
+      });
+      $('closeLensBtn').addEventListener('click', () => $('proseLensPopover').classList.remove('open'));
+      editor.addEventListener('input', updateProseLens);
+
+      // Custom Color Key Modal
+      $('editLegendBtn').addEventListener('click', () => {
+        $('legendBlack').value = getColorLabel('black');
+        $('legendBlue').value = getColorLabel('blue');
+        $('legendRed').value = getColorLabel('red');
+        $('legendGreen').value = getColorLabel('green');
+        $('legendModal').classList.add('open');
+      });
+      $('closeLegendBtn').addEventListener('click', () => $('legendModal').classList.remove('open'));
+      $('resetLegendBtn').addEventListener('click', () => {
+        $('legendBlack').value = 'Meta';
+        $('legendBlue').value = 'Source';
+        $('legendRed').value = 'Critique';
+        $('legendGreen').value = 'Passage';
+      });
+      $('saveLegendBtn').addEventListener('click', () => {
+        const rev = getCurrentReview();
+        rev.colorLabels = {
+          black: $('legendBlack').value.trim() || 'Meta',
+          blue:  $('legendBlue').value.trim() || 'Source',
+          red:   $('legendRed').value.trim() || 'Critique',
+          green: $('legendGreen').value.trim() || 'Passage'
+        };
+        syncColorLabelsUI();
+        renderNotes();
+        scheduleSave();
+        $('legendModal').classList.remove('open');
+        showToast('Margin color key updated');
+      });
+
+      // Editorial Quote Card PNG Generator (1200x675)
+      function drawQuoteCardCanvas() {
+        const canvas = $('quoteCardCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const rev = getCurrentReview();
+        const accent = $('quoteCardAccent').value || '#b91c1c';
+        const quote = ($('quoteCardText').value || '').trim() || 'Add a pull quote from your review…';
+
+        // Warm editorial paper background
+        ctx.fillStyle = '#fcfbf7';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle outer border & left accent rule
+        ctx.strokeStyle = '#e4e0d5';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+
+        ctx.fillStyle = accent;
+        ctx.fillRect(72, 92, 6, H - 220);
+
+        // Eyebrow
+        ctx.fillStyle = '#8e8a80';
+        ctx.font = '500 18px "JetBrains Mono", monospace';
+        ctx.fillText('BOOK REVIEW · MARGINALIA', 106, 112);
+
+        // Wrapped Quote Text
+        ctx.fillStyle = '#1a1917';
+        ctx.font = 'italic 40px Georgia, serif';
+        const maxW = W - 190;
+        const words = quote.split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        const visibleLines = lines.slice(0, 6);
+        let y = 186;
+        visibleLines.forEach((ln, idx) => {
+          const out = idx === 5 && lines.length > 6 ? ln + '…' : ln;
+          ctx.fillText(out, 106, y);
+          y += 56;
+        });
+
+        // Divider
+        ctx.strokeStyle = '#e4e0d5';
+        ctx.beginPath();
+        ctx.moveTo(72, H - 120);
+        ctx.lineTo(W - 72, H - 120);
+        ctx.stroke();
+
+        // Book Metadata Footer
+        ctx.fillStyle = '#1a1917';
+        ctx.font = '600 26px Georgia, serif';
+        ctx.fillText(rev.meta.title || 'Untitled Book Review', 72, H - 78);
+
+        ctx.fillStyle = '#5c5952';
+        ctx.font = '400 20px "JetBrains Mono", monospace';
+        const sub = [rev.meta.author, rev.meta.year, rev.meta.rating].filter(Boolean).join(' · ');
+        ctx.fillText(sub, 72, H - 46);
+      }
+
+      $('openQuoteCardBtn').addEventListener('click', () => {
+        const firstQuote = editor.querySelector('blockquote');
+        const selText = window.getSelection() ? window.getSelection().toString().trim() : '';
+        const fallback = (editor.innerText || '').trim().split(/(?<=[.!?])\s+/)[0] || '';
+        $('quoteCardText').value = selText || (firstQuote ? firstQuote.textContent.trim() : fallback);
+        exportModal.classList.remove('open');
+        $('quoteCardModal').classList.add('open');
+        drawQuoteCardCanvas();
+      });
+      $('closeQuoteCardBtn').addEventListener('click', () => $('quoteCardModal').classList.remove('open'));
+      $('quoteCardText').addEventListener('input', drawQuoteCardCanvas);
+      $('quoteCardAccent').addEventListener('change', drawQuoteCardCanvas);
+      $('downloadQuoteCardBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `${todayISO()}-${slugify(getCurrentReview().meta.title)}-card.png`;
+        link.href = $('quoteCardCanvas').toDataURL('image/png');
+        link.click();
+        showToast('Downloaded quote card PNG');
+      });
+
+      // Ready-to-host Book Reviews Website Page (reviews.html)
+      function buildReviewsShelfPageHtml() {
+        const items = db.reviews.map((r) => ({
+          title: r.meta?.title || 'Untitled Review',
+          author: r.meta?.author || '',
+          year: r.meta?.year || '',
+          rating: r.meta?.rating || '',
+          tags: (r.meta?.tags || '').split(',').map((t) => t.trim()).filter(Boolean),
+          date: (r.updatedAt || todayISO()).slice(0, 10),
+          slug: `${(r.updatedAt || todayISO()).slice(0, 10)}-${slugify(r.meta?.title)}.html`
+        }));
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Book Reviews</title>
+<style>
+  body { background:#fcfbf7; color:#1a1917; font-family:Georgia,serif; max-width:900px; margin:56px auto; padding:0 22px; line-height:1.65; }
+  h1 { font-size:2.3rem; margin:0 0 6px; }
+  .sub { font-family:ui-monospace,monospace; font-size:0.78rem; color:#66635c; margin-bottom:26px; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
+  input { font-family:ui-monospace,monospace; font-size:0.84rem; padding:7px 11px; border:1px solid #cfc9ba; border-radius:6px; background:#fff; flex:1; min-width:200px; }
+  .card { border-top:1px solid #e4e0d5; padding:16px 0; display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .card a { color:#1a1917; text-decoration:none; font-size:1.3rem; font-weight:600; }
+  .card a:hover { text-decoration:underline; }
+  .meta { font-family:ui-monospace,monospace; font-size:0.75rem; color:#66635c; }
+  .tag { display:inline-block; background:#f2efe6; padding:1px 7px; border-radius:999px; font-size:0.68rem; margin-right:4px; }
+</style>
+</head>
+<body>
+  <h1>Book Reviews</h1>
+  <div class="sub">Notes, marginalia, and short-form critiques.</div>
+  <div class="controls"><input id="q" type="search" placeholder="Filter by title, author, or tag…" /></div>
+  <div id="list"></div>
+  <script>
+    const FALLBACK = ${JSON.stringify(items, null, 2)};
+    let reviews = FALLBACK;
+    function render(filter) {
+      const f = (filter || '').toLowerCase();
+      const rows = reviews.filter(r => !f || JSON.stringify(r).toLowerCase().includes(f));
+      document.getElementById('list').innerHTML = rows.map(r => \`
+        <div class="card">
+          <div>
+            <a href="\${r.slug}">\${r.title}</a>
+            <div class="meta">\${r.author} (\${r.year}) · \${r.date}</div>
+            <div style="margin-top:4px;">\${(r.tags||[]).map(t => '<span class="tag">'+t+'</span>').join('')}</div>
+          </div>
+          <div class="meta"><strong>\${r.rating}</strong></div>
+        </div>\`).join('') || '<p>No matching reviews.</p>';
+    }
+    fetch('index.json').then(r => r.ok ? r.json() : FALLBACK).then(d => { reviews = d; render(''); }).catch(() => render(''));
+    document.getElementById('q').addEventListener('input', e => render(e.target.value));
+  <\/script>
+</body></html>`;
+      }
+
+      $('ghReviewsPageBtn').addEventListener('click', () => {
+        downloadFile('reviews.html', buildReviewsShelfPageHtml(), 'text/html;charset=utf-8');
+        showToast('Downloaded reviews.html shelf page');
+      });
+
+      // Star Rating, Paper Theme, Font Size & Full Shelf Backup
+      const PREF_KEY = 'marginalia_ui_prefs_v1';
+      let uiPrefs = { theme: 'paper', fontSize: 1.24 };
+
+      function applyUiPrefs() {
+        document.body.dataset.theme = uiPrefs.theme || 'paper';
+        document.documentElement.style.setProperty('--editor-size', `${uiPrefs.fontSize || 1.24}rem`);
+        document.querySelectorAll('[data-theme-set]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.themeSet === (uiPrefs.theme || 'paper'));
+        });
+        layoutNotesAndLines();
+      }
+
+      function saveUiPrefs() {
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(uiPrefs)); } catch (err) {}
+      }
+
+      function loadUiPrefs() {
+        try {
+          const p = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+          if (p.theme) uiPrefs.theme = p.theme;
+          if (p.fontSize) uiPrefs.fontSize = p.fontSize;
+        } catch (err) {}
+        applyUiPrefs();
+      }
+
+      function syncStarsUI(ratingStr) {
+        const num = parseFloat(String(ratingStr || '').split('/')[0]);
+        const filled = Number.isFinite(num) ? Math.round(num) : 0;
+        document.querySelectorAll('#starRating .star-btn').forEach((btn) => {
+          btn.classList.toggle('filled', Number(btn.dataset.star) <= filled);
+        });
+      }
+
+      document.querySelectorAll('#starRating .star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = `${btn.dataset.star}/5`;
+          getCurrentReview().meta.rating = val;
+          bookRatingInput.value = val;
+          syncStarsUI(val);
+          scheduleSave();
+        });
+      });
+
+      bookRatingInput.addEventListener('change', () => syncStarsUI(bookRatingInput.value));
+
+      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          uiPrefs.theme = btn.dataset.themeSet;
+          applyUiPrefs();
+          saveUiPrefs();
+        });
+      });
+
+      $('fontSmallerBtn').addEventListener('click', () => {
+        uiPrefs.fontSize = Math.max(1.02, Math.round(((uiPrefs.fontSize || 1.24) - 0.08) * 100) / 100);
+        applyUiPrefs();
+        saveUiPrefs();
+      });
+
+      $('fontLargerBtn').addEventListener('click', () => {
+        uiPrefs.fontSize = Math.min(1.64, Math.round(((uiPrefs.fontSize || 1.24) + 0.08) * 100) / 100);
+        applyUiPrefs();
+        saveUiPrefs();
+      });
+
+      $('shelfSearchInput').addEventListener('input', renderShelf);
+
+      $('backupShelfBtn').addEventListener('click', () => {
+        getCurrentReview().html = editor.innerHTML;
+        const payload = {
+          type: 'marginalia_shelf_backup',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          activeId: db.activeId,
+          reviews: db.reviews
+        };
+        downloadFile(`marginalia-shelf-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+        showToast(`Backed up ${db.reviews.length} review${db.reviews.length === 1 ? '' : 's'}`);
+      });
+
+      // Init
+      loadDB();
+      loadGhConfig();
+      loadUiPrefs();
+      loadActiveReview();
+      syncColorLabelsUI();
+      setTimeout(layoutNotesAndLines, 140);
+    })();
+  </script>
+</body>
+</html>
