@@ -375,6 +375,8 @@ for (const s of SECTIONS){
   a.addEventListener("click",e=>{ e.preventDefault(); window.scrollTo({top:sec.getBoundingClientRect().top+scrollY-30,behavior:"smooth"}); });
 }
 
+{ for (const [label,href] of [["X","https://x.com/but_look_closer"],["LinkedIn","https://www.linkedin.com/in/christopher-nelson01/"]]) {
+  const a=document.createElement("a"); a.href=href; a.target="_blank"; a.rel="noopener"; a.textContent=label; nav.appendChild(a); } }
 { const all=document.createElement("a"); all.className="rss"; all.href="feeds/all.xml"; all.dataset.name="everything"; all.textContent="RSS, everything"; nav.appendChild(all); }
 
 /* ---------------- RSS: a click copies the feed address to paste into a reader ---------------- */
