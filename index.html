@@ -341,7 +341,6 @@ for (const s of SECTIONS){
     <div class="sec-n note sec-head-r"><span>${s.blurb}${live?` <i>${live} ${live===1?"work":"works"}.</i>`:""}</span><a class="rss" href="feeds/${s.id}.xml" data-name="${s.name}">RSS</a></div><ol class="list"></ol>`;
   const list=sec.querySelector(".list");
   if(s.id==="blog"){
-    sec.querySelector(".rss")?.remove();
     const q=document.createElement("input"); q.type="search"; q.className="blog-search"; q.placeholder="Search posts"; q.setAttribute("aria-label","Search posts");
     list.before(q); list.classList.add("scroll-list");
     q.addEventListener("input",()=>{ const v=q.value.trim().toLowerCase(); list.classList.toggle("searching",!!v); const mb=list.nextElementSibling; if(mb&&mb.classList.contains("more-btn")) mb.style.display=v?"none":""; list.querySelectorAll(":scope > li").forEach(li=>{ li.style.display=!v||li.textContent.toLowerCase().includes(v)?"contents":"none"; }); });
