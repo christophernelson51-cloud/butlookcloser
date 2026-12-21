@@ -14,6 +14,7 @@ Sitemap: https://butlookcloser.com/sitemap.xml
 - [Marginalia](https://butlookcloser.com/works/marginalia.html): An editorial desk for writing book reviews, with margin notes, a word-count target, and ISBN lookup.
 - [Read It Twice](https://butlookcloser.com/works/read-it-twice.html): Tap how each line of a Wilfred Owen poem feels, then compare your readings with a sentiment model (VADER). Photo: Allex Langié. Creative Commons CC BY-SA 3.0, via Wikipedia (Wikimedia Commons).
 - [Beyond the Call](https://butlookcloser.com/works/beyond-the-call.html): The Medal of Honor in 3,555 citations.
+- [America in Sound](https://butlookcloser.com/works/america-in-sound.html): Listen to the sounds around us. Then travel back a century to see what changed.
 - [Navigator: Military Retirement and Transition Planner](https://butlookcloser.com/works/navigator-military-retirement-and-transition-planner.html): A private, unofficial planner for Sailors who are retiring or separating.
 - [The Loop](https://butlookcloser.com/works/the-loop.html): LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.
 - [John Boyd Library](https://butlookcloser.com/works/john-boyd-library.html): An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.
