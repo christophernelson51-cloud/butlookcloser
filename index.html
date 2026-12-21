@@ -71,7 +71,7 @@ section.grid{padding-top:clamp(70px,13vh,150px);scroll-margin-top:40px}
 .list{grid-column:1 / 3;list-style:none;margin:0;padding:0;counter-reset:w;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.2vw,56px)}
 .row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;align-items:baseline;position:relative;padding:clamp(10px,1.5vh,16px) 0;border-top:1px solid var(--faint);cursor:pointer}
 .row:last-child{border-bottom:1px solid var(--faint)}
-.row .t{display:flex;align-items:baseline;gap:.6em;font-size:clamp(17px,1.5vw,23px);font-weight:600;line-height:1.12;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.row .t{display:flex;align-items:baseline;gap:.6em;font-size:clamp(15px,1.25vw,19px);font-weight:600;line-height:1.15;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .row .n{grid-row:1;font-size:clamp(13px,1vw,16px);color:var(--grey);font-variant-numeric:oldstyle-nums tabular-nums}
 .row .t,.row .d{grid-column:1}
 .row .t .m{position:absolute;left:-1.5em;opacity:0;transform:translateX(-.4em);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);font-size:.8em}
@@ -108,6 +108,9 @@ footer.grid{margin-top:clamp(110px,18vh,220px);padding-bottom:50px}
   font-size:14px;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .2s}
 .toast code{display:block;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--grey);user-select:all}
+
+.blog-search{width:100%;max-width:28em;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--ink);border-radius:0;background:#fff;margin:0 0 18px;color:var(--ink)}
+.scroll-list{max-height:70vh;overflow-y:auto;padding-right:8px}
 
 /* ================= MOBILE ================= */
 @media (max-width:820px){
@@ -221,6 +224,10 @@ footer.grid{margin-top:clamp(110px,18vh,220px);padding-bottom:50px}
    ========================================================================= */
 const SITE = "https://claude.ai/artifact/W3Nwh8E1ENSZgAL1mQANyJ";   // change to the site's final address when it moves
 const SECTIONS = [
+/*BLOG-START*/
+ { id:"blog", name:"Blog", kind:"Post", blurb:"Posts, newest first.", items:[
+ ]},
+/*BLOG-END*/
  { id:"data", name:"Data Visualizations", kind:"Data visualization", blurb:"Charts, posters and visual stories built from data.", items:[
   {t:"U.S. Armed Forces vs People's Liberation Army", d:"A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).", u:"files/US-PLA-Comparison.pdf", img:"previews/us-vs-pla-thumb.png"},
   {t:"What We Name Warships After", d:"Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.", u:"files/What-We-Name-Warships-After.pdf", img:"previews/warships-cover.png"},
@@ -241,7 +248,7 @@ const SECTIONS = [
   {t:"The Loop", d:"LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.", u:"https://christophernelson51-cloud.github.io/the-loop/", img:"previews/loop-thumb.png"},
   {t:"John Boyd Library", d:"An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.", u:"https://boydsbooks.online/", img:"previews/boyd-thumb.png"},
  ]},
- { id:"musings", name:"Musings", kind:"Essay", blurb:"Essays and reviews.", items:[
+ { id:"published", name:"Published", kind:"Essay", blurb:"Essays and reviews.", items:[
   {t:"Confronting the Navy's China Education Challenge", d:"U.S. Naval Institute, Proceedings · March 2026", u:"https://www.usni.org/magazines/proceedings/2026/march/confronting-navys-china-education-challenge"},
   {t:"How Not to Lose Our Naval History", d:"U.S. Naval Institute, Proceedings · September 2025", u:"https://www.usni.org/magazines/proceedings/2025/september/how-not-lose-our-naval-history"},
   {t:"Come On, Share Your AI Story", d:"RealClear Defense · May 28, 2025", u:"https://www.realcleardefense.com/articles/2025/05/28/come_on_share_your_ai_story_1112855.html", date:"2025-05-28"},
@@ -309,11 +316,17 @@ const SECTIONS = [
 const ALL=[], main=document.getElementById("main"), nav=document.getElementById("nav");
 let noteNo=0;
 for (const s of SECTIONS){
-  const live=s.items.filter(i=>i.u).length;
+  const live=s.items.filter(i=>i.u && !(i.date && new Date(i.date+"T00:00") > new Date(new Date().toDateString()))).length;
   const sec=document.createElement("section"); sec.id=s.id; sec.className="grid";
   sec.innerHTML=`<h2 class="sec-h main">${s.name}</h2>
     <div class="sec-n note sec-head-r"><span>${s.blurb}${live?` <i>${live} ${live===1?"work":"works"}.</i>`:""}</span><a class="rss" href="feeds/${s.id}.xml" data-name="${s.name}">RSS</a></div><ol class="list"></ol>`;
   const list=sec.querySelector(".list");
+  if(s.id==="blog"){
+    sec.querySelector(".rss")?.remove();
+    const q=document.createElement("input"); q.type="search"; q.className="blog-search"; q.placeholder="Search posts"; q.setAttribute("aria-label","Search posts");
+    list.before(q); list.classList.add("scroll-list");
+    q.addEventListener("input",()=>{ const v=q.value.trim().toLowerCase(); list.querySelectorAll(":scope > li").forEach(li=>{ li.style.display=!v||li.textContent.toLowerCase().includes(v)?"contents":"none"; }); });
+  }
   s.items.forEach((it,i)=>{
     if(it.date && new Date(it.date+"T00:00") > new Date(new Date().toDateString())) return;   // scheduled: appears on its date
     it.sec=s; it.num=String(i+1); it.idx=ALL.length; ALL.push(it);
