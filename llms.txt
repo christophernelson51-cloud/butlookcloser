@@ -22,6 +22,7 @@ Sitemap: https://butlookcloser.com/sitemap.xml
 - [U.S. Armed Forces vs People's Liberation Army](https://butlookcloser.com/works/u-s-armed-forces-vs-people-s-liberation-army.html): A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).
 - [What We Name Warships After](https://butlookcloser.com/works/what-we-name-warships-after.html): Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.
 - [The Submarine War](https://butlookcloser.com/works/the-submarine-war.html): Sinkings by U.S. submarines in World War II: every Japanese ship, week by week, from Pearl Harbor to the surrender.
+- [Six Thousand Trees](https://butlookcloser.com/works/six-thousand-trees.html): HMS Victory took about six thousand trees, nine in ten of them oak. When England's own oaks ran short, the Royal Navy went looking across the Baltic, the Atlantic and the Indian Ocean.
 
 ## Games
 - [Fling It!](https://butlookcloser.com/works/fling-it.html): A frisbee game.
