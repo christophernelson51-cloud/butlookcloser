@@ -6,6 +6,7 @@ Index: https://butlookcloser.com/works.html
 Sitemap: https://butlookcloser.com/sitemap.xml
 
 ## Blog
+- [3D Visualizations](https://butlookcloser.com/blog/2026-12-21-3d-visualizations.html) (2026-12-21): Exploring Animal 3d Visualizations
 - [Battle Tap](https://butlookcloser.com/blog/2026-12-21-battle-tap.html) (2026-12-21): Fun Geo Guessing Game
 
 ## Projects
