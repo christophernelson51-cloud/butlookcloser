@@ -1,0 +1,94 @@
+# But Look Closer
+
+> Works by Christopher Nelson: data visualizations, games, projects, interviews, essays and maps.
+
+Index: https://butlookcloser.com/works.html
+Sitemap: https://butlookcloser.com/sitemap.xml
+
+## Blog
+- [Battle Tap](https://butlookcloser.com/blog/2026-12-21-battle-tap.html) (2026-12-21): Fun Geo Guessing Game
+
+## Projects
+- [Navy Writer](https://butlookcloser.com/works/navy-writer.html): A correspondence tool and landing page.
+- [Marginalia](https://butlookcloser.com/works/marginalia.html): An editorial desk for writing book reviews, with margin notes, a word-count target, and ISBN lookup.
+- [Read It Twice](https://butlookcloser.com/works/read-it-twice.html): Tap how each line of a Wilfred Owen poem feels, then compare your readings with a sentiment model (VADER). Photo: Allex Langié. Creative Commons CC BY-SA 3.0, via Wikipedia (Wikimedia Commons).
+- [Beyond the Call](https://butlookcloser.com/works/beyond-the-call.html): The Medal of Honor in 3,555 citations.
+- [Navigator: Military Retirement and Transition Planner](https://butlookcloser.com/works/navigator-military-retirement-and-transition-planner.html): A private, unofficial planner for Sailors who are retiring or separating.
+- [The Loop](https://butlookcloser.com/works/the-loop.html): LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.
+- [John Boyd Library](https://butlookcloser.com/works/john-boyd-library.html): An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.
+
+## Data Visualizations
+- [U.S. Armed Forces vs People's Liberation Army](https://butlookcloser.com/works/u-s-armed-forces-vs-people-s-liberation-army.html): A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).
+- [What We Name Warships After](https://butlookcloser.com/works/what-we-name-warships-after.html): Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.
+- [The Submarine War](https://butlookcloser.com/works/the-submarine-war.html): Sinkings by U.S. submarines in World War II: every Japanese ship, week by week, from Pearl Harbor to the surrender.
+
+## Games
+- [Fling It!](https://butlookcloser.com/works/fling-it.html): A frisbee game.
+- [Yard Wars: Leaf Season](https://butlookcloser.com/works/yard-wars-leaf-season.html): One neighborhood. Zero leaves left standing.
+- [Porta Potty Panic!](https://butlookcloser.com/works/porta-potty-panic.html): A county-fair site plan that goes horribly, hilariously wrong.
+- [Duct Tape Man: City Panic](https://butlookcloser.com/works/duct-tape-man-city-panic.html): When the world falls apart, he holds it together.
+- [Cross Post](https://butlookcloser.com/works/cross-post.html): Build a crossword by hand or from a pasted list. Print a stack of copies, or send a friend one small file they can play anywhere.
+- [Blow Me](https://butlookcloser.com/works/blow-me.html): Big breath. Hot glass. No pressure.
+
+## Published
+- [Confronting the Navy's China Education Challenge](https://butlookcloser.com/works/confronting-the-navy-s-china-education-challenge.html): U.S. Naval Institute, Proceedings · March 2026
+- [How Not to Lose Our Naval History](https://butlookcloser.com/works/how-not-to-lose-our-naval-history.html): U.S. Naval Institute, Proceedings · September 2025
+- [Come On, Share Your AI Story](https://butlookcloser.com/works/come-on-share-your-ai-story.html) (2025-05-28): RealClear Defense · May 28, 2025
+- [Sailors Must Do Data Science at Sea](https://butlookcloser.com/works/sailors-must-do-data-science-at-sea.html): U.S. Naval Institute, Proceedings · February 2023
+- [Admiral Hyman Rickover: The Voracious Reader](https://butlookcloser.com/works/admiral-hyman-rickover-the-voracious-reader.html): U.S. Naval Institute, Proceedings · October 2022
+- [A Naval Journal—A Powerful Professional Tool](https://butlookcloser.com/works/a-naval-journal-a-powerful-professional-tool.html): U.S. Naval Institute, Proceedings · May 2021
+- [Brains and Brown Shoes: Building a Better Naval Aviation Intelligence Officer](https://butlookcloser.com/works/brains-and-brown-shoes-building-a-better-naval-aviation-intelligence-o.html) (2021-03-29): Center for International Maritime Security · March 29, 2021
+- [Embrace Analog Tools in a Digital Intelligence Age](https://butlookcloser.com/works/embrace-analog-tools-in-a-digital-intelligence-age.html): U.S. Naval Institute, Proceedings · October 2020
+- [Naval Intelligence Must Relearn Its Own Navy](https://butlookcloser.com/works/naval-intelligence-must-relearn-its-own-navy.html): U.S. Naval Institute, Proceedings · February 2020
+- [Letters to a Young Intelligence Officer](https://butlookcloser.com/works/letters-to-a-young-intelligence-officer.html) (2018-10-24): U.S. Naval Institute · October 24, 2018
+- [To Starve a Nation—Lessons from the Offensive Mine Campaign of World War II](https://butlookcloser.com/works/to-starve-a-nation-lessons-from-the-offensive-mine-campaign-of-world-w.html): U.S. Naval Institute, Proceedings
+- [We Need More Than a Reading List](https://butlookcloser.com/works/we-need-more-than-a-reading-list.html): U.S. Naval Institute, Proceedings · March 2013
+- [Admiral Hyman Rickover: Engineer of Power by Marc Wortman](https://butlookcloser.com/works/admiral-hyman-rickover-engineer-of-power-by-marc-wortman.html): Naval History Magazine · August 2022
+- [An Artist at War – The Life of George Plante](https://butlookcloser.com/works/an-artist-at-war-the-life-of-george-plante.html) (2019-10-29): Center for International Maritime Security · October 29, 2019
+- [Enlisting Faith: How the Military Chaplaincy Shaped Religion and State in Modern America](https://butlookcloser.com/works/enlisting-faith-how-the-military-chaplaincy-shaped-religion-and-state-.html): Naval War College Review · 2019
+- [Churchill & Orwell: The Fight for Freedom](https://butlookcloser.com/works/churchill-orwell-the-fight-for-freedom.html): Naval War College Review · 2018
+- [Reviewing 21st Century Patton: Strategic Insights for the Modern Era](https://butlookcloser.com/works/reviewing-21st-century-patton-strategic-insights-for-the-modern-era.html) (2017-07-10): The Strategy Bridge · July 10, 2017
+- [The Leader's Bookshelf by Admiral James Stavridis & R. Manning Ancell](https://butlookcloser.com/works/the-leader-s-bookshelf-by-admiral-james-stavridis-r-manning-ancell.html) (2017-03-15): Center for International Maritime Security · March 15, 2017
+- [The Evil Hours: A Biography of Post-traumatic Stress Disorder](https://butlookcloser.com/works/the-evil-hours-a-biography-of-post-traumatic-stress-disorder.html): Naval War College Review · 2015
+- [The Accidental Admiral: A Sailor Takes Command at NATO](https://butlookcloser.com/works/the-accidental-admiral-a-sailor-takes-command-at-nato.html): Naval War College Review · Autumn 2015
+- [The God of Submarines](https://butlookcloser.com/works/the-god-of-submarines.html) (2015-06-19): Center for International Maritime Security · June 19, 2015
+- [Death From Above](https://butlookcloser.com/works/death-from-above.html) (2015-05-28): Center for International Maritime Security · May 28, 2015
+- [John Quincy Adams — The Grand Strategist](https://butlookcloser.com/works/john-quincy-adams-the-grand-strategist.html) (2015-05-07): Center for International Maritime Security · May 7, 2015
+- [The Sinking of the Lusitania — One Hundred Years Later](https://butlookcloser.com/works/the-sinking-of-the-lusitania-one-hundred-years-later.html) (2015-04-03): Center for International Maritime Security · April 3, 2015
+- [The Last Warrior: Andrew Marshall and the Shaping of Modern American Defense Strategy](https://butlookcloser.com/works/the-last-warrior-andrew-marshall-and-the-shaping-of-modern-american-de.html): Naval War College Review, Vol. 68 · 2015
+- [Meeting China Halfway](https://butlookcloser.com/works/meeting-china-halfway.html): Joint Forces Quarterly, Issue 78 · 2015
+- [Redeployment by Phil Klay](https://butlookcloser.com/works/redeployment-by-phil-klay.html): U.S. Naval Institute, Proceedings · June 2014
+- [Silent Victory: U.S. Submarines in the Pacific, 1941–1945](https://butlookcloser.com/works/silent-victory-u-s-submarines-in-the-pacific-1941-1945.html) (2016-06-03): Center for International Maritime Security · June 3, 2016
+
+## Interviews
+- [When Laughter Was a Weapon: Inside the Forgotten World of Military Cartoons](https://butlookcloser.com/works/when-laughter-was-a-weapon-inside-the-forgotten-world-of-military-cart.html) (2025-06-07): An interview with Dr. Cord Scott · June 7, 2025
+- [Admiral Canaris: Hitler's Slippery Spymaster](https://butlookcloser.com/works/admiral-canaris-hitler-s-slippery-spymaster.html) (2024-09-16): Center for International Maritime Security · September 16, 2024
+- [Rear Admiral Dave Oliver and Anand Toprani on American Defense Reform](https://butlookcloser.com/works/rear-admiral-dave-oliver-and-anand-toprani-on-american-defense-reform.html) (2024-02-14): Center for International Maritime Security · February 14, 2024
+- [The Art & Science of War: An Interview with James FitzSimonds](https://butlookcloser.com/works/the-art-science-of-war-an-interview-with-james-fitzsimonds.html): U.S. Naval Institute, Proceedings · February 2023
+- [The Fleet at Flood Tide — A Conversation with Author James D. Hornfischer](https://butlookcloser.com/works/the-fleet-at-flood-tide-a-conversation-with-author-james-d-hornfischer.html) (2021-06-04): Center for International Maritime Security · June 4, 2021
+- [A Navy Planner Speaks—Captain David Fields on Challenges and Future of U.S. Navy Planning](https://butlookcloser.com/works/a-navy-planner-speaks-captain-david-fields-on-challenges-and-future-of.html): U.S. Naval Institute, Proceedings · December 2020
+- [The Revolt of the Admirals and Today's Battle Over the Defense Budget](https://butlookcloser.com/works/the-revolt-of-the-admirals-and-today-s-battle-over-the-defense-budget.html): U.S. Naval Institute, Proceedings · September 2020
+- [On Obedience and Ethics — A Conversation with Professor Pauline Shanks Kaurin](https://butlookcloser.com/works/on-obedience-and-ethics-a-conversation-with-professor-pauline-shanks-k.html) (2020-07-16): Center for International Maritime Security · July 16, 2020
+- [Crafting the U.S. Marine Corps Mystique: A Conversation with Heather Venable](https://butlookcloser.com/works/crafting-the-u-s-marine-corps-mystique-a-conversation-with-heather-ven.html) (2020-05-25): Center for International Maritime Security · May 25, 2020
+- [The Voice of Chaos: A Conversation with Secretary Mattis's Chief Speechwriter](https://butlookcloser.com/works/the-voice-of-chaos-a-conversation-with-secretary-mattis-s-chief-speech.html) (2019-11-05): The Strategy Bridge · November 5, 2019
+- [Ethics & The Military Profession — A Conversation with Nate Finney and Ty Mayfield](https://butlookcloser.com/works/ethics-the-military-profession-a-conversation-with-nate-finney-and-ty-.html) (2019-06-10): Center for International Maritime Security · June 10, 2019
+- [A Naval Strategist Speaks](https://butlookcloser.com/works/a-naval-strategist-speaks.html): U.S. Naval Institute, Proceedings · May 2019
+- [Crimes of Command in the U.S. Navy — A Conversation with Michael Junge](https://butlookcloser.com/works/crimes-of-command-in-the-u-s-navy-a-conversation-with-michael-junge.html) (2018-09-26): Center for International Maritime Security · September 26, 2018
+- [Fleet Tactics Returns — A Conversation with Authors Wayne Hughes and Bob Girrier](https://butlookcloser.com/works/fleet-tactics-returns-a-conversation-with-authors-wayne-hughes-and-bob.html) (2018-07-30): Center for International Maritime Security · July 30, 2018
+- [Learning War and The Evolution of U.S. Navy Fighting Doctrine with Author Trent Hone](https://butlookcloser.com/works/learning-war-and-the-evolution-of-u-s-navy-fighting-doctrine-with-auth.html) (2018-07-23): Center for International Maritime Security · July 23, 2018
+- [Teaching Maritime History — A Suggested Reading List](https://butlookcloser.com/works/teaching-maritime-history-a-suggested-reading-list.html) (2018-07-10): Center for International Maritime Security · July 10, 2018
+- [Dr. John Kuehn on The Navy's General Staff](https://butlookcloser.com/works/dr-john-kuehn-on-the-navy-s-general-staff.html) (2018-01-02): Center for International Maritime Security · January 2, 2018
+- [Admiral Scott Swift on Leadership Risk and a Life in the U.S. Navy](https://butlookcloser.com/works/admiral-scott-swift-on-leadership-risk-and-a-life-in-the-u-s-navy.html) (2017-08-14): Center for International Maritime Security · August 14, 2017
+- [Read Any Good Books Lately? Adm. Jim Stavridis (Ret.) Has Some Suggestions](https://butlookcloser.com/works/read-any-good-books-lately-adm-jim-stavridis-ret-has-some-suggestions.html): War on the Rocks · April 2017
+- [The Fleet at Flood Tide — A Conversation with Author James D. Hornfischer](https://butlookcloser.com/works/the-fleet-at-flood-tide-a-conversation-with-author-james-d-hornfischer-2.html) (2016-12-07): Center for International Maritime Security · December 7, 2016
+- [Commodore Dudley Wright Knox — Sailor, Writer, Sage](https://butlookcloser.com/works/commodore-dudley-wright-knox-sailor-writer-sage.html) (2016-10-10): Center for International Maritime Security · October 10, 2016
+- [Talking Strategy with Richard Bailey Jr., James Forsyth Jr., and Mark Yeisley](https://butlookcloser.com/works/talking-strategy-with-richard-bailey-jr-james-forsyth-jr-and-mark-yeis.html) (2016-08-09): Center for International Maritime Security · August 9, 2016
+- [A Conversation with a Wargaming Grandmaster](https://butlookcloser.com/works/a-conversation-with-a-wargaming-grandmaster.html) (2016-07-22): Center for International Maritime Security · July 22, 2016
+- [Comic Books & War: An Interview With Dr. Cord A. Scott](https://butlookcloser.com/works/comic-books-war-an-interview-with-dr-cord-a-scott.html) (2016-05-06): Center for International Maritime Security · May 6, 2016
+- [Tom Ricks on Writing, Reading, and Military Innovation](https://butlookcloser.com/works/tom-ricks-on-writing-reading-and-military-innovation.html) (2016-03-02): Center for International Maritime Security · March 2, 2016
+- [On Naval History Books and Coal: An Interview with Rear Admiral James Goldrick RAN (ret.)](https://butlookcloser.com/works/on-naval-history-books-and-coal-an-interview-with-rear-admiral-james-g.html) (2016-02-15): Center for International Maritime Security · February 15, 2016
+- [God and The Great Naval Theorist](https://butlookcloser.com/works/god-and-the-great-naval-theorist.html) (2015-11-09): Center for International Maritime Security · November 9, 2015
+- [On Books: An Interview with VADM James P. "Phil" Wisecup USN (ret.)](https://butlookcloser.com/works/on-books-an-interview-with-vadm-james-p-phil-wisecup-usn-ret.html) (2015-08-14): Center for International Maritime Security · August 14, 2015
+- [The Men Who Shaped A World: Author and Journalist Stephen Kinzer on John Foster Dulles and Allen Dulles](https://butlookcloser.com/works/the-men-who-shaped-a-world-author-and-journalist-stephen-kinzer-on-joh.html) (2015-05-14): Center for International Maritime Security · May 14, 2015
+- [The Naval Historian and His Library: An Interview with John Hattendorf](https://butlookcloser.com/works/the-naval-historian-and-his-library-an-interview-with-john-hattendorf.html) (2015-04-21): War on the Rocks · April 21, 2015
+- [John Quincy Adams: The Grand Strategist — An Interview with Historian Charles N. Edel](https://butlookcloser.com/works/john-quincy-adams-the-grand-strategist-an-interview-with-historian-cha.html) (2015-04-15): U.S. Naval Institute · April 15, 2015
