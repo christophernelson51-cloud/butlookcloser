@@ -384,7 +384,7 @@ function fillPreview(it){
   const o=document.getElementById("pvOpen"); if(it.u){ o.href=it.u; o.style.display=""; } else { o.removeAttribute("href"); o.style.display="none"; }
   pv.querySelector(".hintline").textContent=it.u?"Click to open ↗":"Coming soon";
 }
-function showHover(it){ if(pinned) return; fillPreview(it); pv.classList.add("on"); }
+function showHover(it){ if(pinned || it.sec.id==="blog") return; fillPreview(it); pv.classList.add("on"); }
 function hideHover(){ if(pinned) return; pv.classList.remove("on"); pvItem=null; }
 function pin(it){ pinned=true; pvItem=null; pv.style.transform=""; pv.classList.add("on","pinned"); scrim.classList.add("on"); fillPreview(it); document.getElementById("pvx").focus({preventScroll:true}); }
 function unpin(){ if(!pinned) return; pinned=false; pv.classList.remove("on","pinned"); scrim.classList.remove("on"); pvItem=null; }
