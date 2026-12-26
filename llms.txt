@@ -9,33 +9,6 @@ Sitemap: https://butlookcloser.com/sitemap.xml
 - [3D Visualizations](https://butlookcloser.com/blog/2026-12-21-3d-visualizations.html) (2026-12-21): Exploring Animal 3d Visualizations
 - [Battle Tap](https://butlookcloser.com/blog/2026-12-21-battle-tap.html) (2026-12-21): Fun Geo Guessing Game
 
-## Projects
-- [Navy Writer](https://butlookcloser.com/works/navy-writer.html): A correspondence tool and landing page.
-- [Marginalia](https://butlookcloser.com/works/marginalia.html): An editorial desk for writing book reviews, with margin notes, a word-count target, and ISBN lookup.
-- [Read It Twice](https://butlookcloser.com/works/read-it-twice.html): Tap how each line of a Wilfred Owen poem feels, then compare your readings with a sentiment model (VADER). Photo: Allex Langié. Creative Commons CC BY-SA 3.0, via Wikipedia (Wikimedia Commons).
-- [Beyond the Call](https://butlookcloser.com/works/beyond-the-call.html): The Medal of Honor in 3,555 citations.
-- [America in Sound](https://butlookcloser.com/works/america-in-sound.html): Listen to the sounds around us. Then travel back a century to see what changed.
-- [Paper Studio + Comic Works](https://butlookcloser.com/works/paper-studio-comic-works.html): Make drawing paper, guides, and professional comic page templates for Procreate.
-- [Navigator: Military Retirement and Transition Planner](https://butlookcloser.com/works/navigator-military-retirement-and-transition-planner.html): A private, unofficial planner for Sailors who are retiring or separating.
-- [The Loop](https://butlookcloser.com/works/the-loop.html): LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.
-- [John Boyd Library](https://butlookcloser.com/works/john-boyd-library.html): An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.
-
-## Data Visualizations
-- [U.S. Armed Forces vs People's Liberation Army](https://butlookcloser.com/works/u-s-armed-forces-vs-people-s-liberation-army.html): A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).
-- [What We Name Warships After](https://butlookcloser.com/works/what-we-name-warships-after.html): Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.
-- [The Submarine War](https://butlookcloser.com/works/the-submarine-war.html): Sinkings by U.S. submarines in World War II: every Japanese ship, week by week, from Pearl Harbor to the surrender.
-- [Six Thousand Trees](https://butlookcloser.com/works/six-thousand-trees.html): HMS Victory took about six thousand trees, nine in ten of them oak. When England's own oaks ran short, the Royal Navy went looking across the Baltic, the Atlantic and the Indian Ocean.
-- [Shark Waters](https://butlookcloser.com/works/shark-waters.html): Every incident in the Australian Shark-Incident Database from 1791 to December 2026: 1,326 encounters, each given its own mark.
-- [Uptown squirrels run from you](https://butlookcloser.com/works/uptown-squirrels-run-from-you.html): In October 2018, volunteers logged 3,023 squirrel sightings in Central Park. Peaks rise where the squirrels were. Redder peaks mean more of them ran away.
-
-## Games
-- [Fling It!](https://butlookcloser.com/works/fling-it.html): A frisbee game.
-- [Yard Wars: Leaf Season](https://butlookcloser.com/works/yard-wars-leaf-season.html): One neighborhood. Zero leaves left standing.
-- [Porta Potty Panic!](https://butlookcloser.com/works/porta-potty-panic.html): A county-fair site plan that goes horribly, hilariously wrong.
-- [Duct Tape Man: City Panic](https://butlookcloser.com/works/duct-tape-man-city-panic.html): When the world falls apart, he holds it together.
-- [Cross Post](https://butlookcloser.com/works/cross-post.html): Build a crossword by hand or from a pasted list. Print a stack of copies, or send a friend one small file they can play anywhere.
-- [Blow Me](https://butlookcloser.com/works/blow-me.html): Big breath. Hot glass. No pressure.
-
 ## Published
 - [Confronting the Navy's China Education Challenge](https://butlookcloser.com/works/confronting-the-navy-s-china-education-challenge.html): U.S. Naval Institute, Proceedings · March 2026
 - [How Not to Lose Our Naval History](https://butlookcloser.com/works/how-not-to-lose-our-naval-history.html): U.S. Naval Institute, Proceedings · September 2025
@@ -101,3 +74,30 @@ Sitemap: https://butlookcloser.com/sitemap.xml
 - [The Men Who Shaped A World: Author and Journalist Stephen Kinzer on John Foster Dulles and Allen Dulles](https://butlookcloser.com/works/the-men-who-shaped-a-world-author-and-journalist-stephen-kinzer-on-joh.html) (2015-05-14): Center for International Maritime Security · May 14, 2015
 - [The Naval Historian and His Library: An Interview with John Hattendorf](https://butlookcloser.com/works/the-naval-historian-and-his-library-an-interview-with-john-hattendorf.html) (2015-04-21): War on the Rocks · April 21, 2015
 - [John Quincy Adams: The Grand Strategist — An Interview with Historian Charles N. Edel](https://butlookcloser.com/works/john-quincy-adams-the-grand-strategist-an-interview-with-historian-cha.html) (2015-04-15): U.S. Naval Institute · April 15, 2015
+
+## Projects
+- [Navy Writer](https://butlookcloser.com/works/navy-writer.html): A correspondence tool and landing page.
+- [Marginalia](https://butlookcloser.com/works/marginalia.html): An editorial desk for writing book reviews, with margin notes, a word-count target, and ISBN lookup.
+- [Read It Twice](https://butlookcloser.com/works/read-it-twice.html): Tap how each line of a Wilfred Owen poem feels, then compare your readings with a sentiment model (VADER). Photo: Allex Langié. Creative Commons CC BY-SA 3.0, via Wikipedia (Wikimedia Commons).
+- [Beyond the Call](https://butlookcloser.com/works/beyond-the-call.html): The Medal of Honor in 3,555 citations.
+- [America in Sound](https://butlookcloser.com/works/america-in-sound.html): Listen to the sounds around us. Then travel back a century to see what changed.
+- [Paper Studio + Comic Works](https://butlookcloser.com/works/paper-studio-comic-works.html): Make drawing paper, guides, and professional comic page templates for Procreate.
+- [Navigator: Military Retirement and Transition Planner](https://butlookcloser.com/works/navigator-military-retirement-and-transition-planner.html): A private, unofficial planner for Sailors who are retiring or separating.
+- [The Loop](https://butlookcloser.com/works/the-loop.html): LT Ellis stands a night watch where nothing is supposed to happen. His only company is his AI, OVERWATCH. A graphic novel.
+- [John Boyd Library](https://butlookcloser.com/works/john-boyd-library.html): An annotated library of 479 books attributed to Colonel John Boyd — strategist, fighter pilot, and theorist of conflict. Organized across four branches of his intellectual development.
+
+## Data Visualizations
+- [U.S. Armed Forces vs People's Liberation Army](https://butlookcloser.com/works/u-s-armed-forces-vs-people-s-liberation-army.html): A comparative network visualization mapping platform-munitions relationships across both forces. US leads in interoperability (5.9 links/platform); PLA leads in systems diversity (61 platforms).
+- [What We Name Warships After](https://butlookcloser.com/works/what-we-name-warships-after.html): Every U.S. Navy hull with a Wikipedia article, 1775 to today, sorted by what its name honors.
+- [The Submarine War](https://butlookcloser.com/works/the-submarine-war.html): Sinkings by U.S. submarines in World War II: every Japanese ship, week by week, from Pearl Harbor to the surrender.
+- [Six Thousand Trees](https://butlookcloser.com/works/six-thousand-trees.html): HMS Victory took about six thousand trees, nine in ten of them oak. When England's own oaks ran short, the Royal Navy went looking across the Baltic, the Atlantic and the Indian Ocean.
+- [Shark Waters](https://butlookcloser.com/works/shark-waters.html): Every incident in the Australian Shark-Incident Database from 1791 to December 2026: 1,326 encounters, each given its own mark.
+- [Uptown squirrels run from you](https://butlookcloser.com/works/uptown-squirrels-run-from-you.html): In October 2018, volunteers logged 3,023 squirrel sightings in Central Park. Peaks rise where the squirrels were. Redder peaks mean more of them ran away.
+
+## Games
+- [Fling It!](https://butlookcloser.com/works/fling-it.html): A frisbee game.
+- [Yard Wars: Leaf Season](https://butlookcloser.com/works/yard-wars-leaf-season.html): One neighborhood. Zero leaves left standing.
+- [Porta Potty Panic!](https://butlookcloser.com/works/porta-potty-panic.html): A county-fair site plan that goes horribly, hilariously wrong.
+- [Duct Tape Man: City Panic](https://butlookcloser.com/works/duct-tape-man-city-panic.html): When the world falls apart, he holds it together.
+- [Cross Post](https://butlookcloser.com/works/cross-post.html): Build a crossword by hand or from a pasted list. Print a stack of copies, or send a friend one small file they can play anywhere.
+- [Blow Me](https://butlookcloser.com/works/blow-me.html): Big breath. Hot glass. No pressure.
